@@ -157,7 +157,7 @@ export function normalizeCanonicalSubject(sub) {
   if (clean.includes('modern')) return 'Modern History';
   if (clean.includes('ancient')) return 'Ancient History';
   if (clean.includes('mediev')) return 'Medieval History';
-  if (clean.includes('art') || clean.includes('cultur')) return 'Art & Culture';
   if (clean.includes('agri') || clean.includes('farm')) return 'Agriculture';
+  if (clean.includes('art') || clean.includes('cultur')) return 'Art & Culture';
   return sub;
 }
