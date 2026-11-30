@@ -135,7 +135,7 @@ export async function POST(req) {
         const srcTheme = item.srcTheme ? item.srcTheme.toString().trim() : null;
         const difficulty = item.difficulty || 'MEDIUM';
 
-        // Check if question exists by ID, dedupHash, (examName, examYear, questionNo), or exact stem
+        // Check if question exists by ID, dedupHash, exact/normalized stem, or (examName, examYear, questionNo, srcSubject)
         let existing = null;
         if (item.id) {
           existing = await prisma.questionDraft.findUnique({ where: { id: String(item.id) } });
@@ -143,20 +143,38 @@ export async function POST(req) {
         if (!existing && item.dedupHash) {
           existing = await prisma.questionDraft.findFirst({ where: { dedupHash: String(item.dedupHash) } });
         }
-        if (!existing && questionNo !== null && examYear) {
-          existing = await prisma.questionDraft.findFirst({
-            where: {
-              examYear,
-              questionNo,
-              examName: { contains: examName.includes('CSE') ? 'CSE' : examName, mode: 'insensitive' }
-            }
-          });
+        if (!existing && stem) {
+          const computedHash = crypto
+            .createHash('md5')
+            .update(`${examYear}_${questionNo || ''}_${stem}`.toLowerCase().replace(/\s+/g, ''))
+            .digest('hex');
+          existing = await prisma.questionDraft.findFirst({ where: { dedupHash: computedHash } });
         }
         if (!existing && stem) {
           existing = await prisma.questionDraft.findFirst({
             where: {
               stem: { equals: stem, mode: 'insensitive' },
               ...(item.examYear ? { examYear } : {}),
+            }
+          });
+        }
+        if (!existing && stem && stem.length >= 40) {
+          // Prefix fallback handles minor trailing whitespace/punctuation differences
+          existing = await prisma.questionDraft.findFirst({
+            where: {
+              stem: { startsWith: stem.slice(0, 60), mode: 'insensitive' },
+              ...(item.examYear ? { examYear } : {}),
+              srcSubject,
+            }
+          });
+        }
+        if (!existing && questionNo !== null && examYear) {
+          existing = await prisma.questionDraft.findFirst({
+            where: {
+              examYear,
+              questionNo,
+              srcSubject,
+              examName: { contains: examName.includes('CSE') ? 'CSE' : examName, mode: 'insensitive' }
             }
           });
         }
