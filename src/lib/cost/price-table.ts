@@ -14,6 +14,7 @@ export const PRICE_TABLE: Record<string, PriceEntry> = {
   'msg91:sms': { unit: 'sms', paisePerUnit: 20 },          // ~₹0.20 / SMS
   'msg91:whatsapp': { unit: 'whatsapp', paisePerUnit: 85 }, // ~₹0.85 / utility/auth msg
   'resend:email': { unit: 'email', paisePerUnit: 8 },       // ~₹0.08 / email
+  'ses:email': { unit: 'email', paisePerUnit: 1 },          // ~$0.10 / 1,000 emails (~₹0.0085)
   'smtp:email': { unit: 'email', paisePerUnit: 0 },
   'simulation:email': { unit: 'email', paisePerUnit: 0 },
   'simulation:sms': { unit: 'sms', paisePerUnit: 0 },

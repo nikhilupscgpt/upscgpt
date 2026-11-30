@@ -15,10 +15,29 @@ function isPlaceholder(val) {
   );
 }
 
+function hasSesConfig() {
+  return Boolean(
+    process.env.AWS_SES_SMTP_USER &&
+    process.env.AWS_SES_SMTP_PASS &&
+    !isPlaceholder(process.env.AWS_SES_SMTP_USER) &&
+    !isPlaceholder(process.env.AWS_SES_SMTP_PASS)
+  );
+}
+
 /**
  * Returns currently active mail provider status.
  */
 export function getEmailProviderInfo() {
+  if (hasSesConfig()) {
+    const region = (process.env.AWS_SES_REGION || 'ap-south-1').trim();
+    return {
+      provider: 'AMAZON_SES',
+      configured: true,
+      region,
+      sender: process.env.AWS_SES_FROM || process.env.SMTP_FROM || 'UPSCGPT <notifications@upscgpt.in>',
+    };
+  }
+
   if (process.env.RESEND_API_KEY && !isPlaceholder(process.env.RESEND_API_KEY)) {
     return {
       provider: 'RESEND',
@@ -28,8 +47,9 @@ export function getEmailProviderInfo() {
   }
 
   if (process.env.SMTP_HOST && process.env.SMTP_USER && !isPlaceholder(process.env.SMTP_USER)) {
+    const isAwsHost = String(process.env.SMTP_HOST).toLowerCase().includes('.amazonaws.com');
     return {
-      provider: 'SMTP',
+      provider: isAwsHost ? 'AMAZON_SES' : 'SMTP',
       configured: true,
       sender: process.env.SMTP_FROM || `UPSCGPT <${process.env.SMTP_USER}>`,
     };
@@ -51,10 +71,36 @@ export function getEmailProviderInfo() {
 }
 
 /**
+ * Creates Amazon SES SMTP transporter on demand (STARTTLS on port 587).
+ */
+function createSesTransporter() {
+  if (!hasSesConfig()) return null;
+  const region = (process.env.AWS_SES_REGION || 'ap-south-1').trim();
+  const host = (process.env.AWS_SES_SMTP_HOST || `email-smtp.${region}.amazonaws.com`).trim();
+  const port = Number(process.env.AWS_SES_SMTP_PORT) || 587;
+  return {
+    transporter: nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      requireTLS: port !== 465,
+      auth: {
+        user: process.env.AWS_SES_SMTP_USER.trim(),
+        pass: process.env.AWS_SES_SMTP_PASS.trim(),
+      },
+    }),
+    from: process.env.AWS_SES_FROM || process.env.SMTP_FROM || 'UPSCGPT <notifications@upscgpt.in>',
+    configurationSet: process.env.AWS_SES_CONFIGURATION_SET?.trim() || null,
+    provider: 'AMAZON_SES',
+  };
+}
+
+/**
  * Creates SMTP transporter on demand using current environment variables.
  */
 function createSmtpTransporter() {
   if (process.env.SMTP_HOST && process.env.SMTP_USER && !isPlaceholder(process.env.SMTP_USER)) {
+    const isAwsHost = String(process.env.SMTP_HOST).toLowerCase().includes('.amazonaws.com');
     return {
       transporter: nodemailer.createTransport({
         host: process.env.SMTP_HOST,
@@ -66,7 +112,7 @@ function createSmtpTransporter() {
         },
       }),
       from: process.env.SMTP_FROM || `UPSCGPT <${process.env.SMTP_USER}>`,
-      provider: 'SMTP',
+      provider: isAwsHost ? 'AMAZON_SES' : 'SMTP',
     };
   }
 
@@ -93,16 +139,48 @@ function createSmtpTransporter() {
 export async function sendEmail({ to, subject, html, text, purpose = 'transactional', template = 'default', userId = null, campaignId = null }) {
   const providerInfo = getEmailProviderInfo();
   const recipient = Array.isArray(to) ? to[0] : to;
+  const renderedHtml =
+    html ||
+    (text
+      ? `<p style="font-family: sans-serif; font-size: 15px; line-height: 1.6; color: #1e293b;">${text.replace(/\n/g, '<br/>')}</p>`
+      : '');
 
-  // 1. Try Resend if configured
-  if (providerInfo.provider === 'RESEND') {
+  // 1. Try Amazon SES first if configured
+  const sesConfig = createSesTransporter();
+  if (sesConfig) {
+    try {
+      const headers = sesConfig.configurationSet
+        ? { 'X-SES-CONFIGURATION-SET': sesConfig.configurationSet }
+        : undefined;
+      const info = await sesConfig.transporter.sendMail({
+        from: sesConfig.from,
+        to,
+        subject: subject || 'UPSCGPT Notification',
+        text: text || '',
+        html: renderedHtml,
+        ...(headers ? { headers } : {}),
+      });
+      const costPaise = estimateCostPaise({ provider: 'ses', unit: 'email', quantity: 1 });
+      await Promise.all([
+        recordUsage({ provider: 'ses', category: 'email', feature: purpose, unit: 'email', quantity: 1, costPaise, userId }),
+        recordMessageLog({ channel: 'email', purpose, template, provider: 'AMAZON_SES', providerMsgId: info?.messageId || null, userId, to: String(recipient || ''), campaignId, status: 'sent', costPaise }),
+      ]);
+      return { success: true, provider: 'AMAZON_SES', messageId: info?.messageId };
+    } catch (err) {
+      console.error('[Comms] Amazon SES failed:', err.message);
+      // Fall through to Resend / SMTP if configured
+    }
+  }
+
+  // 2. Try Resend if configured
+  if (process.env.RESEND_API_KEY && !isPlaceholder(process.env.RESEND_API_KEY)) {
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
       const { data, error } = await resend.emails.send({
-        from: providerInfo.sender,
+        from: process.env.RESEND_FROM || 'UPSCGPT <notifications@upscgpt.in>',
         to: Array.isArray(to) ? to : [to],
         subject: subject || 'UPSCGPT Notification',
-        html: html || (text ? `<p style="font-family: sans-serif; font-size: 15px; line-height: 1.6; color: #1e293b;">${text.replace(/\n/g, '<br/>')}</p>` : ''),
+        html: renderedHtml,
         text: text || '',
       });
       if (error) throw error;
@@ -118,7 +196,7 @@ export async function sendEmail({ to, subject, html, text, purpose = 'transactio
     }
   }
 
-  // 2. Try SMTP / Gmail if configured
+  // 3. Try generic SMTP / Gmail if configured
   const smtpConfig = createSmtpTransporter();
   if (smtpConfig) {
     try {
@@ -127,11 +205,13 @@ export async function sendEmail({ to, subject, html, text, purpose = 'transactio
         to,
         subject: subject || 'UPSCGPT Notification',
         text: text || '',
-        html: html || (text ? `<p style="font-family: sans-serif; font-size: 15px; line-height: 1.6; color: #1e293b;">${text.replace(/\n/g, '<br/>')}</p>` : ''),
+        html: renderedHtml,
       });
+      const isSes = smtpConfig.provider === 'AMAZON_SES';
+      const costPaise = isSes ? estimateCostPaise({ provider: 'ses', unit: 'email', quantity: 1 }) : 0;
       await Promise.all([
-        recordUsage({ provider: 'smtp', category: 'email', feature: purpose, unit: 'email', quantity: 1, costPaise: 0, userId }),
-        recordMessageLog({ channel: 'email', purpose, template, provider: smtpConfig.provider, providerMsgId: info?.messageId || null, userId, to: String(recipient || ''), campaignId, status: 'sent', costPaise: 0 }),
+        recordUsage({ provider: isSes ? 'ses' : 'smtp', category: 'email', feature: purpose, unit: 'email', quantity: 1, costPaise, userId }),
+        recordMessageLog({ channel: 'email', purpose, template, provider: smtpConfig.provider, providerMsgId: info?.messageId || null, userId, to: String(recipient || ''), campaignId, status: 'sent', costPaise }),
       ]);
       return { success: true, provider: smtpConfig.provider, messageId: info?.messageId };
     } catch (err) {
@@ -139,7 +219,7 @@ export async function sendEmail({ to, subject, html, text, purpose = 'transactio
     }
   }
 
-  // 3. Simulation mode (credentials not yet provided or invalid)
+  // 4. Simulation mode (credentials not yet provided or invalid)
   console.log('────────────────────────────────────────────────────────────────────');
   console.log(`[Comms: EMAIL SIMULATION]`);
   console.log(`To:      ${to}`);
@@ -156,7 +236,7 @@ export async function sendEmail({ to, subject, html, text, purpose = 'transactio
     success: true,
     simulated: true,
     provider: 'SIMULATION',
-    note: 'Email simulated in server console. To send real emails, set GMAIL_USER/PASS or RESEND_API_KEY in .env.',
+    note: 'Email simulated in server console. To send real emails, set AWS_SES_SMTP_USER/PASS, RESEND_API_KEY, or GMAIL_USER/PASS in .env.',
   };
 }
 

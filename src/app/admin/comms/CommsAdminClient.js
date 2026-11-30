@@ -181,7 +181,7 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
               {isSimulated ? (
                 <>
                   All outgoing user communications &amp; login OTPs are logged directly to the server terminal &amp; CommunicationLog.
-                  Whenever you wish to send real emails to student inboxes, simply provide your <strong>GMAIL_USER / GMAIL_PASS</strong> (Google App Password) or <strong>RESEND_API_KEY</strong> in <code>.env</code>.
+                  Whenever you wish to send real emails to student inboxes, simply provide your <strong>AWS_SES_SMTP_USER / AWS_SES_SMTP_PASS</strong> (Amazon SES), <strong>RESEND_API_KEY</strong>, or <strong>GMAIL_USER / GMAIL_PASS</strong> in <code>.env</code>.
                 </>
               ) : (
                 <>
