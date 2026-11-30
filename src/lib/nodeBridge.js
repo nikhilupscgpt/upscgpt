@@ -15,6 +15,8 @@ const STOP_WORDS = new Set([
 // High-impression Page 2–3 /node/ slugs identified in Google Search Console (positions 10–38)
 // where targeted internal link equity from Page-1 PYQs (median pos ~7.7) has maximum ranking lift.
 const STRIKING_DISTANCE_NODE_SLUGS = new Set([
+  'blue-revolution-fisheries-development',
+  'mgnrega-design-impact-implementation-issues',
   'six-orthodox-schools-of-indian-philosophy-shad-darshana-heterodox-schools',
   'traditional-martial-arts-of-india-kalaripayattu-thang-ta-gatka-silambam',
   'sangam-age-literature-society-economy-polity-in-early-tamilakam',

@@ -4,6 +4,46 @@ import { requireApiRole } from '@/lib/security/requireRole';
 import prisma from '@/lib/prisma';
 import crypto from 'crypto';
 import { normalizeCanonicalSubject } from '@/lib/syllabusTaxonomy';
+import { normalizeKeywordsList } from '@/lib/pyqKeywords';
+
+function serializeExplanationPayload(item) {
+  const rawExp = item.explanation ?? item.solution ?? item.detailedSolution ?? null;
+  const rawAnalysis = item.analysis && typeof item.analysis === 'object' ? item.analysis : null;
+
+  if (rawAnalysis) {
+    const cleanedAnalysis = {
+      ...rawAnalysis,
+      ...(Array.isArray(rawAnalysis.keywords)
+        ? { keywords: normalizeKeywordsList(rawAnalysis.keywords) }
+        : {}),
+    };
+    const expText = typeof rawExp === 'string' ? rawExp.trim() : '';
+    return JSON.stringify({ explanation: expText, analysis: cleanedAnalysis });
+  }
+
+  if (rawExp && typeof rawExp === 'object') {
+    if (rawExp.analysis && typeof rawExp.analysis === 'object') {
+      const cleanedAnalysis = {
+        ...rawExp.analysis,
+        ...(Array.isArray(rawExp.analysis.keywords)
+          ? { keywords: normalizeKeywordsList(rawExp.analysis.keywords) }
+          : {}),
+      };
+      return JSON.stringify({
+        explanation: typeof rawExp.explanation === 'string' ? rawExp.explanation.trim() : '',
+        analysis: cleanedAnalysis,
+      });
+    }
+    return JSON.stringify(rawExp);
+  }
+
+  if (typeof rawExp === 'string') {
+    const trimmed = rawExp.trim();
+    return trimmed || null;
+  }
+
+  return null;
+}
 
 function normalizeOptions(opts) {
   if (Array.isArray(opts)) {
@@ -68,6 +108,7 @@ export async function POST(req) {
 
     let updatedCount = 0;
     let createdCount = 0;
+    let skippedCount = 0;
     const errors = [];
 
     // Process in batches
@@ -84,16 +125,17 @@ export async function POST(req) {
 
         const opts = normalizeOptions(item.options);
         const correctLabel = (item.correctLabel || item.answer || '').toString().trim().toLowerCase();
-        const explanation = item.explanation ? item.explanation.toString().trim() : null;
+        const explanation = serializeExplanationPayload(item);
         const examName = (item.examName || item.exam || 'UPSC CSE Pre').toString().trim();
         const examYear = parseInt(item.examYear || item.year, 10) || 2024;
         const questionNo = item.questionNo !== undefined && item.questionNo !== null ? parseInt(item.questionNo, 10) : null;
         const rawSubject = (item.srcSubject || item.subject || 'Indian Polity').toString().trim();
         const srcSubject = normalizeCanonicalSubject(rawSubject);
         const srcTopic = (item.srcTopic || item.topic || 'General').toString().trim();
+        const srcTheme = item.srcTheme ? item.srcTheme.toString().trim() : null;
         const difficulty = item.difficulty || 'MEDIUM';
 
-        // Check if question exists by ID, dedupHash, or (examName, examYear, questionNo)
+        // Check if question exists by ID, dedupHash, (examName, examYear, questionNo), or exact stem
         let existing = null;
         if (item.id) {
           existing = await prisma.questionDraft.findUnique({ where: { id: String(item.id) } });
@@ -110,9 +152,18 @@ export async function POST(req) {
             }
           });
         }
+        if (!existing && stem) {
+          existing = await prisma.questionDraft.findFirst({
+            where: {
+              stem: { equals: stem, mode: 'insensitive' },
+              ...(item.examYear ? { examYear } : {}),
+            }
+          });
+        }
 
         if (existing) {
           if (mode === 'insert_only') {
+            skippedCount++;
             continue; // Skip update
           }
 
@@ -145,6 +196,7 @@ export async function POST(req) {
           updatedCount++;
         } else {
           if (mode === 'update_only') {
+            skippedCount++;
             continue; // Skip insert
           }
 
@@ -169,6 +221,7 @@ export async function POST(req) {
               explanation,
               srcSubject,
               srcTopic,
+              srcTheme,
               examName,
               examYear,
               questionNo,
@@ -199,6 +252,7 @@ export async function POST(req) {
       totalReceived: questionsInput.length,
       updatedCount,
       createdCount,
+      skippedCount,
       errors: errors.slice(0, 50),
     });
   } catch (error) {

@@ -8,7 +8,7 @@ import { SAFE_REHYPE_PLUGINS } from '@/lib/markdownSanitize';
 import { 
   Search, ChevronDown, ChevronRight, Folder, FolderOpen, 
   FileText, Sparkles, Save, Plus, Trash2, Edit3, 
-  Trophy, HelpCircle, AlertCircle, BookOpen, Clock, Check, X, ShieldCheck, Code
+  Trophy, HelpCircle, AlertCircle, BookOpen, Clock, Check, X, ShieldCheck, Code, Upload
 } from 'lucide-react';
 import './prelims-cms.css';
 
@@ -101,6 +101,55 @@ export default function PrelimsCMSPage() {
   const [noteStatus, setNoteStatus] = useState('DRAFT');
   const [editorMode, setEditorMode] = useState('markdown'); // 'markdown' | 'html'
   const [gdocUrl, setGdocUrl] = useState('');
+
+  // Bulk JSON/JSONL Reading Material Import State
+  const [showBulkModal, setShowBulkModal] = useState(false);
+  const [bulkJsonText, setBulkJsonText] = useState('');
+  const [bulkMode, setBulkMode] = useState('upsert');
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [bulkResult, setBulkResult] = useState(null);
+
+  const handleBulkFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      setBulkJsonText(text);
+      setBulkResult(null);
+      toast.success(`Loaded ${file.name}`);
+    } catch {
+      toast.error('Failed to read file');
+    }
+  };
+
+  const handleBulkImportNotes = async () => {
+    if (!bulkJsonText.trim()) {
+      toast.error('Paste JSON or JSONL reading material first');
+      return;
+    }
+    setBulkLoading(true);
+    setBulkResult(null);
+    try {
+      const res = await fetch('/api/admin/node-content/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rawText: bulkJsonText, mode: bulkMode }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Bulk import failed');
+      setBulkResult(data);
+      toast.success(`Imported: ${data.createdCount} created, ${data.updatedCount} updated`);
+      fetchNodesList();
+      if (selectedNode) {
+        handleSelectNode(selectedNode);
+      }
+    } catch (err) {
+      toast.error(err.message || 'Bulk import failed');
+      setBulkResult({ error: err.message });
+    } finally {
+      setBulkLoading(false);
+    }
+  };
 
   // Tab 2: MCQ State
   const [mcqList, setMcqList] = useState([]);
@@ -710,6 +759,17 @@ export default function PrelimsCMSPage() {
             <h1 className="sidebar-title" style={{ margin: 0, fontSize: '1.1rem' }}>Prelims Ingestion</h1>
           </div>
           <p className="sidebar-subtitle">Subject-Wise Fact & Quiz CMS</p>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ width: '100%', justifyContent: 'center', marginTop: '10px', fontSize: '0.75rem', padding: '7px 10px' }}
+            onClick={() => {
+              setBulkResult(null);
+              setShowBulkModal(true);
+            }}
+          >
+            <Upload size={13} /> Bulk Import JSON / JSONL
+          </button>
         </div>
 
         {/* SIDEBAR MODE SELECTOR */}
@@ -1604,6 +1664,142 @@ export default function PrelimsCMSPage() {
           )
         )}
       </main>
+
+      {showBulkModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.78)',
+            backdropFilter: 'blur(6px)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '760px',
+              background: '#0f172a',
+              border: '1px solid rgba(99, 102, 241, 0.35)',
+              borderRadius: '16px',
+              padding: '24px',
+              color: '#f8fafc',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.55)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Bulk Import Reading Material (JSON / JSONL)</h3>
+                <p style={{ margin: '4px 0 0', fontSize: '0.75rem', color: '#94a3b8' }}>
+                  Matches existing syllabus nodes by <code>slug</code>, <code>issueId</code>, or <code>title</code> without changing indexed SEO URLs.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBulkModal(false)}
+                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap' }}>
+              <label style={{ fontSize: '0.75rem', color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                Mode:
+                <select
+                  value={bulkMode}
+                  onChange={(e) => setBulkMode(e.target.value)}
+                  style={{ background: '#1e293b', border: '1px solid #334155', color: '#f8fafc', borderRadius: '6px', padding: '5px 8px', fontSize: '0.75rem' }}
+                >
+                  <option value="upsert">Upsert (Create or Update)</option>
+                  <option value="insert_only">Insert Only (Skip Existing)</option>
+                  <option value="update_only">Update Only (Existing Nodes)</option>
+                </select>
+              </label>
+
+              <label
+                style={{
+                  fontSize: '0.75rem',
+                  color: '#a5b4fc',
+                  cursor: 'pointer',
+                  padding: '5px 10px',
+                  borderRadius: '6px',
+                  border: '1px dashed rgba(165, 180, 252, 0.4)',
+                }}
+              >
+                Load .json / .jsonl file
+                <input type="file" accept=".json,.jsonl,.txt" onChange={handleBulkFileUpload} style={{ display: 'none' }} />
+              </label>
+            </div>
+
+            <textarea
+              value={bulkJsonText}
+              onChange={(e) => setBulkJsonText(e.target.value)}
+              placeholder={'{"slug":"blue-revolution-fisheries-development","prelimsNote":"## Overview\\n...","facts":"- Key fact...","status":"PUBLISHED"}'}
+              rows={12}
+              style={{
+                width: '100%',
+                background: '#020617',
+                border: '1px solid #334155',
+                borderRadius: '10px',
+                padding: '12px',
+                color: '#e2e8f0',
+                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                fontSize: '0.78rem',
+                lineHeight: 1.5,
+                resize: 'vertical',
+              }}
+            />
+
+            {bulkResult && (
+              <div
+                style={{
+                  marginTop: '12px',
+                  padding: '10px 12px',
+                  borderRadius: '8px',
+                  fontSize: '0.78rem',
+                  background: bulkResult.error ? 'rgba(244, 63, 94, 0.12)' : 'rgba(16, 185, 129, 0.12)',
+                  border: `1px solid ${bulkResult.error ? 'rgba(244, 63, 94, 0.35)' : 'rgba(16, 185, 129, 0.35)'}`,
+                }}
+              >
+                {bulkResult.error ? (
+                  <div>Error: {bulkResult.error}</div>
+                ) : (
+                  <div>
+                    <strong>Done:</strong> {bulkResult.createdCount} created · {bulkResult.updatedCount} updated · {bulkResult.skippedCount} skipped
+                    {bulkResult.errors?.length > 0 && (
+                      <ul style={{ margin: '6px 0 0', paddingLeft: '18px', color: '#fca5a5' }}>
+                        {bulkResult.errors.slice(0, 6).map((err, idx) => (
+                          <li key={idx}>{err}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
+              <button type="button" className="btn-secondary" onClick={() => setShowBulkModal(false)}>
+                Close
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                style={{ marginTop: 0 }}
+                disabled={bulkLoading || !bulkJsonText.trim()}
+                onClick={handleBulkImportNotes}
+              >
+                {bulkLoading ? 'Importing…' : 'Run Bulk Import'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <style jsx global>{`
         @keyframes spin {

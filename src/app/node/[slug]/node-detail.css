@@ -235,3 +235,151 @@
   .node-content-grid { grid-template-columns: 1fr; }
   .node-title { font-size: 2rem; }
 }
+
+/* Quick Answer / Prelims Snapshot above the fold */
+.quick-snapshot-box {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 4px solid #38bdf8;
+}
+
+.quick-snapshot-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.quick-snapshot-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+/* Semantic Markdown + GFM Table Styling */
+.node-markdown-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+
+.node-markdown-body {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.node-markdown-body h2,
+.node-markdown-body h3,
+.node-markdown-body h4 {
+  color: var(--text-primary);
+  font-weight: 800;
+  margin: 24px 0 10px;
+  line-height: 1.35;
+}
+
+.node-markdown-body h2 { font-size: 1.2rem; }
+.node-markdown-body h3 { font-size: 1.05rem; }
+
+.node-markdown-body p {
+  margin: 0 0 14px;
+}
+
+.node-markdown-body ul,
+.node-markdown-body ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.node-markdown-body li {
+  margin-bottom: 8px;
+}
+
+.node-markdown-body strong {
+  color: var(--text-primary);
+}
+
+.node-markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 22px;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.node-markdown-body th,
+.node-markdown-body td {
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.node-markdown-body th {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Inline Linked PYQ Cards */
+.inline-pyq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inline-pyq-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.inline-pyq-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.inline-pyq-badge {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.inline-pyq-topic {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.inline-pyq-stem {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.inline-pyq-link {
+  color: #38bdf8;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.inline-pyq-link:hover {
+  text-decoration: underline;
+}

@@ -1,6 +1,9 @@
 import prisma from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeSanitize from 'rehype-sanitize';
 import { CURATED_MAPPING_NODES } from '@/lib/static-mapping-data';
 import { getNodeBridgeContextBySlug } from '@/lib/nodeBridge';
 import './node-detail.css';
@@ -9,6 +12,35 @@ import { isIssueJsonPopulated, isJsonPopulated, stripHtml } from '@/lib/seo';
 
 // 24-hour ISR Cache: Ensures search crawlers consume 0 DB/server compute after initial cache
 export const revalidate = 86400;
+
+function stripMarkdownPreview(md) {
+  if (!md || typeof md !== 'string') return '';
+  return md
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*+>|]+\s*/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractQuickAnswer(noteData, fallbackSummary) {
+  if (typeof noteData === 'string' && noteData.trim() && !noteData.trim().startsWith('{')) {
+    const firstPara = noteData
+      .split(/\n{2,}/)
+      .map((b) => stripMarkdownPreview(b))
+      .find((b) => b.length >= 40 && !/^\|/.test(b));
+    const lead = firstPara || stripMarkdownPreview(noteData);
+    if (lead) {
+      if (lead.length <= 300) return lead;
+      const cut = lead.slice(0, 300);
+      const lastDot = cut.lastIndexOf('.');
+      return lastDot > 120 ? cut.slice(0, lastDot + 1) : `${cut.trim()}…`;
+    }
+  }
+  return fallbackSummary ? fallbackSummary.slice(0, 300) : '';
+}
 
 function renderStructuredNoteBlocks(noteData) {
   if (!isJsonPopulated(noteData)) return null;
@@ -23,8 +55,10 @@ function renderStructuredNoteBlocks(noteData) {
       }
     }
     return (
-      <div style={{ whiteSpace: 'pre-line', fontSize: 14.5, lineHeight: 1.7, color: '#334155' }}>
-        {trimmed}
+      <div className="node-markdown-body">
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSanitize]}>
+          {trimmed}
+        </ReactMarkdown>
       </div>
     );
   }
@@ -113,22 +147,33 @@ export async function generateMetadata({ params }) {
       metadata: true,
       prelimsNote: true,
       mainsNote: true,
+      nodeContent: { select: { prelimsNote: true, mainsNote: true } },
     }
   });
   if (!issue) {
     return {
-      title: 'Node Not Found',
+      title: 'Node Not Found | UPSCGPT',
       robots: { index: false, follow: true },
     };
   }
-  const hasJsonContent = isIssueJsonPopulated(issue);
+  const hasJsonContent =
+    isIssueJsonPopulated(issue) ||
+    isJsonPopulated(issue.nodeContent?.prelimsNote) ||
+    isJsonPopulated(issue.nodeContent?.mainsNote);
   const canonicalUrl = `https://www.upscgpt.in/node/${slug}`;
-  const cleanSummary = stripHtml(issue.cumulativeSummary || '').slice(0, 155);
+  const noteLead =
+    typeof issue.nodeContent?.prelimsNote === 'string'
+      ? stripMarkdownPreview(issue.nodeContent.prelimsNote).slice(0, 155)
+      : typeof issue.prelimsNote === 'string'
+        ? stripMarkdownPreview(issue.prelimsNote).slice(0, 155)
+        : '';
+  const cleanSummary = stripHtml(issue.cumulativeSummary || '').slice(0, 155) || noteLead;
+  const seoTitle = `${issue.title}: UPSC Notes, Key Facts & PYQs | UPSCGPT`;
   const description = cleanSummary
     ? `${cleanSummary} (${issue.domain} – ${issue.topic})`
-    : `Strategic study guide, key themes, subtopics, and previous year questions (PYQs) for UPSC syllabus node: ${issue.title} (${issue.domain} - ${issue.topic}).`;
-  return { 
-    title: `${issue.title} | UPSC Atlas Intelligence`,
+    : `Complete UPSC Prelims & Mains notes, key facts, and solved PYQs for ${issue.title} (${issue.domain} - ${issue.topic}).`;
+  return {
+    title: seoTitle,
     description,
     robots: {
       index: hasJsonContent,
@@ -138,7 +183,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${issue.title} | UPSC Atlas Intelligence`,
+      title: seoTitle,
       description,
       url: canonicalUrl,
       siteName: 'UPSCGPT',
@@ -219,6 +264,12 @@ export default async function NodeDetailPage({ params }) {
           </div>
           <h1 className="node-title">{node.title}</h1>
           <p className="node-domain-subtitle">{node.domain} • {node.topic}</p>
+          {extractQuickAnswer(prelimsPayload, cleanSummary) && (
+            <div className="quick-snapshot-box">
+              <div className="quick-snapshot-label">Prelims Quick Answer</div>
+              <p className="quick-snapshot-text">{extractQuickAnswer(prelimsPayload, cleanSummary)}</p>
+            </div>
+          )}
         </header>
 
         <div className="node-content-grid">
