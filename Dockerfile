@@ -4,7 +4,7 @@ FROM base AS deps
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install --no-audit --no-fund
 
 FROM base AS builder
 WORKDIR /app
@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 # Placeholder DB URL for prisma generate / next build static analysis (never hits DB unless queried)
 ENV DATABASE_URL="postgresql://postgres:postgres@localhost:5432/upscgpt?schema=public"
 ENV DIRECT_URL="postgresql://postgres:postgres@localhost:5432/upscgpt?schema=public"
