@@ -27,6 +27,7 @@ const cspReportOnly = cspDirectives.join('; ');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   async headers() {
     const noIndexHeaders = [
       {
