@@ -13,9 +13,6 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS="--max-old-space-size=4096"
-# Placeholder DB URL for prisma generate / next build static analysis (never hits DB unless queried)
-ENV DATABASE_URL="postgresql://postgres:postgres@localhost:5432/upscgpt?schema=public"
-ENV DIRECT_URL="postgresql://postgres:postgres@localhost:5432/upscgpt?schema=public"
 RUN npx prisma generate
 RUN npm run build
 
