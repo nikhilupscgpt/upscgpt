@@ -1,6 +1,7 @@
 import './globals.css'
 import './legal.css'
 import AnalyticsConsent from '@/components/AnalyticsConsent'
+import MatomoTracker from '@/components/MatomoTracker'
 
 export const metadata = {
   title: {
@@ -96,6 +97,7 @@ export default function RootLayout({ children }) {
 
         {/* Consent-gated Analytics (GA4 & Clarity load only after consent) */}
         <AnalyticsConsent />
+        <MatomoTracker />
 
         {/* Global SEO Schema (Organization + WebSite SearchAction) */}
         <script
