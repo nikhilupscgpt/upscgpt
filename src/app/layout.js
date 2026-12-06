@@ -65,7 +65,8 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0f172a',
+  themeColor: '#FAF8F5',
+  colorScheme: 'light dark',
 }
 
 import AuthProvider from '../components/AuthProvider'
@@ -129,7 +130,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
           <TranslationProvider>
             <AuthProvider>
               <NavProvider>

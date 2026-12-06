@@ -88,14 +88,14 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [page, setPage] = useState(1);
 
-  const [viewMode, setViewMode] = useState('list'); // 'list' | 'focus'
+  const [viewMode, setViewMode] = useState('focus'); // 'focus' | 'list'
   const [experienceMode, setExperienceMode] = useState('gateway'); // 'gateway' | 'guided' | 'solver'
   const [isImmersive, setIsImmersive] = useState(false);
   const [immersiveJumpOpen, setImmersiveJumpOpen] = useState(false);
   const [docTheme, setDocTheme] = useState('light');
   const [focusIndex, setFocusIndex] = useState(0);
   const [jumpInput, setJumpInput] = useState('');
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [quizModalOpen, setQuizModalOpen] = useState(false);
   const [authGateReason, setAuthGateReason] = useState(null); // null or string description
@@ -106,6 +106,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   const feedTopRef = useRef(null);
   const immersiveScrollRef = useRef(null);
   const touchStartRef = useRef(null);
+  const filtersPopoverRef = useRef(null);
 
   const { attempts, bookmarks, mistakes, streak, isStreakCompletedToday, recordAttempt, clearAttempt, toggleBookmark } = usePyqStore();
 
@@ -161,9 +162,11 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
     if (p.get('sort')) setSortOrder(p.get('sort'));
     if (s) setShow(s);
     if (pat === 'new') setPatternFilter('NEW');
-    if (modeParam === 'focus' || modeParam === '1by1') {
+    if (modeParam === 'list') {
+      setViewMode('list');
+    } else if (modeParam === 'focus' || modeParam === '1by1') {
       setViewMode('focus');
-      if (window.innerWidth < 768 || p.get('immersive') === '1') {
+      if (p.get('immersive') === '1') {
         setIsImmersive(true);
       }
     }
@@ -190,10 +193,31 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
     if (show !== 'ALL') p.set('show', show);
     if (patternFilter === 'NEW') p.set('pattern', 'new');
     if (sortOrder !== 'syllabus') p.set('sort', sortOrder);
-    if (viewMode === 'focus') p.set('mode', 'focus');
+    if (viewMode === 'list') p.set('mode', 'list');
     const qs = p.toString();
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
   }, [urlReady, query, subject, topic, exam, years, show, patternFilter, sortOrder, viewMode]);
+
+  /* Close Filters popover on outside click or Escape */
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onMouseDown = (e) => {
+      if (filtersPopoverRef.current && !filtersPopoverRef.current.contains(e.target)) {
+        setFiltersOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setFiltersOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [filtersOpen]);
 
   /* ⌘K / Ctrl+K focuses search */
   useEffect(() => {
@@ -427,7 +451,6 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   }, []);
 
   const resetAllFilters = useCallback(() => {
-    setSubject('Indian Polity');
     setTopic('ALL');
     setExam('ALL');
     setYears('ALL');
@@ -436,6 +459,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
     setSortOrder('syllabus');
     setQuery('');
     setDebouncedQuery('');
+    setFiltersOpen(false);
     resetPage();
   }, [resetPage]);
 
@@ -454,6 +478,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
     setPatternFilter('ALL');
     setQuery('');
     setDebouncedQuery('');
+    setFiltersOpen(false);
     resetPage();
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -462,6 +487,11 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
 
   const backToAllSubjects = () => {
     setSubject('HUB');
+    setTopic('ALL');
+    setPatternFilter('ALL');
+    setQuery('');
+    setDebouncedQuery('');
+    setFiltersOpen(false);
     resetPage();
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -471,13 +501,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   const currentFocusNumber = (page - 1) * PAGE_SIZE + focusIndex + 1;
   const currentFocusQuestion = pageItems[focusIndex] || pageItems[0];
 
-  /* Sync body scroll lock and auto-enable Immersive on mobile when in Focus Mode */
-  useEffect(() => {
-    if (typeof window !== 'undefined' && viewMode === 'focus' && window.innerWidth < 768) {
-      setIsImmersive(true);
-    }
-  }, [viewMode]);
-
+  /* Sync body scroll lock when Full-Screen Immersive Booklet is active */
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (viewMode === 'focus' && isImmersive) {
@@ -510,7 +534,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
 
   const activateFocusMode = useCallback((forceImmersive = false) => {
     setViewMode('focus');
-    if (forceImmersive || (typeof window !== 'undefined' && window.innerWidth < 768)) {
+    if (forceImmersive === true) {
       setIsImmersive(true);
     }
   }, []);
@@ -630,17 +654,10 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   /* Build active filter chips for dismissible pill display */
   const activeChips = useMemo(() => {
     const chips = [];
-    if (subject !== 'ALL' && subject !== 'HUB') {
-      chips.push({
-        key: 'subject',
-        label: subject,
-        onRemove: () => { setSubject('ALL'); setTopic('ALL'); resetPage(); },
-      });
-    }
     if (topic !== 'ALL') {
       chips.push({
         key: 'topic',
-        label: `Topic: ${topic}`,
+        label: `Theme: ${topic}`,
         onRemove: () => { setTopic('ALL'); resetPage(); },
       });
     }
@@ -662,7 +679,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
     if (patternFilter === 'NEW') {
       chips.push({
         key: 'pattern',
-        label: '🔥 New Pattern',
+        label: 'New Pattern',
         onRemove: () => { setPatternFilter('ALL'); resetPage(); },
       });
     }
@@ -682,7 +699,17 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
       });
     }
     return chips;
-  }, [subject, topic, exam, years, patternFilter, show, showOptions, query, resetPage, clearSearch]);
+  }, [topic, exam, years, patternFilter, show, showOptions, query, resetPage, clearSearch]);
+
+  const extraFilterCount = useMemo(() => {
+    let n = 0;
+    if (exam !== 'ALL') n++;
+    if (years !== 'ALL') n++;
+    if (show !== 'ALL') n++;
+    if (patternFilter !== 'ALL') n++;
+    if (sortOrder !== 'syllabus') n++;
+    return n;
+  }, [exam, years, show, patternFilter, sortOrder]);
 
   const goPage = (n) => {
     if (n > 1 && !isAuthenticated) {
@@ -818,32 +845,6 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
           <span>2. Explore Subject-wise</span>
         </button>
       </div>
-
-      {experienceMode === 'solver' && subject !== 'ALL' && (
-        <button
-          type="button"
-          onClick={() => {
-            setSubject('ALL');
-            setTopic('ALL');
-          }}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '8px 14px',
-            borderRadius: '10px',
-            border: '1px solid var(--border-color, rgba(148, 163, 184, 0.25))',
-            background: 'var(--bg-card, #ffffff)',
-            color: 'var(--text-primary, #0b132b)',
-            fontSize: '0.84rem',
-            fontWeight: 700,
-            cursor: 'pointer',
-          }}
-        >
-          <ArrowLeft size={15} />
-          <span>All Subject Cards</span>
-        </button>
-      )}
     </div>
   );
 
@@ -1113,7 +1114,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   // =========================================================================
   // OPTION 2 (VIEW 1): SUBJECT HUB — ALL SUBJECT CARDS
   // =========================================================================
-  if (subject === 'ALL' && !searching && patternFilter === 'ALL') {
+  if (subject === 'HUB' || (subject === 'ALL' && !searching && patternFilter === 'ALL')) {
     return (
       <div className="pq-root">
         {modeSwitcherBar}
@@ -1370,409 +1371,365 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
   }
 
   // =========================================================================
-  // VIEW 2: FOCUSED SUBJECT VIEW (Server-Paginated 10 Qs per Page)
+  // VIEW 2: FOCUSED SUBJECT VIEW (No Left Sidebar · Single Centered Column)
   // =========================================================================
-  const subjectMeta = SUBJECT_META[subject] || { icon: '📚', color: '#64748b' };
-
   return (
     <div className="pq-root">
       {modeSwitcherBar}
-      {/* Mobile Drawer Backdrop */}
-      {mobileFilterOpen && (
-        <div
-          className="pq-mobile-overlay"
-          onClick={() => setMobileFilterOpen(false)}
-          aria-hidden="true"
-        />
-      )}
 
-      <div className="pq-split-layout">
-        {/* ============================================================= */}
-        {/* LEFT SIDEBAR: FILTERS & ACTIONS (Sticky Desktop, Drawer Mobile) */}
-        {/* ============================================================= */}
-        <aside className={`pq-sidebar ${mobileFilterOpen ? 'is-mobile-open' : ''}`}>
-          {/* Sidebar Header */}
-          <div className="pq-sb-head">
-            <div className="pq-sb-title-wrap">
-              <span className="pq-sb-icon">🎛️</span>
-              <h2 className="pq-sb-title">Filters</h2>
+      <div className="pq-split-layout is-single-col">
+        <div className="pq-center-stage">
+          {/* Row 1: Minimalist Subject Header + Focus/List Toggle */}
+          <div className="pq-subject-bar">
+            <div className="pq-subject-bar-left">
+              <button type="button" className="pq-back-btn" onClick={backToAllSubjects}>
+                <ArrowLeft size={14} />
+                <span>Subjects</span>
+              </button>
+              <div className="pq-subject-title-wrap">
+                <h1 className="pq-subject-title">
+                  {subject === 'ALL' ? 'All Subjects' : subject}
+                </h1>
+                <span className="pq-subject-count">
+                  {totalFiltered} Qs
+                </span>
+              </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {(subject !== 'Indian Polity' || topic !== 'ALL' || exam !== 'ALL' || years !== 'ALL' || show !== 'ALL' || patternFilter !== 'ALL' || query) && (
+
+            <div className="pq-subject-bar-right">
+              {mistakeCount > 0 && (
                 <button
                   type="button"
-                  className="pq-sb-reset-btn"
-                  onClick={resetAllFilters}
+                  className={`pq-btn pq-compact-btn ${show === 'MISTAKES' ? 'is-active' : ''}`}
+                  onClick={() =>
+                    requireAuthOrRun(
+                      'Sign in free to filter by your personal Mistake Notebook.',
+                      () => {
+                        setShow(show === 'MISTAKES' ? 'ALL' : 'MISTAKES');
+                        resetPage();
+                      }
+                    )
+                  }
                 >
-                  Reset
+                  <BookOpen size={13} />
+                  <span>Notebook ({mistakeCount})</span>
                 </button>
               )}
-              {mobileFilterOpen && (
+
+              <div className="pq-view-mode-toggle" role="group" aria-label="Question layout mode">
                 <button
                   type="button"
-                  className="pq-sb-close-btn"
-                  onClick={() => setMobileFilterOpen(false)}
-                  aria-label="Close filters"
+                  className={`pq-vmt-btn ${viewMode === 'focus' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setViewMode('focus');
+                    setIsImmersive(false);
+                  }}
+                  title="Focus View: One question at a time"
+                >
+                  Focus
+                </button>
+                <button
+                  type="button"
+                  className={`pq-vmt-btn ${viewMode === 'list' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setViewMode('list');
+                    setIsImmersive(false);
+                  }}
+                  title="List View: Scroll through questions"
+                >
+                  List
+                </button>
+                <button
+                  type="button"
+                  className="pq-vmt-btn"
+                  onClick={() => {
+                    setExperienceMode('guided');
+                    setIsImmersive(false);
+                  }}
+                  title="Open 3-Step PYQ Trend Analysis"
+                >
+                  Analysis
+                </button>
+              </div>
+
+              {viewMode === 'focus' && (
+                <button
+                  type="button"
+                  className="pq-btn pq-compact-btn pq-immersive-launch-btn"
+                  onClick={() => setIsImmersive(true)}
+                  title="Open full-screen distraction-free Exam Booklet"
+                >
+                  ⛶ Immersive
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Row 2: Single Minimalist Control Bar (Topic/Theme ONLY + Search + On-demand Filters Popover) */}
+          <div className="pq-control-bar">
+            {subject !== 'ALL' && subject !== 'HUB' && (
+              <div className="pq-ctrl-topic-wrap">
+                <select
+                  className="pq-ctrl-select"
+                  value={topic}
+                  onChange={e => {
+                    setTopic(e.target.value);
+                    resetPage();
+                  }}
+                  aria-label={`Select theme or topic in ${subject}`}
+                >
+                  <option value="ALL">
+                    All {subject} themes ({totalSubjectQs})
+                  </option>
+                  {activeSubjectTopicGroups.map(group => (
+                    group.label ? (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.items.map(([t, count]) => (
+                          <option key={t} value={t}>{t} ({count})</option>
+                        ))}
+                      </optgroup>
+                    ) : (
+                      group.items.map(([t, count]) => (
+                        <option key={t} value={t}>{t} ({count})</option>
+                      ))
+                    )
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <div className="pq-ctrl-search">
+              <Search size={16} className="pq-ctrl-search-icon" />
+              <input
+                ref={searchRef}
+                value={query}
+                onChange={e => onSearch(e.target.value)}
+                placeholder={
+                  subject !== 'ALL' && subject !== 'HUB'
+                    ? `Search in ${subject}…`
+                    : 'Search across all subjects…'
+                }
+                aria-label="Search previous year questions"
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="pq-search-clear"
+                  onClick={clearSearch}
+                  aria-label="Clear search"
                 >
                   ✕
                 </button>
               )}
             </div>
-          </div>
 
-          {/* 1. Subject */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Subject</label>
-            <select
-              className="pq-sb-select"
-              value={subject}
-              onChange={e => {
-                const val = e.target.value;
-                if (val === 'HUB') {
-                  setSubject('HUB');
-                } else {
-                  setSubject(val);
-                  setTopic('ALL');
-                }
-                resetPage();
-                if (mobileFilterOpen) setMobileFilterOpen(false);
-              }}
-            >
-              {subjectStats.map(s => (
-                <option key={s.name} value={s.name}>
-                  {s.meta?.icon || '📚'} {s.name} ({s.count})
-                </option>
-              ))}
-              <option value="ALL">📚 All Subjects ({metadata?.totalQuestions || 2528})</option>
-              <option value="HUB">✨ View Subject Overview Hub</option>
-            </select>
-          </div>
-
-          {/* 2. Topic */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Topic</label>
-            <select
-              className="pq-sb-select"
-              value={topic}
-              onChange={e => {
-                setTopic(e.target.value);
-                resetPage();
-                if (mobileFilterOpen) setMobileFilterOpen(false);
-              }}
-              disabled={subject === 'ALL' && activeSubjectTopics.length === 0}
-            >
-              <option value="ALL">
-                {subject !== 'ALL' && subject !== 'HUB' ? `All ${subject} topics (${totalSubjectQs})` : 'All topics'}
-              </option>
-              {activeSubjectTopicGroups.map(group => (
-                group.label ? (
-                  <optgroup key={group.label} label={group.label}>
-                    {group.items.map(([t, count]) => (
-                      <option key={t} value={t}>{t} ({count})</option>
-                    ))}
-                  </optgroup>
-                ) : (
-                  group.items.map(([t, count]) => (
-                    <option key={t} value={t}>{t} ({count})</option>
-                  ))
-                )
-              ))}
-            </select>
-          </div>
-
-          {/* 3. Exam */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Exam</label>
-            <div className="pq-sb-pill-list">
-              {[
-                ['ALL', 'All Exams'],
-                ['UPSC CSE', 'CSE (Civil Services)'],
-                ['CDS', 'CDS (Defense)'],
-              ].map(([val, label]) => (
-                <button
-                  key={val}
-                  type="button"
-                  className={`pq-sb-pill-btn ${exam === val ? 'is-active' : ''}`}
-                  onClick={() => { setExam(val); resetPage(); }}
-                >
-                  <span className="pq-sb-pill-indicator">{exam === val ? '☑' : '☐'}</span>
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 4. Year */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Year</label>
-            <div className="pq-sb-pill-list">
-              {YEAR_BUCKETS.map(([val, label]) => (
-                <button
-                  key={val}
-                  type="button"
-                  className={`pq-sb-pill-btn ${years === val ? 'is-active' : ''}`}
-                  onClick={() => { setYears(val); resetPage(); }}
-                >
-                  <span className="pq-sb-pill-indicator">{years === val ? '☑' : '☐'}</span>
-                  <span>{val === 'ALL' ? 'All years' : label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 5. Question status */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Question status</label>
-            <div className="pq-sb-pill-list">
-              {showOptions.map(([val, label]) => (
-                <button
-                  key={val}
-                  type="button"
-                  className={`pq-sb-pill-btn ${show === val ? 'is-active' : ''}`}
-                  onClick={() => {
-                    if (val !== 'ALL' && !isAuthenticated) {
-                      setAuthGateReason('Sign in free to filter by Unattempted, Wrong, Mistake Notebook, and Bookmarked questions.');
-                      return;
-                    }
-                    setShow(val);
-                    resetPage();
-                  }}
-                >
-                  <span className="pq-sb-pill-indicator">{show === val ? '☑' : '☐'}</span>
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 6. Format */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Format</label>
-            <div className="pq-sb-pill-list">
+            <div className="pq-filters-wrap" ref={filtersPopoverRef}>
               <button
                 type="button"
-                className={`pq-sb-pill-btn ${patternFilter === 'ALL' ? 'is-active' : ''}`}
-                onClick={() => { setPatternFilter('ALL'); resetPage(); }}
+                className={`pq-ctrl-filter-btn ${filtersOpen || extraFilterCount > 0 ? 'is-active' : ''}`}
+                aria-expanded={filtersOpen}
+                aria-haspopup="dialog"
+                onClick={() => setFiltersOpen(o => !o)}
               >
-                <span className="pq-sb-pill-indicator">{patternFilter === 'ALL' ? '☑' : '☐'}</span>
-                <span>All Formats</span>
-              </button>
-              <button
-                type="button"
-                className={`pq-sb-pill-btn ${patternFilter === 'NEW' ? 'is-active' : ''}`}
-                onClick={() => {
-                  requireAuthOrRun(
-                    'Sign in free to filter by New UPSC Pattern (Statement I/II & Pair-based) questions.',
-                    () => {
-                      setPatternFilter(patternFilter === 'NEW' ? 'ALL' : 'NEW');
-                      resetPage();
-                    }
-                  );
-                }}
-              >
-                <span className="pq-sb-pill-indicator">{patternFilter === 'NEW' ? '☑' : '☐'}</span>
-                <span>🔥 New pattern ({activeSubjectNewPatternCount || totalNewPatternCount})</span>
-              </button>
-            </div>
-          </div>
-
-          {/* 7. Flow / Sort */}
-          <div className="pq-sb-group">
-            <label className="pq-sb-label">Flow</label>
-            <div className="pq-seg" style={{ width: '100%' }}>
-              <button
-                type="button"
-                style={{ flex: 1 }}
-                className={sortOrder === 'syllabus' ? 'is-active' : ''}
-                onClick={() => { setSortOrder('syllabus'); resetPage(); }}
-              >
-                📚 Syllabus
-              </button>
-              <button
-                type="button"
-                style={{ flex: 1 }}
-                className={sortOrder === 'exam' ? 'is-active' : ''}
-                onClick={() => { setSortOrder('exam'); resetPage(); }}
-              >
-                ⏱️ Year
-              </button>
-            </div>
-          </div>
-
-          {/* 8. Quick Actions & Apply */}
-          <div className="pq-sb-actions">
-            <button
-              type="button"
-              onClick={() =>
-                requireAuthOrRun(
-                  'Sign in free to launch step-by-step Practice Mode.',
-                  () => { window.location.href = practiceUrl; }
-                )
-              }
-              className="pq-btn pq-btn-primary"
-              style={{ width: '100%', justifyContent: 'center', fontWeight: 800 }}
-            >
-              <Play size={14} fill="currentColor" /> Attempt in Practice Mode
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                requireAuthOrRun(
-                  'Sign in free to build custom multi-subject practice tests.',
-                  () => setQuizModalOpen(true)
-                )
-              }
-              className="pq-btn"
-              style={{ width: '100%', justifyContent: 'center', fontWeight: 700 }}
-            >
-              <Sparkles size={14} /> Build Custom Quiz
-            </button>
-            {mobileFilterOpen && (
-              <button
-                type="button"
-                className="pq-btn pq-btn-primary"
-                style={{ width: '100%', marginTop: '4px' }}
-                onClick={() => setMobileFilterOpen(false)}
-              >
-                View {totalFiltered} Questions →
-              </button>
-            )}
-          </div>
-        </aside>
-
-        {/* ============================================================= */}
-        {/* RIGHT / MAIN STAGE: QUESTIONS & SEARCH */}
-        {/* ============================================================= */}
-        <div className="pq-center-stage">
-          {/* Top Bar with Search & Subject Header */}
-          <div className="pq-center-topbar">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <button className="pq-back-btn" onClick={() => setSubject('HUB')}>
-                  <ArrowLeft size={13} /> Subject Hub
-                </button>
-                <span className="pq-focus-meta">UPSC CSE &amp; CDS 2011–2026</span>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                {mistakeCount > 0 && (
-                  <button
-                    className={`pq-btn ${show === 'MISTAKES' ? 'is-active' : ''}`}
-                    style={{ padding: '6px 12px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: 5, borderColor: 'var(--pq-gold)', color: 'var(--pq-gold)' }}
-                    onClick={() =>
-                      requireAuthOrRun(
-                        'Sign in free to filter by your personal Mistake Notebook.',
-                        () => {
-                          setShow(show === 'MISTAKES' ? 'ALL' : 'MISTAKES');
-                          resetPage();
-                        }
-                      )
-                    }
-                  >
-                    <BookOpen size={13} /> Notebook ({mistakeCount})
-                  </button>
+                <SlidersHorizontal size={14} />
+                <span>Filters</span>
+                {extraFilterCount > 0 && (
+                  <span className="pq-filter-count">{extraFilterCount}</span>
                 )}
-              </div>
-            </div>
+              </button>
 
-            {/* Universal Search Bar */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div className="pq-search" style={{ flex: '1 1 200px', minWidth: 0, margin: 0 }}>
-                <Search size={18} />
-                <input
-                  ref={searchRef}
-                  value={query}
-                  onChange={e => onSearch(e.target.value)}
-                  placeholder={subject !== 'ALL' && subject !== 'HUB'
-                    ? `Search keywords in ${subject} (e.g. Article 21, Money Bill, Preamble)...`
-                    : 'Search any keyword, article or theme across all subjects...'}
-                  aria-label="Search previous year questions"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    className="pq-search-clear"
-                    onClick={clearSearch}
-                    aria-label="Clear search"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
+              {filtersOpen && (
+                <div className="pq-filters-popover" role="dialog" aria-label="Question filters">
+                  <div className="pq-fp-head">
+                    <span className="pq-fp-title">Refine questions</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      {(topic !== 'ALL' || extraFilterCount > 0 || query) && (
+                        <button
+                          type="button"
+                          className="pq-sb-reset-btn"
+                          onClick={resetAllFilters}
+                        >
+                          Reset
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="pq-sb-close-btn"
+                        onClick={() => setFiltersOpen(false)}
+                        aria-label="Close filters"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
 
-              {subject !== 'ALL' && (
-                <button
-                  type="button"
-                  className="pq-btn"
-                  onClick={() =>
-                    requireAuthOrRun(
-                      'Sign in free to search across all 10 subjects simultaneously.',
-                      () => {
-                        setSubject('ALL');
-                        resetPage();
-                      }
-                    )
-                  }
-                  style={{
-                    padding: '9px 13px',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    whiteSpace: 'nowrap',
-                  }}
-                  title="Search across all 2,528 questions"
-                >
-                  <Globe2 size={13} style={{ color: 'var(--color-blue, #3b82f6)' }} />
-                  <span>Search all subjects</span>
-                </button>
+                  {/* Exam */}
+                  <div className="pq-fp-group">
+                    <div className="pq-sb-label">Exam</div>
+                    <div className="pq-fp-chips">
+                      {[
+                        ['ALL', 'All Exams'],
+                        ['UPSC CSE', 'CSE'],
+                        ['CDS', 'CDS'],
+                      ].map(([val, label]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          className={`pq-fp-chip ${exam === val ? 'is-active' : ''}`}
+                          onClick={() => { setExam(val); resetPage(); }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Year */}
+                  <div className="pq-fp-group">
+                    <div className="pq-sb-label">Year</div>
+                    <div className="pq-fp-chips">
+                      {YEAR_BUCKETS.map(([val, label]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          className={`pq-fp-chip ${years === val ? 'is-active' : ''}`}
+                          onClick={() => { setYears(val); resetPage(); }}
+                        >
+                          {val === 'ALL' ? 'All years' : label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Question status */}
+                  <div className="pq-fp-group">
+                    <div className="pq-sb-label">Status</div>
+                    <div className="pq-fp-chips">
+                      {showOptions.map(([val, label]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          className={`pq-fp-chip ${show === val ? 'is-active' : ''}`}
+                          onClick={() => {
+                            if (val !== 'ALL' && !isAuthenticated) {
+                              setAuthGateReason('Sign in free to filter by Unattempted, Wrong, Mistake Notebook, and Bookmarked questions.');
+                              return;
+                            }
+                            setShow(val);
+                            resetPage();
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Format */}
+                  <div className="pq-fp-group">
+                    <div className="pq-sb-label">Format</div>
+                    <div className="pq-fp-chips">
+                      <button
+                        type="button"
+                        className={`pq-fp-chip ${patternFilter === 'ALL' ? 'is-active' : ''}`}
+                        onClick={() => { setPatternFilter('ALL'); resetPage(); }}
+                      >
+                        All Formats
+                      </button>
+                      <button
+                        type="button"
+                        className={`pq-fp-chip ${patternFilter === 'NEW' ? 'is-active' : ''}`}
+                        onClick={() => {
+                          requireAuthOrRun(
+                            'Sign in free to filter by New UPSC Pattern (Statement I/II & Pair-based) questions.',
+                            () => {
+                              setPatternFilter(patternFilter === 'NEW' ? 'ALL' : 'NEW');
+                              resetPage();
+                            }
+                          );
+                        }}
+                      >
+                        New Pattern ({activeSubjectNewPatternCount || totalNewPatternCount})
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Order / Flow */}
+                  <div className="pq-fp-group">
+                    <div className="pq-sb-label">Order</div>
+                    <div className="pq-seg" style={{ width: '100%' }}>
+                      <button
+                        type="button"
+                        style={{ flex: 1 }}
+                        className={sortOrder === 'syllabus' ? 'is-active' : ''}
+                        onClick={() => { setSortOrder('syllabus'); resetPage(); }}
+                      >
+                        Syllabus
+                      </button>
+                      <button
+                        type="button"
+                        style={{ flex: 1 }}
+                        className={sortOrder === 'exam' ? 'is-active' : ''}
+                        onClick={() => { setSortOrder('exam'); resetPage(); }}
+                      >
+                        Newest Year
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="pq-fp-actions">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFiltersOpen(false);
+                        requireAuthOrRun(
+                          'Sign in free to launch step-by-step Practice Mode.',
+                          () => { window.location.href = practiceUrl; }
+                        );
+                      }}
+                      className="pq-btn pq-btn-primary"
+                      style={{ width: '100%', justifyContent: 'center', fontWeight: 700 }}
+                    >
+                      <Play size={14} fill="currentColor" /> Attempt in Practice Mode
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFiltersOpen(false);
+                        requireAuthOrRun(
+                          'Sign in free to build custom multi-subject practice tests.',
+                          () => setQuizModalOpen(true)
+                        );
+                      }}
+                      className="pq-btn"
+                      style={{ width: '100%', justifyContent: 'center', fontWeight: 700 }}
+                    >
+                      <Sparkles size={14} /> Build Custom Quiz
+                    </button>
+                    {subject !== 'ALL' && (
+                      <button
+                        type="button"
+                        className="pq-btn"
+                        style={{ width: '100%', justifyContent: 'center', fontWeight: 600 }}
+                        onClick={() => {
+                          setFiltersOpen(false);
+                          requireAuthOrRun(
+                            'Sign in free to search across all 10 subjects simultaneously.',
+                            () => {
+                              setSubject('ALL');
+                              setTopic('ALL');
+                              resetPage();
+                            }
+                          );
+                        }}
+                      >
+                        <Globe2 size={14} /> Search across all subjects
+                      </button>
+                    )}
+                  </div>
+                </div>
               )}
-            </div>
-          </div>
-
-          {/* Mobile Filter Trigger Bar (Only visible < 1024px) */}
-          <div className="pq-mobile-filter-bar">
-            <button
-              type="button"
-              className="pq-mobile-filter-btn"
-              onClick={() => setMobileFilterOpen(true)}
-            >
-              <SlidersHorizontal size={14} />
-              <span>Filters</span>
-              {activeChips.length > 0 && (
-                <span className="pq-mobile-filter-badge">{activeChips.length}</span>
-              )}
-            </button>
-
-            <div className="pq-view-mode-toggle">
-              <button
-                type="button"
-                className={`pq-vmt-btn ${viewMode === 'list' ? 'is-active' : ''}`}
-                onClick={() => {
-                  setViewMode('list');
-                  setIsImmersive(false);
-                }}
-              >
-                📑 List
-              </button>
-              <button
-                type="button"
-                className={`pq-vmt-btn ${viewMode === 'focus' ? 'is-active' : ''}`}
-                onClick={() => activateFocusMode(true)}
-              >
-                🎯 Focus
-              </button>
-              <button
-                type="button"
-                className="pq-vmt-btn"
-                onClick={() => {
-                  setExperienceMode('guided');
-                  setIsImmersive(false);
-                }}
-              >
-                📊 Analysis
-              </button>
             </div>
           </div>
 
@@ -1780,12 +1737,12 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
           {searching && matchingConcepts.length > 0 && (
             <div
               style={{
-                marginBottom: '16px',
+                marginBottom: '6px',
                 padding: '16px 18px',
-                borderRadius: '16px',
+                borderRadius: '14px',
                 background:
                   'linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(99, 102, 241, 0.05))',
-                border: '1.5px solid rgba(59, 130, 246, 0.28)',
+                border: '1px solid rgba(59, 130, 246, 0.25)',
               }}
             >
               <div
@@ -1807,7 +1764,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em',
-                    color: '#3b82f6',
+                    color: '#2563eb',
                   }}
                 >
                   <Tag size={14} />
@@ -1836,8 +1793,8 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
                       textAlign: 'left',
                       padding: '14px 16px',
                       borderRadius: '12px',
-                      background: 'var(--pq-surface, #ffffff)',
-                      border: '1px solid var(--pq-border, #e2e8f0)',
+                      background: 'var(--pq-card, #ffffff)',
+                      border: '1px solid var(--pq-line, #e2e8f0)',
                       cursor: 'pointer',
                       display: 'flex',
                       flexDirection: 'column',
@@ -1892,7 +1849,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
                           lineHeight: 1.35,
                         }}
                       >
-                        #{concept.term}
+                        {concept.term}
                       </div>
 
                       {concept.shortNote && (
@@ -1915,8 +1872,8 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
                     <div
                       style={{
                         fontSize: '12px',
-                        fontWeight: 800,
-                        color: '#3b82f6',
+                        fontWeight: 700,
+                        color: 'var(--color-link, #1d4ed8)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '4px',
@@ -1931,14 +1888,9 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
             </div>
           )}
 
-          {/* Feed Header with Question Count, Active Filter Chips, and View Switcher */}
-          <div className="pq-feed-header">
-            <div className="pq-feed-meta-row">
-              <span className="pq-feed-count">
-                {totalFiltered} questions
-              </span>
-
-              {/* Active Filter Dismissible Chips */}
+          {/* Active Filter Chips (shown only when optional refinements are applied) */}
+          {activeChips.length > 0 && (
+            <div className="pq-active-chips-row">
               <div className="pq-active-chips">
                 {activeChips.map(chip => (
                   <button
@@ -1964,57 +1916,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
                 )}
               </div>
             </div>
-
-            {/* Desktop View Switcher: List View vs 1-by-1 Focus */}
-            <div className="pq-desktop-view-switcher" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div className="pq-view-mode-toggle">
-                <button
-                  type="button"
-                  className={`pq-vmt-btn ${viewMode === 'list' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setViewMode('list');
-                    setIsImmersive(false);
-                  }}
-                  title="List View: Scroll through questions"
-                >
-                  <span>📑</span>
-                  <span>List View</span>
-                </button>
-                <button
-                  type="button"
-                  className={`pq-vmt-btn ${viewMode === 'focus' ? 'is-active' : ''}`}
-                  onClick={() => activateFocusMode(false)}
-                  title="1-by-1 Focus: Practice one question at a time"
-                >
-                  <span>🎯</span>
-                  <span>1-by-1 Focus</span>
-                </button>
-                <button
-                  type="button"
-                  className="pq-vmt-btn"
-                  onClick={() => {
-                    setExperienceMode('guided');
-                    setIsImmersive(false);
-                  }}
-                  title="Open 3-Step PYQ Analysis Dashboard (Overview → Subject → Theme)"
-                >
-                  <span>📊</span>
-                  <span>3-Step Analysis</span>
-                </button>
-              </div>
-              {viewMode === 'focus' && (
-                <button
-                  type="button"
-                  className="pq-btn pq-immersive-launch-btn"
-                  onClick={() => setIsImmersive(true)}
-                  title="Open full-screen distraction-free Exam Booklet mode"
-                >
-                  <span>⛶</span>
-                  <span>Immersive</span>
-                </button>
-              )}
-            </div>
-          </div>
+          )}
 
           {/* Question Stage Content */}
           <main ref={feedTopRef}>
@@ -2140,12 +2042,7 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
                           isJumpOpen={immersiveJumpOpen}
                           docTheme={docTheme}
                           onToggleTheme={toggleDocTheme}
-                          onExitImmersive={() => {
-                            if (typeof window !== 'undefined' && window.innerWidth < 768) {
-                              setViewMode('list');
-                            }
-                            setIsImmersive(false);
-                          }}
+                          onExitImmersive={() => setIsImmersive(false)}
                         />
                       )}
 
@@ -2854,9 +2751,11 @@ function QuestionCard({
   const displayQNo = qNumber || 1;
   const paperQNo = q.questionNo;
   const [eliminatedOpts, setEliminatedOpts] = useState({});
+  const [solutionOpen, setSolutionOpen] = useState(true);
 
   useEffect(() => {
     setEliminatedOpts({});
+    setSolutionOpen(true);
   }, [q.id]);
 
   const toggleEliminateOpt = (e, label) => {
@@ -2866,148 +2765,192 @@ function QuestionCard({
   };
 
   return (
-    <article className={`pq-card pq-qcard ${isImmersive ? 'is-immersive-card' : ''} ${attempt ? (attempt.ok ? 'is-ok' : 'is-bad') : ''}`}>
-      {/* UPSC Official Exam Booklet Header (Hidden in Immersive Mode) */}
-      {!isImmersive && (
-        <div className="pq-paper-header">
-          <div className="pq-paper-header-rule" />
-          <div className="pq-paper-header-title">
-            {q.examName || 'UPSC CSE'} &middot; {q.examYear ? `PRELIMS ${q.examYear}` : 'PRELIMS'} &middot; PAPER I
-          </div>
-          <div className="pq-paper-header-rule" />
-        </div>
-      )}
-
-      <div className="pq-qhead">
-        <div className="pq-tags">
-          <span className="pq-tag pq-tag-exam">{q.examName} {q.examYear}</span>
-          {paperQNo ? <span className="pq-tag pq-tag-q" title={`Question #${paperQNo} in official ${q.examName} ${q.examYear} paper`}>Paper Q.{paperQNo}</span> : null}
-          <span className="pq-tag pq-tag-topic" title={q.srcTopic}>{q.srcTopic}</span>
-          {isPair && <span className="pq-tag pq-tag-new-pattern">🔥 Pair-Based</span>}
-          {isStmt && <span className="pq-tag pq-tag-new-pattern">🔥 Statement I &amp; II</span>}
-          <span className={`pq-tag ${diff.cls}`}>{diff.label}</span>
-        </div>
-        {isImmersive ? (
-          <div className="pq-imm-inline-tools">
-            {onToggleJump && (
-              <button
-                type="button"
-                className={`pq-imm-mini-btn ${isJumpOpen ? 'is-on' : ''}`}
-                onClick={onToggleJump}
-                title="Jump to Question"
-                aria-label="Jump to Question"
-              >
-                #
-              </button>
-            )}
-            <button
-              type="button"
-              className={`pq-imm-mini-btn ${bookmarked ? 'is-on' : ''}`}
-              onClick={onBookmark}
-              aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
-            >
-              <Bookmark size={14} fill={bookmarked ? 'currentColor' : 'none'} />
-            </button>
-            {onToggleTheme && (
-              <button
-                type="button"
-                className="pq-imm-mini-btn"
-                onClick={onToggleTheme}
-                aria-label="Toggle Light/Dark Theme"
-              >
-                {docTheme === 'dark' ? '☀️' : '🌙'}
-              </button>
-            )}
-            {onExitImmersive && (
-              <button
-                type="button"
-                className="pq-imm-mini-btn is-exit"
-                onClick={onExitImmersive}
-                title="Exit full-screen view"
-                aria-label="Exit full-screen view"
-              >
-                ✕
-              </button>
-            )}
-          </div>
-        ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Link
-              href={`/prelims/pyq/${generateQuestionSlug(q)}`}
-              className="pq-icon-btn"
-              title="Open dedicated question view"
-              aria-label="Open dedicated question view"
-            >
-              <ExternalLink size={15} />
-            </Link>
-            <button
-              className={`pq-icon-btn ${bookmarked ? 'is-on' : ''}`}
-              onClick={onBookmark}
-              aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
-              aria-pressed={bookmarked}
-            >
-              <Bookmark size={17} fill={bookmarked ? 'currentColor' : 'none'} />
-            </button>
+    <div className="pq-q-stack">
+      <article className={`pq-card pq-qcard ${isImmersive ? 'is-immersive-card' : ''} ${attempt ? (attempt.ok ? 'is-ok' : 'is-bad') : ''}`}>
+        {/* UPSC Official Exam Booklet Header (Hidden in Immersive Mode) */}
+        {!isImmersive && (
+          <div className="pq-paper-header">
+            <div className="pq-paper-header-rule" />
+            <div className="pq-paper-header-title">
+              {q.examName || 'UPSC CSE'} &middot; {q.examYear ? `PRELIMS ${q.examYear}` : 'PRELIMS'} &middot; PAPER I
+            </div>
+            <div className="pq-paper-header-rule" />
           </div>
         )}
-      </div>
 
-      <StemView stem={q.stem} qNo={displayQNo} interactiveElimination={true} />
-
-      <div className="pq-opts" role="group" aria-label="Answer options">
-        {options.map(o => {
-          const isOptElim = !done && Boolean(eliminatedOpts[o.label]);
-          let cls = 'pq-opt';
-          if (done && !dropped) {
-            if (o.label === q.correctLabel) cls += ' is-correct';
-            else if (attempt && o.label === attempt.sel) cls += ' is-wrong';
-            else cls += ' is-faded';
-          } else if (isOptElim) {
-            cls += ' is-opt-eliminated';
-          }
-          return (
-            <div key={o.label} className="pq-opt-row-wrap">
-              <button className={cls} disabled={done} onClick={() => onPick(q, o.label)}>
-                <span className="pq-opt-radio">
-                  {done && o.label === q.correctLabel ? (
-                    <span className="pq-opt-radio-dot is-correct" />
-                  ) : attempt && o.label === attempt.sel && !attempt.ok ? (
-                    <span className="pq-opt-radio-dot is-wrong" />
-                  ) : null}
-                </span>
-                <span className="pq-opt-l">({String(o.label).toLowerCase()})</span>
-                <span className="pq-opt-t">{o.text}</span>
-              </button>
-              {!done && (
+        <div className="pq-qhead">
+          <div className="pq-tags">
+            <span className="pq-tag pq-tag-exam">{q.examName} {q.examYear}</span>
+            {paperQNo ? <span className="pq-tag pq-tag-q" title={`Question #${paperQNo} in official ${q.examName} ${q.examYear} paper`}>Paper Q.{paperQNo}</span> : null}
+            <span className="pq-tag pq-tag-topic" title={q.srcTopic}>{q.srcTopic}</span>
+            {isPair && <span className="pq-tag pq-tag-new-pattern">Pair-Based</span>}
+            {isStmt && <span className="pq-tag pq-tag-new-pattern">Statement I &amp; II</span>}
+            <span className={`pq-tag ${diff.cls}`}>{diff.label}</span>
+          </div>
+          {isImmersive ? (
+            <div className="pq-imm-inline-tools">
+              {onToggleJump && (
                 <button
                   type="button"
-                  className={`pq-opt-elim-btn ${isOptElim ? 'is-active' : ''}`}
-                  onClick={(e) => toggleEliminateOpt(e, o.label)}
-                  title={isOptElim ? 'Restore option' : 'Cross out / eliminate option'}
-                  aria-label={isOptElim ? `Restore option ${o.label}` : `Eliminate option ${o.label}`}
+                  className={`pq-imm-mini-btn ${isJumpOpen ? 'is-on' : ''}`}
+                  onClick={onToggleJump}
+                  title="Jump to Question"
+                  aria-label="Jump to Question"
                 >
-                  {isOptElim ? '↺' : '✕'}
+                  #
+                </button>
+              )}
+              <button
+                type="button"
+                className={`pq-imm-mini-btn ${bookmarked ? 'is-on' : ''}`}
+                onClick={onBookmark}
+                aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
+              >
+                <Bookmark size={14} fill={bookmarked ? 'currentColor' : 'none'} />
+              </button>
+              {onToggleTheme && (
+                <button
+                  type="button"
+                  className="pq-imm-mini-btn"
+                  onClick={onToggleTheme}
+                  aria-label="Toggle Light/Dark Theme"
+                >
+                  {docTheme === 'dark' ? '☀️' : '🌙'}
+                </button>
+              )}
+              {onExitImmersive && (
+                <button
+                  type="button"
+                  className="pq-imm-mini-btn is-exit"
+                  onClick={onExitImmersive}
+                  title="Exit full-screen view"
+                  aria-label="Exit full-screen view"
+                >
+                  ✕
                 </button>
               )}
             </div>
-          );
-        })}
-      </div>
-
-      {done && (
-        <div className={`pq-verdict ${attempt ? (attempt.ok ? 'is-ok' : 'is-bad') : ''}`}>
-          {dropped ? (
-            <b>UPSC dropped this question — there is no official answer key.</b>
-          ) : attempt ? (
-            attempt.ok ? (
-              <b>✓ Correct — ({q.correctLabel.toUpperCase()})</b>
-            ) : (
-              <><b>✗ Not quite.</b> You chose ({attempt.sel.toUpperCase()}); the answer is <b>({q.correctLabel.toUpperCase()})</b>{correctOpt ? ` — ${correctOpt.text}` : ''}.</>
-            )
           ) : (
-            <><b>Answer: ({q.correctLabel.toUpperCase()})</b>{correctOpt ? ` — ${correctOpt.text}` : ''}</>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Link
+                href={`/prelims/pyq/${generateQuestionSlug(q)}`}
+                className="pq-icon-btn"
+                title="Open dedicated question view"
+                aria-label="Open dedicated question view"
+              >
+                <ExternalLink size={15} />
+              </Link>
+              <button
+                className={`pq-icon-btn ${bookmarked ? 'is-on' : ''}`}
+                onClick={onBookmark}
+                aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
+                aria-pressed={bookmarked}
+              >
+                <Bookmark size={17} fill={bookmarked ? 'currentColor' : 'none'} />
+              </button>
+            </div>
           )}
-          {explanationText && <div className="pq-verdict-exp">{explanationText}</div>}
+        </div>
+
+        <StemView stem={q.stem} qNo={displayQNo} interactiveElimination={true} />
+
+        <div className="pq-opts" role="group" aria-label="Answer options">
+          {options.map(o => {
+            const isOptElim = !done && Boolean(eliminatedOpts[o.label]);
+            let cls = 'pq-opt';
+            if (done && !dropped) {
+              if (o.label === q.correctLabel) cls += ' is-correct';
+              else if (attempt && o.label === attempt.sel) cls += ' is-wrong';
+              else cls += ' is-faded';
+            } else if (isOptElim) {
+              cls += ' is-opt-eliminated';
+            }
+            return (
+              <div key={o.label} className="pq-opt-row-wrap">
+                <button className={cls} disabled={done} onClick={() => onPick(q, o.label)}>
+                  <span className="pq-opt-radio">
+                    {done && o.label === q.correctLabel ? (
+                      <span className="pq-opt-radio-dot is-correct" />
+                    ) : attempt && o.label === attempt.sel && !attempt.ok ? (
+                      <span className="pq-opt-radio-dot is-wrong" />
+                    ) : null}
+                  </span>
+                  <span className="pq-opt-l">({String(o.label).toLowerCase()})</span>
+                  <span className="pq-opt-t">{o.text}</span>
+                </button>
+                {!done && (
+                  <button
+                    type="button"
+                    className={`pq-opt-elim-btn ${isOptElim ? 'is-active' : ''}`}
+                    onClick={(e) => toggleEliminateOpt(e, o.label)}
+                    title={isOptElim ? 'Restore option' : 'Cross out / eliminate option'}
+                    aria-label={isOptElim ? `Restore option ${o.label}` : `Eliminate option ${o.label}`}
+                  >
+                    {isOptElim ? '↺' : '✕'}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {!isImmersive && (
+          <>
+            <div className="pq-qfoot">
+              {done ? (
+                <>
+                  <button type="button" className="pq-reveal" onClick={onTryAgain}>↺ Try again</button>
+                  <button
+                    type="button"
+                    className="pq-reveal pq-sol-toggle"
+                    onClick={() => setSolutionOpen(s => !s)}
+                    aria-expanded={solutionOpen}
+                  >
+                    {solutionOpen ? 'Hide solution' : 'Show solution'}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <span className="pq-qfoot-tip">Tap an option to check your answer.</span>
+                  <button type="button" className="pq-reveal" onClick={onReveal}>Show answer</button>
+                </>
+              )}
+            </div>
+
+            {/* Official Booklet Page Footer (Light Paper Theme) */}
+            <div className="pq-paper-footer">
+              <span className="pq-paper-footer-meta">
+                {q.examName ? `${q.examName.toUpperCase()} ${q.examYear || ''}` : 'UPSC CSE (P)'} &middot; GS PAPER I {paperQNo ? `· Paper Q.${paperQNo}` : ''}
+              </span>
+              {totalCount ? (
+                <span className="pq-paper-footer-counter">
+                  {displayQNo} / {totalCount}
+                </span>
+              ) : null}
+            </div>
+          </>
+        )}
+      </article>
+
+      {done && (isImmersive || solutionOpen) && (
+        <section className="pq-sol-card" aria-label="Detailed solution">
+          <div className={`pq-sol-verdict ${attempt ? (attempt.ok ? 'is-ok' : 'is-bad') : 'is-revealed'}`}>
+            <div className="pq-sol-verdict-line">
+              {dropped ? (
+                <b>UPSC dropped this question — there is no official answer key.</b>
+              ) : attempt ? (
+                attempt.ok ? (
+                  <b>✓ Correct — ({q.correctLabel.toUpperCase()})</b>
+                ) : (
+                  <><b>✕ You chose ({attempt.sel.toUpperCase()})</b> · Correct answer is <b>({q.correctLabel.toUpperCase()})</b>{correctOpt ? ` — ${correctOpt.text}` : ''}.</>
+                )
+              ) : (
+                <><b>Answer: ({q.correctLabel.toUpperCase()})</b>{correctOpt ? ` — ${correctOpt.text}` : ''}</>
+              )}
+            </div>
+            {explanationText && <div className="pq-sol-verdict-exp">{explanationText}</div>}
+          </div>
+
           {(analysis || q.deepDiveLocked) && (
             <PyqDeepDive
               analysis={analysis}
@@ -3020,35 +2963,8 @@ function QuestionCard({
               correctLabel={q.correctLabel}
             />
           )}
-        </div>
+        </section>
       )}
-
-      {!isImmersive && (
-        <>
-          <div className="pq-qfoot">
-            {done ? (
-              <button className="pq-reveal" onClick={onTryAgain}>↺ Try again</button>
-            ) : (
-              <>
-                <span className="pq-qfoot-tip">Tap an option to check your answer.</span>
-                <button className="pq-reveal" onClick={onReveal}>Show answer</button>
-              </>
-            )}
-          </div>
-
-          {/* Official Booklet Page Footer (Light Paper Theme) */}
-          <div className="pq-paper-footer">
-            <span className="pq-paper-footer-meta">
-              {q.examName ? `${q.examName.toUpperCase()} ${q.examYear || ''}` : 'UPSC CSE (P)'} &middot; GS PAPER I {paperQNo ? `· Paper Q.${paperQNo}` : ''}
-            </span>
-            {totalCount ? (
-              <span className="pq-paper-footer-counter">
-                {displayQNo} / {totalCount}
-              </span>
-            ) : null}
-          </div>
-        </>
-      )}
-    </article>
+    </div>
   );
 }

@@ -17,23 +17,27 @@ export default function ThemeToggle() {
     return null; // Return null on server and first render to avoid hydration mismatch
   }
 
+  const isLightActive = !theme || theme === 'light' || theme === 'sepia';
+
   return (
     <div className="theme-toggle-container">
+      <button
+        onClick={() => setTheme('light')}
+        className={`theme-btn ${isLightActive ? 'active' : ''}`}
+        aria-label="Light Mode"
+        aria-pressed={isLightActive}
+      >
+        <Sun size={14} />
+        <span>Light</span>
+      </button>
       <button
         onClick={() => setTheme('dark')}
         className={`theme-btn ${theme === 'dark' ? 'active' : ''}`}
         aria-label="Dark Mode"
+        aria-pressed={theme === 'dark'}
       >
         <Moon size={14} />
         <span>Dark</span>
-      </button>
-      <button
-        onClick={() => setTheme('light')}
-        className={`theme-btn ${theme === 'light' || theme === 'sepia' ? 'active' : ''}`}
-        aria-label="Light Mode"
-      >
-        <Sun size={14} />
-        <span>Light</span>
       </button>
 
       <style jsx>{`

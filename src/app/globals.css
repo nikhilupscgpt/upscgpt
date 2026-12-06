@@ -7,6 +7,8 @@
 }
 
 :root {
+  color-scheme: light;
+
   /* Typography Tokens */
   --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -14,7 +16,67 @@
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-outfit: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Default: Dark Theme (Midnight Library) */
+  /* Default: Humanised Light Theme (Editorial Study Desk) */
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F1EFEA;
+  --bg-card: #ffffff;
+  --bg-hover: #f3f0e9;
+  --bg-input: #ffffff;
+  --border-color: #E2E8F0;
+  --border-hover: #cbd5e1;
+  --text-primary: #0B132B;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --hero-bg-gradient: radial-gradient(circle at 50% -20%, #e2e8f0 0%, #FAF8F5 80%);
+
+  /* Brand Signature */
+  --brand-navy: #0b132b;
+  --brand-blue: #1d4ed8;
+  --brand-violet: #6d28d9;
+  --brand-gradient: linear-gradient(135deg, #1d4ed8, #6d28d9);
+  --neural-blue: #2563eb;
+  --neural-glow: rgba(37, 99, 235, 0.08);
+
+  /* Accent System */
+  --color-blue: #1d4ed8;
+  --color-emerald: #059669;
+  --color-amber: #d97706;
+  --color-purple: #6d28d9;
+  --color-rose: #dc2626;
+
+  /* Glass Aliases for backward compatibility */
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+
+  /* Semantic tokens for links, highlights, tags, and glow */
+  --color-link: #1d4ed8;
+  --color-link-hover: #1e40af;
+  --bg-highlight: #fef08a;
+  --text-highlight: #854d0e;
+  --bg-glow-1: rgba(109, 40, 217, 0.04);
+  --bg-glow-2: rgba(29, 78, 216, 0.04);
+
+  --btn-primary-bg: #0B132B;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover-bg: #1E293B;
+
+  /* Badge colors */
+  --badge-streak-bg: rgba(217, 119, 6, 0.1);
+  --badge-streak-text: #9a3412;
+  --badge-editorial-bg: rgba(109, 40, 217, 0.1);
+  --badge-editorial-text: #5b21b6;
+  --badge-news-bg: rgba(29, 78, 216, 0.1);
+  --badge-news-text: #1e40af;
+  --badge-node-bg: rgba(217, 119, 6, 0.1);
+  --badge-node-text: #9a3412;
+  --badge-pyq-bg: rgba(220, 38, 38, 0.1);
+  --badge-pyq-text: #991b1b;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Dark Theme (Midnight Library) */
   --bg-primary: #050814;
   --bg-secondary: #0b1124;
   --bg-card: rgba(13, 21, 45, 0.7);
@@ -73,6 +135,8 @@
 
 [data-theme='light'],
 [data-theme='sepia'] {
+  color-scheme: light;
+
   /* Humanised Light Theme (Editorial Study Desk) */
   --bg-primary: #FAF8F5;
   --bg-secondary: #F1EFEA;
@@ -123,44 +187,53 @@
   --badge-pyq-text: #991b1b;
 }
 
+:root:not([data-theme='dark']) mark.hl-yellow,
 [data-theme='light'] mark.hl-yellow,
 [data-theme='sepia'] mark.hl-yellow {
   color: #78350f;
 }
+:root:not([data-theme='dark']) mark.hl-green,
 [data-theme='light'] mark.hl-green,
 [data-theme='sepia'] mark.hl-green {
   color: #064e3b;
 }
+:root:not([data-theme='dark']) mark.hl-blue,
 [data-theme='light'] mark.hl-blue,
 [data-theme='sepia'] mark.hl-blue {
   color: #1e3a8a;
 }
+:root:not([data-theme='dark']) mark.hl-purple,
 [data-theme='light'] mark.hl-purple,
 [data-theme='sepia'] mark.hl-purple {
   color: #581c87;
 }
 
+:root:not([data-theme='dark']) .card-info,
 [data-theme='light'] .card-info,
 [data-theme='sepia'] .card-info {
   background: rgba(59, 130, 246, 0.08);
   color: #1e3a8a;
 }
+:root:not([data-theme='dark']) .card-warning,
 [data-theme='light'] .card-warning,
 [data-theme='sepia'] .card-warning {
   background: rgba(245, 158, 11, 0.08);
   color: #78350f;
 }
+:root:not([data-theme='dark']) .card-success,
 [data-theme='light'] .card-success,
 [data-theme='sepia'] .card-success {
   background: #f0fdf4;
   color: #166534;
 }
+:root:not([data-theme='dark']) .card-tip,
 [data-theme='light'] .card-tip,
 [data-theme='sepia'] .card-tip {
   background: rgba(168, 85, 247, 0.08);
   color: #581c87;
 }
 
+:root:not([data-theme='dark']) table.table-premium thead th,
 [data-theme='light'] table.table-premium thead th,
 [data-theme='sepia'] table.table-premium thead th {
   color: #0f172a;
