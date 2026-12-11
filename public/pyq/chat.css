@@ -115,3 +115,11 @@ button.pqc-bar:hover { background: var(--brand-soft-bg); }
 button.pqc-flag { padding: 0; border: 0; background: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-decoration: underline; cursor: pointer; }
 button.pqc-flag:hover { color: var(--brand-blue); }
 button.pqc-flag:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+
+.pqc-foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 2px; }
+.pqc-smart-btn { color: var(--brand-blue); font-weight: 600; text-decoration: none; }
+.pqc-smart-btn:hover { text-decoration: underline; }
+.pqc-thinking-inner { display: inline-flex; align-items: center; gap: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pqc-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--brand-blue); animation: pqcPulse 1.1s ease-in-out infinite; }
+@keyframes pqcPulse { 0%, 100% { opacity: 0.3; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+

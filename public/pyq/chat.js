@@ -1393,9 +1393,199 @@
     return 'stats';
   }
   const logMiss = (q, engine, intent, reason) => { if (window.PQLog) PQLog.record({q, engine, intent, reason}); };
-  function flagButton(q, engine, intent) {
+  const DECIDE_ENDPOINT = () => (typeof window !== 'undefined' && window.PQ_DECIDE_ENDPOINT) || '/api/pyq/decide';
+  function getDecisionContext() {
+    const subj = ctx.subjects[0] || (ctx.themes[0] && subjectByKey(ctx.themes[0].subjectKey)) || null;
+    const theme = ctx.themes[0] || null;
+    return {
+      subjectKey: subj ? subj.key : null,
+      subject: subj ? subj.subject : null,
+      themeKey: theme ? theme.key : null,
+      theme: theme ? theme.theme : null,
+      intent: ctx.intent || null,
+      years: ctx.years || [],
+    };
+  }
+  async function fetchDecision(text) {
+    const endpoint = DECIDE_ENDPOINT();
+    if (!endpoint) return null;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text, context: getDecisionContext() }),
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      if (data && data.ok && data.decision) return data;
+      return null;
+    } catch (_) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  function applyDecision(raw, dec, opts) {
+    if (!dec) return null;
+    opts = opts || {};
+
+    // 1. Out-of-scope gate
+    if (dec.inScope === false || (typeof dec.inScopeProb === 'number' && dec.inScopeProb < 0.30)) {
+      const r = {
+        text: ['This looks outside the UPSC Prelims PYQ & GS syllabus scope. Ask me about any subject, theme trend, PYQ count, concept, or practice quiz!'],
+        blocks: [],
+        actions: [],
+        suggest: ['Top 5 themes in Polity', 'Which themes are rising?', 'Quiz me on Economy', 'help'],
+        aiRouted: { model: 'gemini-decision-1', confidence: dec.inScopeProb || 0, label: 'AI scope check' },
+      };
+      return { mode: 'stats', res: r, dec };
+    }
+
+    // 2. Tutor routing (definitions, conceptual why/how, or quizzes)
+    const T = tutor();
+    const wantsTutor = (dec.engine === 'tutor' && (dec.engineConfidence || 0) >= 0.60) || dec.intent === 'quiz' || dec.intent === 'define_concept';
+    if (wantsTutor && T) {
+      if (dec.intent === 'quiz') {
+        const scope = dec.themeName || dec.subjectName || '';
+        const quizPrompt = scope ? `quiz me on ${scope}` : raw;
+        const tr = T.answer(quizPrompt);
+        if (tr && tr.intent !== 'none') {
+          tr.aiRouted = { model: 'gemini-decision-1', confidence: dec.engineConfidence || dec.intentConfidence || 0 };
+          return { mode: 'tutor', res: tr, dec };
+        }
+      } else {
+        const tr = T.answer(raw);
+        if (tr && tr.intent !== 'none' && tr.intent !== 'clarify') {
+          tr.aiRouted = { model: 'gemini-decision-1', confidence: dec.engineConfidence || dec.intentConfidence || 0 };
+          return { mode: 'tutor', res: tr, dec };
+        }
+      }
+    }
+
+    // 3. Deterministic Stats Engine guided by Gemini Decisions probabilities
+    ensureGlossary();
+    const fixed = correct(raw);
+    const tr = translate(norm(fixed.text));
+    const p = parse(tr.text);
+    const notes = [];
+    if (tr.done.length) notes.push({ kind: 'ctx', text: 'Translated: ' + tr.done.map(([a, c]) => `${a} → ${c}`).join(', ') });
+
+    const decTheme = dec.themeKey ? (D('theme_summary') || []).find((t) => t.key === dec.themeKey) : null;
+    const decSubj = dec.subjectKey ? subjectByKey(dec.subjectKey) : (decTheme ? subjectByKey(decTheme.subjectKey) : null);
+
+    if (dec.usesPreviousContext && (dec.usesContextProb || 0) >= 0.65 && !decTheme && !decSubj) {
+      if (ctx.subjects.length || ctx.themes.length || ctx.sub || ctx.kw) {
+        p.subjects = ctx.subjects;
+        p.themes = ctx.themes;
+        p.sub = ctx.sub;
+        p.kw = ctx.kw;
+        if (!p.years.length && ctx.years.length) p.years = ctx.years;
+        p.how.subject = p.subjects.length ? 'remembered' : p.how.subject;
+        p.how.theme = p.themes.length ? 'remembered' : p.how.theme;
+        if (ctxName()) notes.push({ kind: 'ctx', text: `Following up on ${ctxName()}` });
+      }
+    } else if (decTheme && (dec.themeConfidence || 0) >= 0.55) {
+      p.themes = [decTheme];
+      p.themeScores = [dec.themeConfidence];
+      p.subjects = decSubj ? [decSubj] : [subjectByKey(decTheme.subjectKey)].filter(Boolean);
+      p.how.theme = `AI · ${Math.round(dec.themeConfidence * 100)}%`;
+      p.how.subject = dec.subjectKey ? `AI · ${Math.round((dec.subjectConfidence || dec.themeConfidence) * 100)}%` : 'from theme';
+      p.askThemes = null;
+      p.tie = null;
+      p.guess = null;
+    } else if (decSubj && (dec.subjectConfidence || 0) >= 0.55) {
+      p.subjects = [decSubj];
+      p.themes = [];
+      p.how.subject = `AI · ${Math.round(dec.subjectConfidence * 100)}%`;
+      p.askThemes = null;
+      p.tie = null;
+      p.guess = null;
+    }
+
+    const intentMap = {
+      always: () => ansAlways(),
+      ca: () => ansCA(p),
+      compare: () => ansCompare(p),
+      count: () => ansCount(p),
+      formats: () => ansFormats(p),
+      overview: () => (p.themes[0] ? ansThemeOverview(p.themes[0]) : p.subjects[0] ? ansSubjectOverview(p.subjects[0]) : ansOverall()),
+      questions: () => ansQuestions(p, raw),
+      repeated: () => ansRepeated(p),
+      strategy: () => ansStrategy(p),
+      top: () => ansTop(p),
+      trend: () => ansTrend(p),
+      when: () => ansWhen(p),
+    };
+
+    let usedIntent = dec.intent === 'define_concept' ? (p.themes[0] || p.subjects[0] ? 'overview' : 'questions') : dec.intent;
+    let r = intentMap[usedIntent] ? intentMap[usedIntent]() : null;
+    if (!r && (p.themes[0] || p.subjects[0])) {
+      usedIntent = 'overview';
+      r = p.themes[0] ? ansThemeOverview(p.themes[0]) : ansSubjectOverview(p.subjects[0]);
+    }
+    if (!r) {
+      usedIntent = 'questions';
+      r = ansQuestions(p, raw);
+    }
+    if (!r) return null;
+
+    // Confidence-tiered refinement chips when theme confidence is moderate (0.25–0.54)
+    const extraChips = [];
+    if ((dec.themeConfidence || 0) >= 0.25 && (dec.themeConfidence || 0) < 0.55 && Array.isArray(dec.topThemes) && dec.topThemes.length) {
+      notes.push({ kind: 'ctx', text: 'Several related themes fit this query — tap one below to drill down.' });
+      dec.topThemes.forEach((t) => {
+        if (t && t.theme) extraChips.push(`Tell me about ${t.theme}`);
+      });
+    } else if (Array.isArray(dec.topThemes)) {
+      dec.topThemes
+        .filter((t) => t && t.key !== dec.themeKey && t.prob >= 0.15)
+        .slice(0, 2)
+        .forEach((t) => extraChips.push(`Tell me about ${t.theme}`));
+    }
+    if (extraChips.length) {
+      const merged = [...extraChips, ...(r.suggest || [])];
+      r.suggest = [...new Set(merged)].slice(0, 4);
+    }
+
+    r.aiRouted = {
+      model: 'gemini-decision-1',
+      confidence: Math.max(dec.themeConfidence || 0, dec.subjectConfidence || 0, dec.intentConfidence || 0),
+    };
+    r.needsAiExplain = Boolean(dec.needsExplanation || (dec.needsExplanationProb || 0) >= 0.65 || dec.intent === 'define_concept');
+
+    finish(r, notes, p, usedIntent);
+    return { mode: 'stats', res: r, dec };
+  }
+  function flagButton(q, engine, intent, opts, allowSmartUpgrade, targetMsgFn) {
+    const row = el('div', {class: 'pqc-foot-row'});
     const btn = el('button', {type: 'button', class: 'pqc-link pqc-flag', onclick: () => { logMiss(q, engine, intent, 'flagged'); btn.replaceWith(el('span', {class: 'pqc-flag'}, 'Noted — thanks.')); }}, 'Not what I wanted');
-    return btn;
+    row.appendChild(btn);
+    if (allowSmartUpgrade && typeof targetMsgFn === 'function') {
+      const upBtn = el('button', {
+        type: 'button',
+        class: 'pqc-link pqc-flag pqc-smart-btn',
+        onclick: async () => {
+          const msgEl = targetMsgFn();
+          upBtn.disabled = true;
+          upBtn.textContent = '✨ Re-reading…';
+          const data = await fetchDecision(q);
+          const upgraded = data && data.decision ? applyDecision(q, data.decision, opts) : null;
+          if (upgraded && msgEl) {
+            const nodes = upgraded.mode === 'tutor' ? buildTutorNodes(q, upgraded.res, opts) : buildStatsNodes(q, upgraded.res, opts);
+            msgEl.classList.remove('pqc-thinking');
+            msgEl.replaceChildren(...nodes);
+            updatePlaceholderForResult(upgraded.mode, upgraded.res);
+          } else {
+            upBtn.textContent = '✓ Best match shown';
+          }
+        },
+      }, '✨ Smarter reading');
+      row.appendChild(upBtn);
+    }
+    return row;
   }
   function aiGapButton(q, missingKind) {
     const wrap = el('div', {class: 'pqc-ai-wrap', style: 'margin-top:8px;'});
@@ -1443,29 +1633,39 @@
     wrap.appendChild(btn);
     return wrap;
   }
-  function renderTutor(q, r) {
+  function chipsWithNoDecide(list) {
+    return el('div', {class: 'pqc-chips'}, list.map((s) => el('button', {type: 'button', class: 'pqc-chip', onclick: () => ask(s, {noDecide: true})}, s)));
+  }
+  function updatePlaceholderForResult(mode, r) {
     const T = tutor();
+    if (mode === 'tutor') {
+      input.placeholder = T && T.state.quiz ? 'Type a, b, c or d…' : T && T.state.cur ? 'Ask: explain · statement 2 · why not b · next' : 'Ask about subjects, themes, years…';
+      return;
+    }
+    const name = ctxName();
+    input.placeholder = r && r.clarify ? 'Type your answer…' : name ? `Follow up on ${name.length > 28 ? name.slice(0, 26) + '…' : name} — e.g. "in 2022?"` : 'Ask about subjects, themes, years…';
+  }
+  function buildTutorNodes(q, r, opts, msgRef) {
     const chipsEl = r.chips && r.chips.length ? el('div', {class: 'pqc-chips'}, r.chips.map((c) => el('button', {type: 'button', class: 'pqc-chip',
-      onclick: () => { if (c.act) { addMsg('user', [c.label]); renderTutor(c.label, c.act()); } else ask(c.say, {echo: c.label, engine: 'tutor'}); }}, c.label))) : null;
+      onclick: () => { if (c.act) { addMsg('user', [c.label]); renderTutor(c.label, c.act(), opts); } else ask(c.say, {echo: c.label, engine: 'tutor', noDecide: true}); }}, c.label))) : null;
     const needsAiGap = r.intent === 'none' || (Array.isArray(r.nodes) && r.nodes.some((n) => n && n.className && n.className.includes('pt-note')));
-    addMsg('bot', [el('p', {class: 'pqc-ctx'}, 'PYQ Tutor · from the stored solutions'), el('div', {class: 'pqc-tutor'}, r.nodes), chipsEl, needsAiGap ? aiGapButton(q, 'definition') : null, flagButton(q, 'tutor', r.intent)]);
+    const ctxText = r.aiRouted ? 'PYQ Tutor · AI-routed to stored solutions' : 'PYQ Tutor · from the stored solutions';
+    return [
+      el('p', {class: 'pqc-ctx'}, ctxText),
+      el('div', {class: 'pqc-tutor'}, r.nodes),
+      chipsEl,
+      needsAiGap ? aiGapButton(q, 'definition') : null,
+      flagButton(q, 'tutor', r.intent, opts, !r.aiRouted && !(opts && opts.noDecide), () => msgRef && msgRef.el),
+    ];
+  }
+  function renderTutor(q, r, opts) {
+    const msgRef = { el: null };
+    msgRef.el = addMsg('bot', buildTutorNodes(q, r, opts, msgRef));
     if (r.intent === 'none') logMiss(q, 'tutor', r.intent, 'no-match');
     else if (r.intent === 'clarify') logMiss(q, 'tutor', r.intent, 'asked-back');
-    input.placeholder = T && T.state.quiz ? 'Type a, b, c or d…' : T && T.state.cur ? 'Ask: explain · statement 2 · why not b · next' : 'Ask about subjects, themes, years…';
+    updatePlaceholderForResult('tutor', r);
   }
-  function ask(text, opts) {
-    text = String(text || '').trim();
-    if (!text) return;
-    opts = opts || {};
-    addMsg('user', [opts.echo || text]);
-    const engine = opts.engine || route(text);
-    if (engine === 'tutor') {
-      let r;
-      try { r = tutor().answer(text); } catch (e) { console.error(e); r = {intent: 'error', nodes: [el('p', {class: 'pqc-text'}, 'Something went wrong answering that. Try rephrasing.')], chips: []}; }
-      return renderTutor(text, r);
-    }
-    let r;
-    try { r = answer(text, opts); } catch (e) { console.error(e); r = {text: ['Something went wrong answering that. Try rephrasing.'], blocks: [], actions: [], suggest: [], notes: []}; }
+  function buildStatsNodes(text, r, opts, msgRef) {
     const notes = (r.notes || []).map((n) => el('p', {class: 'pqc-ctx pqc-ctx-' + n.kind}, n.kind === 'fix' ? '✎ ' : '↻ ', n.text,
       n.undo ? [' · ', el('button', {type: 'button', class: 'pqc-link', onclick: n.undo.run}, n.undo.label)] : null));
     const actions = (r.actions || []).length ? el('div', {class: 'pqc-actions'}, r.actions.map((a) => el('button', {type: 'button', class: 'pqc-action', onclick: () => {
@@ -1482,13 +1682,97 @@
       el('li', {class: st.value === 'all' ? 'is-any' : null}, el('span', {class: 'pqc-path-l'}, st.level), el('span', {class: 'pqc-path-v'}, st.value),
         st.how && st.how !== 'named' ? el('small', null, st.how) : null))) : null;
     const intent = r.debug ? r.debug.intent : null;
-    const statsMiss = Boolean(r.miss || (r.notes || []).some((n) => /^No question mentions/.test(n.text)));
-    addMsg('bot', [path, ...notes, el('p', {class: 'pqc-text'}, r.text), ...(r.blocks || []).filter(Boolean), actions, (r.suggest || []).length ? chips(r.suggest) : null, statsMiss ? aiGapButton(text, 'definition') : null, flagButton(text, 'stats', intent)]);
-    if (r.miss) logMiss(text, 'stats', intent, r.miss);
-    else if (r.clarify) logMiss(text, 'stats', intent, 'asked-back');
-    else if ((r.notes || []).some((n) => /^No question mentions/.test(n.text))) logMiss(text, 'stats', intent, 'keyword-not-found');
-    const name = ctxName();
-    input.placeholder = r.clarify ? 'Type your answer…' : name ? `Follow up on ${name.length > 28 ? name.slice(0, 26) + '…' : name} — e.g. "in 2022?"` : 'Ask about subjects, themes, years…';
+    const statsMiss = Boolean(r.miss || r.needsAiExplain || (r.notes || []).some((n) => /^No question mentions/.test(n.text)));
+    const suggestEl = (r.suggest || []).length ? chipsWithNoDecide(r.suggest) : null;
+    return [
+      path,
+      ...notes,
+      el('p', {class: 'pqc-text'}, r.text),
+      ...(r.blocks || []).filter(Boolean),
+      actions,
+      suggestEl,
+      statsMiss ? aiGapButton(text, 'definition') : null,
+      flagButton(text, r.aiRouted ? 'decisions' : 'stats', intent, opts, !r.aiRouted && !(opts && opts.noDecide), () => msgRef && msgRef.el),
+    ];
+  }
+  function ask(text, opts) {
+    text = String(text || '').trim();
+    if (!text) return;
+    opts = opts || {};
+    addMsg('user', [opts.echo || text]);
+    const T = tutor();
+    const inActiveQuiz = Boolean(T && T.state && T.state.quiz);
+    const localEngine = opts.engine || route(text);
+    let localRes;
+    if (localEngine === 'tutor') {
+      try { localRes = T.answer(text); } catch (e) { console.error(e); localRes = {intent: 'error', nodes: [el('p', {class: 'pqc-text'}, 'Something went wrong answering that. Try rephrasing.')], chips: []}; }
+    } else {
+      try { localRes = answer(text, opts); } catch (e) { console.error(e); localRes = {text: ['Something went wrong answering that. Try rephrasing.'], blocks: [], actions: [], suggest: [], notes: []}; }
+    }
+
+    const isTrivialCmd = RESET_RE.test(' ' + norm(text) + ' ') || /^[a-d]$/i.test(text) || /^(next|skip|stop|previous|help)$/i.test(text);
+    const shouldConsultDecisions =
+      !opts.noDecide &&
+      !opts.exact &&
+      !inActiveQuiz &&
+      !isTrivialCmd &&
+      opts.engine !== 'tutor' &&
+      (opts.forceDecide === true ||
+        (localEngine === 'tutor' && (localRes.intent === 'none' || localRes.intent === 'clarify')) ||
+        (localEngine === 'stats' && (
+          Boolean(localRes.miss) ||
+          Boolean(localRes.clarify) ||
+          Boolean(localRes.debug && localRes.debug.guess) ||
+          (localRes.notes || []).some((n) => /^No question mentions|^Theme guessed/.test(n.text)) ||
+          Boolean(localRes.debug && localRes.debug.intent === 'questions' && !localRes.debug.subject && !localRes.debug.theme && tokens(text).length >= 3)
+        )));
+
+    if (!shouldConsultDecisions) {
+      if (localEngine === 'tutor') return renderTutor(text, localRes, opts);
+      const msgRef = { el: null };
+      msgRef.el = addMsg('bot', buildStatsNodes(text, localRes, opts, msgRef));
+      const intent = localRes.debug ? localRes.debug.intent : null;
+      if (localRes.miss) logMiss(text, 'stats', intent, localRes.miss);
+      else if (localRes.clarify) logMiss(text, 'stats', intent, 'asked-back');
+      else if ((localRes.notes || []).some((n) => /^No question mentions/.test(n.text))) logMiss(text, 'stats', intent, 'keyword-not-found');
+      updatePlaceholderForResult('stats', localRes);
+      return;
+    }
+
+    const thinkingRef = {
+      el: addMsg('bot', [
+        el('div', {class: 'pqc-thinking-inner'}, el('span', {class: 'pqc-dot'}), el('span', null, 'Reading your question carefully…')),
+      ]),
+    };
+    thinkingRef.el.classList.add('pqc-thinking');
+
+    fetchDecision(text).then((data) => {
+      const upgraded = data && data.decision ? applyDecision(text, data.decision, opts) : null;
+      thinkingRef.el.classList.remove('pqc-thinking');
+      if (upgraded && upgraded.res && !upgraded.res.miss) {
+        const nodes = upgraded.mode === 'tutor'
+          ? buildTutorNodes(text, upgraded.res, opts, thinkingRef)
+          : buildStatsNodes(text, upgraded.res, opts, thinkingRef);
+        thinkingRef.el.replaceChildren(...nodes);
+        updatePlaceholderForResult(upgraded.mode, upgraded.res);
+        logMiss(text, 'decisions', upgraded.dec?.intent || null, upgraded.dec?.themeKey ? 'resolved' : 'routed');
+        return;
+      }
+      // Clean silent fallback to local synchronous result
+      if (localEngine === 'tutor') {
+        thinkingRef.el.replaceChildren(...buildTutorNodes(text, localRes, opts, thinkingRef));
+        if (localRes.intent === 'none') logMiss(text, 'tutor', localRes.intent, 'no-match');
+        else if (localRes.intent === 'clarify') logMiss(text, 'tutor', localRes.intent, 'asked-back');
+        updatePlaceholderForResult('tutor', localRes);
+      } else {
+        thinkingRef.el.replaceChildren(...buildStatsNodes(text, localRes, opts, thinkingRef));
+        const intent = localRes.debug ? localRes.debug.intent : null;
+        if (localRes.miss) logMiss(text, 'stats', intent, localRes.miss);
+        else if (localRes.clarify) logMiss(text, 'stats', intent, 'asked-back');
+        else if ((localRes.notes || []).some((n) => /^No question mentions/.test(n.text))) logMiss(text, 'stats', intent, 'keyword-not-found');
+        updatePlaceholderForResult('stats', localRes);
+      }
+    });
   }
   function toggle(open) {
     const on = open === undefined ? panel.hidden : open;
@@ -1563,6 +1847,6 @@
     if (initQ) setTimeout(() => ask(initQ), 60);
   }
 
-  window.PQChat = {answer, parse, search, correct, guessTheme, NBP, route, glossaryReport: () => GLOSS_REPORT, context: () => ctx, ask: (t, o) => { if (panel.hidden) toggle(true); ask(t, o); }};
+  window.PQChat = {answer, parse, search, correct, guessTheme, NBP, route, applyDecision, glossaryReport: () => GLOSS_REPORT, context: () => ctx, ask: (t, o) => { if (panel.hidden) toggle(true); ask(t, o); }};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
