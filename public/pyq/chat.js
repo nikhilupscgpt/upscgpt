@@ -1530,7 +1530,27 @@
       usedIntent = 'questions';
       r = ansQuestions(p, raw);
     }
-    if (!r) return null;
+    if (!r && Array.isArray(dec.topThemes) && dec.topThemes.length) {
+      const top0 = dec.topThemes[0];
+      const topSubj = top0 && top0.subjectKey ? subjectByKey(top0.subjectKey) : null;
+      if (topSubj) {
+        p.subjects = [topSubj];
+        p.how.subject = `AI · ${Math.round((top0.prob || 0) * 100)}%`;
+        usedIntent = 'overview';
+        r = ansSubjectOverview(topSubj);
+      }
+    }
+    if (!r) {
+      r = {
+        text: ['I read your question with AI, but it does not match a specific PYQ table yet. Pick a suggested theme below or use Explain with AI:'],
+        blocks: [],
+        actions: [],
+        suggest: Array.isArray(dec.topThemes) && dec.topThemes.length
+          ? dec.topThemes.slice(0, 3).map((t) => `Tell me about ${t.theme}`)
+          : ['Top 5 themes in Polity', 'Which themes are rising?', 'Quiz me on Economy'],
+      };
+      usedIntent = 'overview';
+    }
 
     // Confidence-tiered refinement chips when theme confidence is moderate (0.25–0.54)
     const extraChips = [];
@@ -1574,12 +1594,18 @@
           const data = await fetchDecision(q);
           const upgraded = data && data.decision ? applyDecision(q, data.decision, opts) : null;
           if (upgraded && msgEl) {
-            const nodes = upgraded.mode === 'tutor' ? buildTutorNodes(q, upgraded.res, opts) : buildStatsNodes(q, upgraded.res, opts);
+            const nextRef = { el: msgEl };
+            const nodes = upgraded.mode === 'tutor'
+              ? buildTutorNodes(q, upgraded.res, opts, nextRef)
+              : buildStatsNodes(q, upgraded.res, opts, nextRef);
             msgEl.classList.remove('pqc-thinking');
             msgEl.replaceChildren(...nodes);
             updatePlaceholderForResult(upgraded.mode, upgraded.res);
           } else {
             upBtn.textContent = '✓ Best match shown';
+            if (msgEl && !msgEl.querySelector('.pqc-ai-wrap')) {
+              msgEl.insertBefore(aiGapButton(q, 'definition'), row);
+            }
           }
         },
       }, '✨ Smarter reading');
