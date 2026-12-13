@@ -9,6 +9,8 @@ import { getNodeBridgeContextBySlug } from '@/lib/nodeBridge';
 import './node-detail.css';
 import { safeJsonLd } from '@/lib/jsonLd';
 import { isIssueJsonPopulated, isJsonPopulated, stripHtml } from '@/lib/seo';
+import FacultyByline from '@/components/FacultyByline';
+import { buildAuthorPersonRef } from '@/lib/authorEntity';
 
 // 24-hour ISR Cache: Ensures search crawlers consume 0 DB/server compute after initial cache
 export const revalidate = 86400;
@@ -240,6 +242,8 @@ export default async function NodeDetailPage({ params }) {
               'name': 'UPSCGPT',
               'url': 'https://www.upscgpt.in'
             },
+            'author': buildAuthorPersonRef(),
+            'reviewedBy': buildAuthorPersonRef(),
             'about': {
               '@type': 'Thing',
               'name': node.topic,
@@ -264,6 +268,7 @@ export default async function NodeDetailPage({ params }) {
           </div>
           <h1 className="node-title">{node.title}</h1>
           <p className="node-domain-subtitle">{node.domain} • {node.topic}</p>
+          <FacultyByline compact style={{ marginBottom: '12px' }} />
           {extractQuickAnswer(prelimsPayload, cleanSummary) && (
             <div className="quick-snapshot-box">
               <div className="quick-snapshot-label">Prelims Quick Answer</div>

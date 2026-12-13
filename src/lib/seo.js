@@ -2,6 +2,8 @@
  * SEO Utility Functions
  */
 
+import { sanitizeSeoHeadline } from './authorEntity';
+
 /**
  * Strips HTML tags from a string and normalizes whitespace.
  * Useful for extracting plain text descriptions from HTML content blocks.
@@ -239,7 +241,7 @@ export function buildPyqSeoTitle(q) {
       ? coreText.slice(0, maxCoreLen).replace(/\s+\S*$/, '') + '…'
       : coreText;
 
-  return `${trimmedCore} | ${examTag}`;
+  return sanitizeSeoHeadline(`${trimmedCore} | ${examTag}`);
 }
 
 /**

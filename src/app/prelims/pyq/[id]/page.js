@@ -14,6 +14,12 @@ import {
 import { resolveSyllabusNodesForQuestion } from '@/lib/nodeBridge';
 import { safeJsonLd } from '@/lib/jsonLd';
 import { applyDeepDiveGate } from '@/lib/tier-gate';
+import FacultyByline from '@/components/FacultyByline';
+import {
+  buildAuthorPersonRef,
+  extractStandardReferenceBlock,
+  sanitizeSeoHeadline,
+} from '@/lib/authorEntity';
 
 // 24-hour ISR Cache: Ensures search crawlers consume 0 DB/server compute after initial cache
 export const revalidate = 86400;
@@ -201,8 +207,12 @@ export default async function StandaloneQuestionPage({ params }) {
   // Resolve corresponding static /node/[slug] syllabus pages for high-impact internal linking
   const syllabusNodes = resolveSyllabusNodesForQuestion(q, 3);
   const primaryNode = syllabusNodes[0] || null;
-  const coreEntity = extractCoreSubjectEntity(q);
-  const cleanQuestionHeading = `${coreEntity}: ${stripBoilerplateFromStem(q.stem || '') || (q.stem || '').replace(/\s+/g, ' ').trim()}`.slice(0, 160);
+  const coreEntity = sanitizeSeoHeadline(extractCoreSubjectEntity(q));
+  const cleanQuestionHeading = sanitizeSeoHeadline(
+    `${coreEntity}: ${stripBoilerplateFromStem(q.stem || '') || (q.stem || '').replace(/\s+/g, ' ').trim()}`
+  ).slice(0, 160);
+  const standardRef = extractStandardReferenceBlock(q);
+  const authorPersonRef = buildAuthorPersonRef();
 
   // Truncated teaser for QAPage schema to prevent zero-click SERP answer leakage
   const schemaAnswerTeaser = buildPyqSchemaTeaser(q, canonicalUrl);
@@ -276,6 +286,8 @@ export default async function StandaloneQuestionPage({ params }) {
           text: `(${(opt.label || '').toUpperCase()}) ${opt.text}`
         })),
         inLanguage: 'en-IN',
+        author: authorPersonRef,
+        reviewedBy: authorPersonRef,
         about: [
           { '@type': 'Thing', name: coreEntity },
           { '@type': 'Thing', name: q.srcSubject || 'UPSC Civil Services Examination' },
@@ -334,6 +346,32 @@ export default async function StandaloneQuestionPage({ params }) {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <StandaloneQuestionClient question={questionData} />
+      <div style={{ maxWidth: '880px', margin: '0 auto 48px', padding: '0 20px', display: 'grid', gap: '12px' }}>
+        {standardRef && (
+          <section
+            aria-label="Standard Reference and NCERT Source"
+            style={{
+              background: 'var(--bg-secondary, rgba(148, 163, 184, 0.08))',
+              border: '1px solid var(--border-color, rgba(148, 163, 184, 0.25))',
+              borderRadius: '12px',
+              padding: '14px 16px',
+              fontSize: '13.5px',
+              lineHeight: 1.6,
+            }}
+          >
+            <div style={{ fontWeight: 700, marginBottom: '4px' }}>
+              Standard Reference &amp; NCERT Source
+            </div>
+            <div style={{ color: 'var(--text-secondary, #475569)' }}>
+              <strong>NCERT:</strong> {standardRef.ncert}
+            </div>
+            <div style={{ color: 'var(--text-secondary, #475569)' }}>
+              <strong>Standard Reference:</strong> {standardRef.standardBook}
+            </div>
+          </section>
+        )}
+        <FacultyByline />
+      </div>
     </div>
   );
 }

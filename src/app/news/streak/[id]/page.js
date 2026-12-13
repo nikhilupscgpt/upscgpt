@@ -10,6 +10,8 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import NotesTrigger from '@/components/NotesTrigger';
 import { safeJsonLd } from '@/lib/jsonLd';
+import FacultyByline from '@/components/FacultyByline';
+import { buildAuthorPersonRef } from '@/lib/authorEntity';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -113,6 +115,8 @@ export default async function NewsStreakPage({ params }) {
             'dateModified': streak.updatedAt.toISOString(),
             'coverageStartTime': streak.createdAt.toISOString(),
             'coverageEndTime': streak.updatedAt.toISOString(),
+            'author': buildAuthorPersonRef(),
+            'reviewedBy': buildAuthorPersonRef(),
             'publisher': {
               '@type': 'Organization',
               'name': 'UPSCGPT',
@@ -143,6 +147,7 @@ export default async function NewsStreakPage({ params }) {
           <h1 style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '24px', lineHeight: 1.2 }}>
             {title}
           </h1>
+          <FacultyByline compact style={{ marginBottom: '20px' }} />
 
           {summaryStr && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginTop: '24px' }}>

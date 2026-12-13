@@ -78,6 +78,7 @@ import { TranslationProvider } from '../context/TranslationContext'
 import { ThemeProvider } from '../components/ThemeProvider'
 import { Contentsquare } from './contentsquare'
 import { safeJsonLd } from '@/lib/jsonLd';
+import { FOUNDER_PERSON_ID, FOUNDER_PERSON_SCHEMA } from '@/lib/authorEntity';
 
 export default function RootLayout({ children }) {
   return (
@@ -113,6 +114,15 @@ export default function RootLayout({ children }) {
                 'url': 'https://www.upscgpt.in',
                 'logo': 'https://www.upscgpt.in/logo.png',
                 'description': 'UPSCGPT (UPSC GPT) is a strategic UPSC Civil Services (CSE) preparation platform with 16 years of solved Prelims PYQs (2011–2026), trend analytics, interactive Geography Atlas, and Mains GS notes.',
+                'founder': { '@id': FOUNDER_PERSON_ID },
+                'sameAs': [
+                  'https://www.youtube.com/@UPSC_GPT_COM',
+                  'https://www.instagram.com/upscgpt.in/',
+                ],
+              },
+              {
+                '@context': 'https://schema.org',
+                ...FOUNDER_PERSON_SCHEMA,
               },
               {
                 '@context': 'https://schema.org',

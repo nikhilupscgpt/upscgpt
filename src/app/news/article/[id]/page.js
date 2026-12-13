@@ -8,6 +8,8 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import NotesTrigger from '@/components/NotesTrigger';
 import { safeJsonLd } from '@/lib/jsonLd';
+import FacultyByline from '@/components/FacultyByline';
+import { buildAuthorPersonRef } from '@/lib/authorEntity';
 import { isJsonPopulated } from '@/lib/seo';
 
 export async function generateMetadata({ params }) {
@@ -93,11 +95,8 @@ export default async function ArticlePage({ params }) {
             'description': article.structuredData?.crux || 'Daily UPSC Current Affairs and Analysis.',
             'datePublished': article.publishedAt?.toISOString() || article.createdAt.toISOString(),
             'dateModified': article.createdAt.toISOString(),
-            'author': {
-              '@type': 'Organization',
-              'name': 'UPSCGPT',
-              'url': 'https://www.upscgpt.in'
-            },
+            'author': buildAuthorPersonRef(),
+            'reviewedBy': buildAuthorPersonRef(),
             'publisher': {
               '@type': 'Organization',
               'name': 'UPSCGPT',
@@ -124,6 +123,7 @@ export default async function ArticlePage({ params }) {
         <h1 style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '24px', lineHeight: 1.2 }}>
           {title}
         </h1>
+        <FacultyByline compact style={{ marginBottom: '20px' }} />
 
         {article.structuredData?.crux && (
           <div style={{ background: 'var(--bg-input)', border: '1px solid var(--border-color)', padding: '24px', borderRadius: '16px', marginBottom: '32px' }}>

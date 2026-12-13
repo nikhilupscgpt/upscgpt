@@ -8,6 +8,8 @@ import FloatingChatWrapper from '@/components/content-portal/FloatingChatWrapper
 import IssueDetailClient from '@/components/IssueDetailClient'
 import { stripHtml, isIssueJsonPopulated } from '@/lib/seo'
 import { safeJsonLd } from '@/lib/jsonLd';
+import FacultyByline from '@/components/FacultyByline';
+import { buildAuthorPersonRef } from '@/lib/authorEntity';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -120,6 +122,8 @@ export default async function IssuePage({ params, searchParams }) {
             'description': stripHtml(issue.cumulativeSummary).substring(0, 160) || `Strategic analysis of ${issue.title}.`,
             'url': `https://www.upscgpt.in/node/${issue.slug}`,
             'mainEntityOfPage': `https://www.upscgpt.in/node/${issue.slug}`,
+            'author': buildAuthorPersonRef(),
+            'reviewedBy': buildAuthorPersonRef(),
             'about': {
               '@type': 'Thing',
               'name': issue.topic,
@@ -132,6 +136,7 @@ export default async function IssuePage({ params, searchParams }) {
 
       <div className="issue-study-layout with-assistant" style={{ maxWidth: '1440px', margin: '0 auto', display: 'grid', gap: '32px' }}>
         <main className="issue-study-main">
+          <FacultyByline compact style={{ marginBottom: '12px' }} />
           <IssueDetailClient 
             issue={issueData} 
             initialFlow={activeFlow} 

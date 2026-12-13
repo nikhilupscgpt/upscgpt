@@ -27,7 +27,7 @@ export default function Footer() {
               <span className="logo-domain">.in</span>
             </div>
             <p className="footer-tagline">
-              India&apos;s strategic, clutter-free learning platform for UPSC Civil Services Examination (CSE) aspirants. Topic-wise solved Prelims PYQs, syllabus knowledge graph, and spatial geography atlas.
+              Built for serious UPSC aspirants.
             </p>
             <div className="footer-contact-mini">
               <div>Email: <a href="mailto:nikhil@upscgpt.in" className="footer-mail-link">nikhil@upscgpt.in</a></div>
@@ -40,7 +40,7 @@ export default function Footer() {
           <div className="footer-col">
             <h4 className="footer-col-title">Study Engines</h4>
             <ul className="footer-nav-list">
-              <li><Link href="/prelims/pyq">Prelims PYQ Explorer (2011–2025)</Link></li>
+              <li><Link href="/prelims/pyq">Prelims PYQ Explorer (2011–2026)</Link></li>
               <li><Link href="/atlas">Interactive Geography Atlas</Link></li>
               <li><Link href="/mapping">Places in News (PIN)</Link></li>
               <li><Link href="/prelims/mocks">Prelims Mock Simulator</Link></li>
@@ -64,6 +64,7 @@ export default function Footer() {
           <div className="footer-col">
             <h4 className="footer-col-title">Legal & Trust</h4>
             <ul className="footer-nav-list">
+              <li><Link href="/about">About &amp; Faculty Lead</Link></li>
               <li><Link href="/terms">Terms of Service</Link></li>
               <li><Link href="/privacy">Privacy Policy (DPDP 2023)</Link></li>
               <li><Link href="/refund-policy">Cancellation & Refund Policy</Link></li>
@@ -71,6 +72,39 @@ export default function Footer() {
               <li><a href="/sitemap.xml" target="_blank" rel="noopener noreferrer">XML Sitemap</a></li>
             </ul>
           </div>
+        </div>
+
+        {/* Academic & Editorial Attribution */}
+        <div
+          className="footer-academic-lead"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px 16px',
+            padding: '12px 16px',
+            marginBottom: '16px',
+            borderRadius: '10px',
+            border: '1px solid var(--border-color, rgba(148, 163, 184, 0.25))',
+            background: 'var(--bg-secondary, rgba(148, 163, 184, 0.06))',
+            fontSize: '0.85rem',
+            lineHeight: 1.5,
+          }}
+        >
+          <div>
+            <strong>Founder &amp; Academic Lead: Nikhil Wandhe</strong>{' '}
+            <span style={{ opacity: 0.85 }}>
+              — Faculty for UPSC (Geography, Environment, Ethics &amp; Current Affairs | 8 Years Experience)
+            </span>
+          </div>
+          <Link
+            href="/about"
+            className="footer-mail-link"
+            style={{ fontWeight: 600, whiteSpace: 'nowrap' }}
+          >
+            Faculty Profile &amp; Methodology &rarr;
+          </Link>
         </div>
 
         {/* Statutory Non-Affiliation Disclaimer Banner */}
@@ -84,7 +118,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Grievance */}
         <div className="footer-bottom-bar">
           <p className="footer-copy">
-            &copy; {new Date().getFullYear()} UPSCGPT (upscgpt.in) &middot; Nagpur, Maharashtra &middot; Crafted for serious Civil Services aspirants.
+            &copy; {new Date().getFullYear()} UPSCGPT (upscgpt.in) &middot; Nagpur, Maharashtra &middot; Built for serious UPSC aspirants.
           </p>
           <div className="footer-legal-pills">
             <span>IT Act 2000 &amp; DPDP 2023 Compliant</span>
