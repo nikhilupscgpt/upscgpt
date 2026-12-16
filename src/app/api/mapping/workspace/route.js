@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
-import { getMappingWorkspaceData } from '@/lib/mapping/workspace-service';
+import {
+  getMappingWorkspaceData,
+  sanitizePublicMappingWorkspace,
+} from '@/lib/mapping/workspace-service';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function GET() {
   try {
-    const payload = await getMappingWorkspaceData();
+    const payload = sanitizePublicMappingWorkspace(await getMappingWorkspaceData());
 
     return NextResponse.json(payload, {
       headers: {

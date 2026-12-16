@@ -4,6 +4,7 @@ import {
   buildMappingWorkspace,
   classifyNodePillar,
   resolveMappingDeckItems,
+  sanitizePublicMappingWorkspace,
 } from './workspace-service.js';
 
 const sampleCurated = [
@@ -194,4 +195,37 @@ test('classifyNodePillar and resolveMappingDeckItems handle all 4 pillars + PYQs
   assert.equal(deck[2].sourceType, 'ORG');
   assert.equal(deck[3].sourceType, 'PYQ');
   assert.equal(deck[3].explanation, 'Detailed explanation for Godavari.');
+});
+
+test('sanitizePublicMappingWorkspace strips PRO solutions, unlinked pyqs, and hi/mr org fields', () => {
+  const ws = buildMappingWorkspace({
+    dbPins: samplePins,
+    dbQuestions: sampleQuestions,
+    dbOrgs: [
+      {
+        ...sampleOrgs[0],
+        name_hi: 'hindi name',
+        name_mr: 'marathi name',
+        description_hi: 'hindi desc',
+      },
+    ],
+    curatedNodes: sampleCurated,
+  });
+
+  const pub = sanitizePublicMappingWorkspace(ws);
+  assert.equal(pub.pyqs.length, 0);
+  assert.equal(pub.counts.pyqCount, 0);
+
+  const godavari = pub.nodes.find((n) => n.slug === 'godavari-river');
+  assert.equal(godavari.resolvedSimilarPYQs.length, 1);
+  assert.equal('explanation' in godavari.resolvedSimilarPYQs[0], false);
+  assert.equal('analysis' in godavari.resolvedSimilarPYQs[0], false);
+  assert.equal('questionId' in godavari.resolvedSimilarPYQs[0], false);
+  assert.equal('dedupHash' in godavari.resolvedSimilarPYQs[0], false);
+  assert.equal(godavari.resolvedSimilarPYQs[0].correctLabel, 'a');
+
+  assert.equal('name_hi' in pub.organizations[0], false);
+  assert.equal('name_mr' in pub.organizations[0], false);
+  assert.equal('description_hi' in pub.organizations[0], false);
+  assert.equal(pub.organizations[0].shortName, 'ISA');
 });

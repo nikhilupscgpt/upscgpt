@@ -146,6 +146,61 @@ export function buildMappingWorkspace({
 }
 
 /**
+ * Strips PRO-only solution fields (explanation, analysis) and unused unlinked/localized
+ * bulk payloads from the public /api/mapping/workspace response while keeping
+ * getMappingWorkspaceData() intact for Admin Studio & Presenter.
+ */
+export function sanitizePublicMappingWorkspace(workspace) {
+  if (!workspace) return workspace;
+
+  const stripPyqSolution = (q) => {
+    if (!q) return q;
+    const { explanation, analysis, questionId, dedupHash, ...rest } = q;
+    return rest;
+  };
+
+  const nodes = (workspace.nodes || []).map((n) => ({
+    ...n,
+    resolvedSimilarPYQs: Array.isArray(n.resolvedSimilarPYQs)
+      ? n.resolvedSimilarPYQs.map(stripPyqSolution)
+      : [],
+  }));
+
+  const organizations = (workspace.organizations || []).map((org) => {
+    const {
+      name_hi,
+      name_mr,
+      description_hi,
+      description_mr,
+      upscContext_hi,
+      upscContext_mr,
+      indiaRole_hi,
+      indiaRole_mr,
+      ...rest
+    } = org;
+    return rest;
+  });
+
+  const pinNodesCount = nodes.filter((n) => n.isPin).length;
+  const curatedNodesCount = nodes.filter((n) => !n.isPin).length;
+
+  return {
+    counts: {
+      ...(workspace.counts || {}),
+      totalNodes: nodes.length,
+      pinCount: pinNodesCount,
+      curatedCount: curatedNodesCount,
+      pyqCount: 0,
+      orgCount: organizations.length,
+    },
+    nodes,
+    pyqs: [],
+    organizations,
+    taxonomy: workspace.taxonomy,
+  };
+}
+
+/**
  * Fetches live PostgreSQL data and builds the unified Mapping Workspace payload.
  */
 export async function getMappingWorkspaceData() {
