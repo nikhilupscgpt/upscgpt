@@ -31,23 +31,18 @@ export async function generateMetadata({ params }) {
       robots: { index: false, follow: true },
     }
   }
-  const hasJsonContent = isIssueJsonPopulated(issue);
   const cleanDesc = stripHtml(issue.cumulativeSummary).substring(0, 160) || `Strategic analysis of ${issue.title}.`;
-  const canonicalUrl = `https://www.upscgpt.in/node/${slug}`;
   return {
     title: `${issue.title} — UPSCGPT Intelligence Hub`,
     description: cleanDesc,
     robots: {
-      index: hasJsonContent,
+      index: false,
       follow: true,
-    },
-    alternates: {
-      canonical: canonicalUrl,
     },
     openGraph: {
       title: `${issue.title} — UPSCGPT Intelligence Hub`,
       description: cleanDesc,
-      url: canonicalUrl,
+      url: `https://www.upscgpt.in/issues/${slug}`,
       siteName: 'UPSCGPT',
       type: 'article',
     },

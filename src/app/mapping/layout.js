@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'UPSC Geography Mapping & Places in News (PIN) Atlas | UPSCGPT',
+  title: 'UPSC Geography Mapping & Places in News (PIN) Atlas',
   description: 'Interactive UPSC Geography Atlas covering National Parks, Tiger Reserves, Ramsar Wetlands, Biosphere Reserves, Rivers, Mountain Passes, and Strategic Locations linked directly to Prelims PYQs.',
   keywords: [
     'UPSC Geography Mapping',
@@ -11,8 +11,9 @@ export const metadata = {
     'UPSC Map Questions',
     'UPSC Prelims Geography'
   ],
-  alternates: {
-    canonical: '/mapping',
+  robots: {
+    index: false,
+    follow: true,
   },
   openGraph: {
     title: 'UPSC Geography Mapping & Places in News Atlas | UPSCGPT',

@@ -1,4 +1,4 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { unstable_cache } from 'next/cache';
 import prisma from '@/lib/prisma';
 import StandaloneQuestionClient from './StandaloneQuestionClient';
@@ -10,6 +10,7 @@ import {
   extractCoreSubjectEntity,
   stripBoilerplateFromStem,
   isQuestionPopulated,
+  isJsonPopulated,
 } from '@/lib/seo';
 import { resolveSyllabusNodesForQuestion } from '@/lib/nodeBridge';
 import { safeJsonLd } from '@/lib/jsonLd';
@@ -23,6 +24,34 @@ import {
 
 // 24-hour ISR Cache: Ensures search crawlers consume 0 DB/server compute after initial cache
 export const revalidate = 86400;
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function normalizeOptionsKey(options) {
+  let opts = options;
+  if (typeof opts === 'string') {
+    try {
+      opts = JSON.parse(opts);
+    } catch {
+      return normalizeText(opts);
+    }
+  }
+  if (Array.isArray(opts)) {
+    return opts.map((o) => normalizeText(o?.text ?? o)).join('|');
+  }
+  return '';
+}
+
+function normalizeQuestionKey(q) {
+  const stem = normalizeText(q?.stem);
+  if (!stem) return '';
+  return `${stem}::${normalizeOptionsKey(q?.options)}`;
+}
 
 const findQuestion = unstable_cache(
   async (decodedId) => {
@@ -41,7 +70,7 @@ const findQuestion = unstable_cache(
     });
 
     if (draft) {
-      return draft;
+      return { ...draft, _source: 'draft' };
     }
 
     // 2. Fallback to published Question table
@@ -58,16 +87,67 @@ const findQuestion = unstable_cache(
     });
 
     if (published) {
+      const targetKey = normalizeQuestionKey(published);
+      const targetFullStem = normalizeText(published.stem);
+      if (targetKey) {
+        const candidates = await prisma.questionDraft.findMany({
+          where: {
+            ...(published.examYear ? { examYear: published.examYear } : {}),
+            contentStatus: { not: 'broken' },
+          },
+          select: {
+            id: true,
+            dedupHash: true,
+            examName: true,
+            examYear: true,
+            stem: true,
+            options: true,
+            explanation: true,
+            explanationJson: true,
+          },
+        });
+
+        let matching = candidates.filter(
+          (d) => normalizeQuestionKey(d) === targetKey
+        );
+
+        // Fallback only when stem itself is distinctive (>= 75 chars) and unique in that year
+        if (matching.length === 0 && targetFullStem.length >= 75) {
+          const stemOnly = candidates.filter(
+            (d) => normalizeText(d.stem) === targetFullStem
+          );
+          if (stemOnly.length === 1) {
+            matching = stemOnly;
+          }
+        }
+
+        if (matching.length > 0) {
+          matching.sort((a, b) => {
+            const aJson = a.explanationJson != null ? 1 : 0;
+            const bJson = b.explanationJson != null ? 1 : 0;
+            if (bJson !== aJson) return bJson - aJson;
+            return (b.explanation || '').length - (a.explanation || '').length;
+          });
+          const fullDraft = await prisma.questionDraft.findUnique({
+            where: { id: matching[0].id },
+          });
+          if (fullDraft) {
+            return { ...fullDraft, _source: 'draft-matched-from-question' };
+          }
+        }
+      }
+
       return {
         ...published,
         srcSubject: published.subject?.name,
-        srcTopic: published.topic?.name
+        srcTopic: published.topic?.name,
+        _source: 'question-only',
       };
     }
 
     return null;
   },
-  ['pyq-find-question'],
+  ['pyq-find-question-v2'],
   { revalidate: 86400, tags: ['pyq-data'] }
 );
 
@@ -76,6 +156,7 @@ const findRelatedQuestions = unstable_cache(
     return prisma.questionDraft.findMany({
       where: {
         id: { not: qId },
+        contentStatus: { not: 'broken' },
         ...(srcTopic ? { srcTopic } : srcSubject ? { srcSubject } : {}),
       },
       take: 6,
@@ -111,6 +192,10 @@ export async function generateMetadata({ params }) {
   }
 
   const hasValidContent = isQuestionPopulated(q);
+  const hasExplanation =
+    isJsonPopulated(q.explanationJson) || isJsonPopulated(q.explanation);
+  const shouldIndex =
+    hasValidContent && (q._source !== 'question-only' || hasExplanation);
   const canonicalSlug = generateQuestionSlug(q);
   const canonicalUrl = `https://www.upscgpt.in/prelims/pyq/${canonicalSlug}`;
   const ogImageUrl = `https://www.upscgpt.in/api/og/pyq/${canonicalSlug}`;
@@ -125,7 +210,7 @@ export async function generateMetadata({ params }) {
     title,
     description,
     robots: {
-      index: hasValidContent,
+      index: shouldIndex,
       follow: true,
     },
     keywords: [
@@ -176,9 +261,9 @@ export default async function StandaloneQuestionPage({ params }) {
 
   const canonicalSlug = generateQuestionSlug(q);
 
-  // Automatically redirect raw IDs or old hashes to the full SEO/GEO semantic slug
+  // Automatically permanent-redirect raw IDs, old hashes, or matched Question shadow URLs to the canonical slug
   if (decodedId !== canonicalSlug) {
-    redirect(`/prelims/pyq/${canonicalSlug}`);
+    permanentRedirect(`/prelims/pyq/${canonicalSlug}`);
   }
 
   const canonicalUrl = `https://www.upscgpt.in/prelims/pyq/${canonicalSlug}`;
@@ -324,7 +409,7 @@ export default async function StandaloneQuestionPage({ params }) {
     canonicalSlug,
     questionNo: q.questionNo,
     examName: q.examName || 'UPSC CSE Pre',
-    examYear: q.examYear || 2025,
+    examYear: q.examYear || '',
     srcSubject: q.srcSubject || 'Indian Polity',
     srcTopic: q.srcTopic || 'General',
     coreEntity,

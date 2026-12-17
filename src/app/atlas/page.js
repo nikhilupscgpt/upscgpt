@@ -3,6 +3,15 @@ import FacultyByline from '@/components/FacultyByline';
 import { safeJsonLd } from '@/lib/jsonLd';
 import { buildAuthorPersonRef } from '@/lib/authorEntity';
 
+export const revalidate = 86400;
+
+export const metadata = {
+  title: 'Interactive UPSC Geography Atlas & Places in News (PIN)',
+  alternates: {
+    canonical: 'https://www.upscgpt.in/atlas',
+  },
+};
+
 export default function AtlasMappingPage() {
   const atlasJsonLd = {
     '@context': 'https://schema.org',

@@ -52,6 +52,14 @@ const STRIKING_DISTANCE_NODE_SLUGS = new Set([
   'population-census-urbanisation-tribes',
   'epigraphy-numismatics-land-grants-feudal-institutions',
   'administrative-machinery-civil-services-judiciary-police',
+  'vijayanagara-empire-foundation-dynasties-krishnadeva-raya',
+  'central-armed-police-forces-capf-structure-functions-issues',
+  'white-revolution-operation-flood-dairy-development',
+  'nabard-role-functions-rural-credit',
+  'attorney-general-solicitor-general-advocate-general',
+  'national-green-tribunal-ngt-jurisdiction-orders-implementation',
+  'state-legislatures-legislative-assembly-legislative-council',
+  'round-table-conferences-communal-award',
 ]);
 
 export function slugifyNodeTitle(text) {

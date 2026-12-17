@@ -29,7 +29,7 @@ export const metadata = {
     canonical: 'https://www.upscgpt.in/prelims/pyq',
   },
   openGraph: {
-    title: 'UPSC Prelims PYQ (2011–2025) Topic-Wise Solved Questions | UPSCGPT',
+    title: 'UPSC Prelims PYQ (2011–2026) Topic-Wise Solved Questions | UPSCGPT',
     description: '2,528+ authentic UPSC CSE & CDS Prelims Previous Year Questions organized topic-by-topic with official answer keys and explanations.',
     url: 'https://www.upscgpt.in/prelims/pyq',
     siteName: 'UPSCGPT',
@@ -37,7 +37,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UPSC Prelims PYQ (2011–2025) Topic-Wise Solved Archive | UPSCGPT',
+    title: 'UPSC Prelims PYQ (2011–2026) Topic-Wise Solved Archive | UPSCGPT',
     description: '2,528+ authentic UPSC CSE & CDS Prelims Previous Year Questions organized topic-by-topic with official answer keys.',
   },
 };
@@ -186,7 +186,7 @@ export default async function PyqExplorerPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'UPSC Prelims Previous Year Questions (2011–2025) Topic-Wise Archive',
+    name: 'UPSC Prelims Previous Year Questions (2011–2026) Topic-Wise Archive',
     description: `Comprehensive archive of ${metadataDrafts.length} solved UPSC Civil Services (CSE) and CDS Prelims Previous Year Questions organized by subject and micro-topic.`,
     url: 'https://www.upscgpt.in/prelims/pyq',
     inLanguage: 'en-IN',

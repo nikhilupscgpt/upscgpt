@@ -235,13 +235,52 @@ export function buildPyqSeoTitle(q) {
     coreText = entity || hook || 'UPSC Prelims Solved Question';
   }
 
-  const maxCoreLen = 82;
+  const maxCoreLen = 46;
   const trimmedCore =
     coreText.length > maxCoreLen
       ? coreText.slice(0, maxCoreLen).replace(/\s+\S*$/, '') + '…'
       : coreText;
 
   return sanitizeSeoHeadline(`${trimmedCore} | ${examTag}`);
+}
+
+/**
+ * Builds a concise, non-truncated <title> for /node/[slug] topic pages.
+ * Note: Root layout appends " | UPSCGPT" via title.template, so this must NOT append it.
+ * @param {string} rawTitle
+ * @returns {string}
+ */
+export function buildNodeSeoTitle(rawTitle) {
+  const clean = String(rawTitle || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return 'UPSC Study Notes & Solved PYQs';
+
+  if (clean.length <= 32) {
+    return sanitizeSeoHeadline(`${clean}: UPSC Notes & Solved PYQs`);
+  }
+
+  const hasDashOrColon = /\s*[—–:]\s*/.test(clean);
+  if (!hasDashOrColon && clean.length <= 54) {
+    return sanitizeSeoHeadline(
+      clean.length <= 44 ? `${clean}: UPSC Notes` : `${clean} (UPSC)`
+    );
+  }
+
+  const head = clean.split(/\s*[—–:]\s*/)[0].trim();
+  if (hasDashOrColon && head.length >= 6 && head.length <= 36) {
+    return sanitizeSeoHeadline(
+      head.length <= 24
+        ? `${head}: UPSC Notes, Key Facts & PYQs`
+        : `${head}: UPSC Notes & PYQs`
+    );
+  }
+
+  const shortHead = head.split(/\s*[&,]\s*/)[0].trim();
+  if (shortHead.length >= 6 && shortHead.length <= 36) {
+    return sanitizeSeoHeadline(`${shortHead}: UPSC Notes & PYQs`);
+  }
+
+  const trimmed = clean.slice(0, 36).replace(/\s+\S*$/, '').trim() || clean.slice(0, 36);
+  return sanitizeSeoHeadline(`${trimmed}: UPSC Notes & PYQs`);
 }
 
 /**
@@ -305,10 +344,10 @@ export function buildPyqSchemaTeaser(q, canonicalUrl = 'https://www.upscgpt.in/p
     const snippet = body.length > 110
       ? body.slice(0, 110).replace(/\s+\S*$/, '') + '…'
       : body;
-    return `Concept Focus (${entity}): ${snippet} [Read the verified ${examLabel} Official Answer Key, statement-by-statement elimination & Prelims notes on UPSCGPT: ${canonicalUrl}]`;
+    return `Concept Focus (${entity}): ${snippet} Read the verified ${examLabel} Official Answer Key, statement-by-statement elimination & NCERT source on UPSCGPT.`;
   }
 
-  return `Concept Focus (${entity} — ${topicLabel || 'General Studies'}): Step-by-step statement elimination and verified ${examLabel} Official Answer Key available on UPSCGPT. Click to attempt this PYQ and view the full explanation: ${canonicalUrl}`;
+  return `Concept Focus (${entity} — ${topicLabel || 'General Studies'}): View the verified ${examLabel} Official Answer Key, option-by-option elimination & Prelims notes on UPSCGPT.`;
 }
 
 /**
@@ -444,5 +483,79 @@ export function formatJsonNoteToMarkdown(note) {
   }
   return String(note);
 }
+
+/**
+ * Builds a concise SEO/AEO <title> for /atlas/places/[slug] pages.
+ * Note: Root layout appends " | UPSCGPT" via title.template, so this must NOT append it.
+ * @param {string} placeName
+ * @param {string} [regionScope]
+ * @returns {string}
+ */
+export function buildPlaceSeoTitle(placeName, regionScope = '') {
+  const clean = String(placeName || '').replace(/\s+/g, ' ').trim();
+  if (!clean) {
+    return regionScope ? `UPSC ${regionScope} Places in News & Mapping` : 'UPSC Places in News & Mapping';
+  }
+  if (clean.length <= 28) {
+    return sanitizeSeoHeadline(`${clean}: Location, Map & UPSC Facts`);
+  }
+  if (clean.length <= 42) {
+    return sanitizeSeoHeadline(`${clean}: Map & UPSC Notes`);
+  }
+  const head = clean.split(/\s*(?:\(|—|–|:)\s*/)[0].trim();
+  if (head.length >= 4 && head.length <= 34) {
+    return sanitizeSeoHeadline(`${head}: Location, Map & UPSC Notes`);
+  }
+  const trimmed = clean.slice(0, 36).replace(/\s+\S*$/, '').trim() || clean.slice(0, 36);
+  return sanitizeSeoHeadline(`${trimmed}: UPSC Map & Notes`);
+}
+
+/**
+ * Builds an AEO-friendly meta description for a PlaceInNews dossier page.
+ * @param {object} place
+ * @returns {string}
+ */
+export function buildPlaceMetaDescription(place) {
+  if (!place) return 'UPSC Geography Atlas & Places in News location dossier with coordinates and solved PYQs.';
+  const name = String(place.place || '').replace(/\s+/g, ' ').trim();
+
+  let loc = place.locatedIn;
+  if (typeof loc === 'string') {
+    try { loc = JSON.parse(loc); } catch { loc = null; }
+  }
+  const locText = loc && typeof loc === 'object'
+    ? (loc.placeLine || [loc.district, loc.stateOrProvince, loc.country].filter(Boolean).join(', '))
+    : '';
+
+  let fact = '';
+  if (Array.isArray(place.staticFacts) && place.staticFacts.length > 0) {
+    const rawFact = String(place.staticFacts[0] || '').replace(/\s+/g, ' ').trim();
+    const firstDot = rawFact.indexOf('. ');
+    fact =
+      firstDot > 20 && firstDot < 90
+        ? rawFact.slice(0, firstDot + 1)
+        : rawFact.length > 85
+          ? `${rawFact.slice(0, 85).replace(/\s+\S*$/, '').trim()}…`
+          : rawFact;
+  } else {
+    let triggers = place.newsTriggers;
+    if (typeof triggers === 'string') {
+      try { triggers = JSON.parse(triggers); } catch { triggers = []; }
+    }
+    if (Array.isArray(triggers) && triggers[0]?.newsHook) {
+      const rawHook = String(triggers[0].newsHook).replace(/\s+/g, ' ').trim();
+      fact = rawHook.length > 85 ? `${rawHook.slice(0, 85).replace(/\s+\S*$/, '').trim()}…` : rawHook;
+    }
+  }
+
+  const head = locText ? `${name} — ${locText}` : name;
+  const suffix = 'Coordinates, bordering features & linked UPSC Prelims PYQs.';
+  const combined = [head, fact, suffix].filter(Boolean).join('. ').replace(/\.\./g, '.').replace(/\s+/g, ' ').trim();
+  if (combined.length <= 165) return combined;
+  const shortened = `${head}${fact ? `: ${fact}` : ''} | ${suffix}`;
+  if (shortened.length <= 165) return shortened;
+  return `${head}: ${fact || suffix}`.slice(0, 160).replace(/\s+\S*$/, '').trim();
+}
+
 
 

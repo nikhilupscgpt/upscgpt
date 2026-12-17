@@ -15,6 +15,7 @@ import ConceptStudyModal from './ConceptStudyModal';
 import SimilarPyqModal from './SimilarPyqModal';
 import SafeHtml from './SafeHtml';
 import { getStructuredExplanation } from '@/lib/pyqExplanationHelper';
+import { generateQuestionSlug } from '@/lib/pyqSlug';
 
 function parseValueAdditionPoints(text) {
   if (!text || typeof text !== 'string') return [];
@@ -715,15 +716,26 @@ export default function PyqDeepDive({
                               Pattern insight: {currentSimilar.keyTakeaway}
                             </p>
                           )}
-                          {currentSimilar.targetId && (
-                            <Link
-                              href={`/prelims/pyq/${encodeURIComponent(currentSimilar.targetId)}`}
-                              className="pq-hm-similar-link"
-                            >
-                              <span>Attempt this Question on Portal</span>
-                              <ArrowRight size={14} />
-                            </Link>
-                          )}
+                          {currentSimilar.targetId && (() => {
+                            const similarSlug = currentSimilar.stem
+                              ? generateQuestionSlug({
+                                  examName: currentSimilar.examName || 'UPSC CSE Pre',
+                                  examYear: currentSimilar.examYear || '',
+                                  stem: currentSimilar.stem,
+                                  dedupHash: currentSimilar.dedupHash || currentSimilar.targetId,
+                                  id: currentSimilar.targetId,
+                                })
+                              : encodeURIComponent(currentSimilar.targetId);
+                            return (
+                              <Link
+                                href={`/prelims/pyq/${similarSlug}`}
+                                className="pq-hm-similar-link"
+                              >
+                                <span>Attempt this Question on Portal</span>
+                                <ArrowRight size={14} />
+                              </Link>
+                            );
+                          })()}
                         </div>
                       ) : (
                         isAdmin && (

@@ -42,7 +42,7 @@ export default function Footer() {
             <ul className="footer-nav-list">
               <li><Link href="/prelims/pyq">Prelims PYQ Explorer (2011–2026)</Link></li>
               <li><Link href="/atlas">Interactive Geography Atlas</Link></li>
-              <li><Link href="/mapping">Places in News (PIN)</Link></li>
+              <li><Link href="/atlas/places">Places in News (PIN)</Link></li>
               <li><Link href="/prelims/mocks">Prelims Mock Simulator</Link></li>
               <li><Link href="/pricing">Pro Subscription Plans</Link></li>
             </ul>

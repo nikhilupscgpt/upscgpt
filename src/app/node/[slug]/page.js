@@ -1,19 +1,165 @@
 import prisma from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { unstable_cache } from 'next/cache';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
 import { CURATED_MAPPING_NODES } from '@/lib/static-mapping-data';
 import { getNodeBridgeContextBySlug } from '@/lib/nodeBridge';
+import { generateQuestionSlug } from '@/lib/pyqSlug';
 import './node-detail.css';
 import { safeJsonLd } from '@/lib/jsonLd';
-import { isIssueJsonPopulated, isJsonPopulated, stripHtml } from '@/lib/seo';
+import {
+  buildNodeSeoTitle,
+  isIssueJsonPopulated,
+  isJsonPopulated,
+  stripBoilerplateFromStem,
+  stripHtml,
+} from '@/lib/seo';
 import FacultyByline from '@/components/FacultyByline';
 import { buildAuthorPersonRef } from '@/lib/authorEntity';
 
 // 24-hour ISR Cache: Ensures search crawlers consume 0 DB/server compute after initial cache
 export const revalidate = 86400;
+
+const GENERIC_NODE_PHRASES = new Set([
+  'india',
+  'indian',
+  'history',
+  'system',
+  'policy',
+  'issues',
+  'reforms',
+  'impact',
+  'outcomes',
+  'overview',
+  'structure',
+  'functions',
+  'ancient india',
+  'medieval india',
+  'modern india',
+]);
+
+function normalizePyqKey(q) {
+  const stem = String(q?.stem || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  let opts = q?.options;
+  if (typeof opts === 'string') {
+    try {
+      opts = JSON.parse(opts);
+    } catch {
+      opts = [opts];
+    }
+  }
+  const optText = Array.isArray(opts)
+    ? opts.map((o) => String(o?.text ?? o ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()).join('|')
+    : '';
+  return `${q?.examYear || ''}|${stem}::${optText}`;
+}
+
+function extractNodeSearchPhrases(rawTitle) {
+  const head = String(rawTitle || '')
+    .split(/\s*[—–:]\s*/)[0]
+    .replace(/^the\s+/i, '')
+    .trim();
+  const candidates = [];
+  const parenMatch = head.match(/\(([A-Z0-9]{3,})\)/);
+  if (parenMatch && parenMatch[1]) {
+    candidates.push(parenMatch[1].trim());
+  }
+  const withoutParens = head.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  for (const part of withoutParens.split(/\s*[&,]\s*/)) {
+    const p = part.replace(/^the\s+/i, '').trim();
+    if (p.length >= 4 && !GENERIC_NODE_PHRASES.has(p.toLowerCase())) {
+      candidates.push(p);
+    }
+  }
+  return [...new Set(candidates)].slice(0, 2);
+}
+
+const findLinkedPyqsForNode = unstable_cache(
+  async (title, mappedTopics = [], subject = null) => {
+    const phrases = extractNodeSearchPhrases(title);
+    const seenKeys = new Set();
+    const collected = [];
+
+    const addCandidate = (q) => {
+      if (!q || !q.stem) return;
+      const stemKey = normalizePyqKey(q) || q.id;
+      if (seenKeys.has(stemKey)) return;
+      seenKeys.add(stemKey);
+      const cleanStem = stripBoilerplateFromStem(q.stem) || q.stem.replace(/\s+/g, ' ').trim();
+      collected.push({
+        id: q.id,
+        slug: generateQuestionSlug(q),
+        examName: q.examName || 'UPSC CSE Pre',
+        examYear: q.examYear || '',
+        srcSubject: q.srcSubject || subject || 'General Studies',
+        shortStem: cleanStem.length > 135 ? `${cleanStem.slice(0, 135).trim()}…` : cleanStem,
+      });
+    };
+
+    if (phrases.length > 0) {
+      const entityMatches = await prisma.questionDraft.findMany({
+        where: {
+          status: 'PUBLISHED',
+          contentStatus: { not: 'broken' },
+          OR: phrases.map((p) => ({ stem: { contains: p, mode: 'insensitive' } })),
+        },
+        take: 10,
+        orderBy: [{ examYear: 'desc' }, { questionNo: 'asc' }],
+        select: {
+          id: true,
+          dedupHash: true,
+          examName: true,
+          examYear: true,
+          questionNo: true,
+          srcSubject: true,
+          stem: true,
+          options: true,
+        },
+      });
+      for (const q of entityMatches) {
+        if (collected.length >= 6) break;
+        addCandidate(q);
+      }
+    }
+
+    if (collected.length < 6 && Array.isArray(mappedTopics) && mappedTopics.length > 0) {
+      const topicMatches = await prisma.questionDraft.findMany({
+        where: {
+          status: 'PUBLISHED',
+          contentStatus: { not: 'broken' },
+          srcTopic: { in: mappedTopics },
+          ...(subject && subject !== 'ALL' ? { srcSubject: subject } : {}),
+        },
+        take: 10,
+        orderBy: [{ examYear: 'desc' }, { questionNo: 'asc' }],
+        select: {
+          id: true,
+          dedupHash: true,
+          examName: true,
+          examYear: true,
+          questionNo: true,
+          srcSubject: true,
+          stem: true,
+          options: true,
+        },
+      });
+      for (const q of topicMatches) {
+        if (collected.length >= 6) break;
+        addCandidate(q);
+      }
+    }
+
+    return collected;
+  },
+  ['node-linked-pyqs-v1'],
+  { revalidate: 86400, tags: ['pyq-data'] }
+);
 
 function stripMarkdownPreview(md) {
   if (!md || typeof md !== 'string') return '';
@@ -170,7 +316,7 @@ export async function generateMetadata({ params }) {
         ? stripMarkdownPreview(issue.prelimsNote).slice(0, 155)
         : '';
   const cleanSummary = stripHtml(issue.cumulativeSummary || '').slice(0, 155) || noteLead;
-  const seoTitle = `${issue.title}: UPSC Notes, Key Facts & PYQs | UPSCGPT`;
+  const seoTitle = buildNodeSeoTitle(issue.title);
   const description = cleanSummary
     ? `${cleanSummary} (${issue.domain} – ${issue.topic})`
     : `Complete UPSC Prelims & Mains notes, key facts, and solved PYQs for ${issue.title} (${issue.domain} - ${issue.topic}).`;
@@ -185,7 +331,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: seoTitle,
+      title: `${seoTitle} | UPSCGPT`,
       description,
       url: canonicalUrl,
       siteName: 'UPSCGPT',
@@ -221,37 +367,73 @@ export default async function NodeDetailPage({ params }) {
     : (isJsonPopulated(node.nodeContent?.mainsNote) ? node.nodeContent.mainsNote : null);
   const cleanSummary = stripHtml(node.cumulativeSummary || '');
   const { catalogNode, relatedNodes, mappedTopics } = getNodeBridgeContextBySlug(slug);
+  const linkedPyqs = await findLinkedPyqsForNode(
+    node.title,
+    mappedTopics,
+    catalogNode?.subject || null
+  );
 
   const mappedPlaces = CURATED_MAPPING_NODES.filter(
     (m) => m.linkedIssueSlug === slug || m.linkedIssueSlug === node.slug
   );
 
+  const nodeCanonicalUrl = `https://www.upscgpt.in/node/${node.slug}`;
+  const authorRef = buildAuthorPersonRef();
+  const nodeJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'UPSCGPT',
+          item: 'https://www.upscgpt.in',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'UPSC Syllabus Hub',
+          item: 'https://www.upscgpt.in/issues',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: node.title,
+          item: nodeCanonicalUrl,
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: buildNodeSeoTitle(node.title),
+      description:
+        cleanSummary.slice(0, 220) ||
+        `UPSC Prelims & Mains study guide, key facts, and solved PYQs for ${node.title}.`,
+      url: nodeCanonicalUrl,
+      mainEntityOfPage: nodeCanonicalUrl,
+      ...(node.lastUpdatedAt ? { dateModified: node.lastUpdatedAt.toISOString() } : {}),
+      author: authorRef,
+      reviewedBy: authorRef,
+      publisher: {
+        '@type': 'Organization',
+        name: 'UPSCGPT',
+        url: 'https://www.upscgpt.in',
+      },
+      about: {
+        '@type': 'Thing',
+        name: node.topic,
+        description: node.domain,
+      },
+    },
+  ];
+
   return (
     <div className="node-detail-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: safeJsonLd({
-            '@context': 'https://schema.org',
-            '@type': 'Course',
-            'name': `${node.title} — UPSC Atlas Intelligence`,
-            'description': `Strategic study guide, key themes, and subtopics for UPSC syllabus node: ${node.title}.`,
-            'url': `https://www.upscgpt.in/node/${node.slug}`,
-            'provider': {
-              '@type': 'Organization',
-              'name': 'UPSCGPT',
-              'url': 'https://www.upscgpt.in'
-            },
-            'author': buildAuthorPersonRef(),
-            'reviewedBy': buildAuthorPersonRef(),
-            'about': {
-              '@type': 'Thing',
-              'name': node.topic,
-              'description': node.domain
-            },
-            'educationalLevel': 'UPSC Civil Services Examination (CSE)'
-          })
-        }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(nodeJsonLd) }}
       />
       <div className="node-detail-container">
         {/* Breadcrumbs */}
@@ -357,32 +539,65 @@ export default async function NodeDetailPage({ params }) {
               </section>
             )}
 
-            {mappedTopics.length > 0 && (
+            {(linkedPyqs.length > 0 || mappedTopics.length > 0) && (
               <section className="node-section" style={{ marginTop: 24 }}>
                 <h2 className="section-title">Practice Linked UPSC Prelims PYQs</h2>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  {mappedTopics.map((t) => (
-                    <Link
-                      key={t}
-                      href={`/prelims/pyq?subject=${encodeURIComponent(catalogNode?.subject || 'ALL')}&topic=${encodeURIComponent(t)}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        padding: '8px 14px',
-                        borderRadius: 8,
-                        background: '#eff6ff',
-                        border: '1px solid #bfdbfe',
-                        color: '#1d4ed8',
-                        fontSize: 13,
-                        fontWeight: 700,
-                        textDecoration: 'none',
-                      }}
-                    >
-                      <span>Solved PYQs: {t} →</span>
-                    </Link>
-                  ))}
-                </div>
+                {linkedPyqs.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: mappedTopics.length > 0 ? 14 : 0 }}>
+                    {linkedPyqs.map((pq) => (
+                      <Link
+                        key={pq.id}
+                        href={`/prelims/pyq/${pq.slug}`}
+                        style={{
+                          display: 'block',
+                          padding: '12px 14px',
+                          borderRadius: 10,
+                          background: '#ffffff',
+                          border: '1px solid #e2e8f0',
+                          textDecoration: 'none',
+                          color: '#0f172a',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}>
+                          <span style={{ fontSize: 11.5, fontWeight: 700, color: '#1d4ed8' }}>
+                            {pq.examName} {pq.examYear} · {pq.srcSubject}
+                          </span>
+                          <span style={{ fontSize: 11.5, fontWeight: 700, color: '#2563eb' }}>
+                            Solve &amp; Read Explanation →
+                          </span>
+                        </div>
+                        <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#334155' }}>
+                          {pq.shortStem}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                {mappedTopics.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                    {mappedTopics.map((t) => (
+                      <Link
+                        key={t}
+                        href={`/prelims/pyq?subject=${encodeURIComponent(catalogNode?.subject || 'ALL')}&topic=${encodeURIComponent(t)}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          padding: '8px 14px',
+                          borderRadius: 8,
+                          background: '#eff6ff',
+                          border: '1px solid #bfdbfe',
+                          color: '#1d4ed8',
+                          fontSize: 13,
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <span>Solved PYQs: {t} →</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
           </div>
@@ -392,7 +607,14 @@ export default async function NodeDetailPage({ params }) {
               <h3>Intelligence Actions</h3>
               <div className="action-btns">
                 <Link href={`/atlas?node=${node.slug}`} className="action-btn atlas">Open on Strategic Map</Link>
-                <button className="action-btn bookmark">Bookmark for Revision</button>
+                <Link
+                  href={`/mains/node/${node.slug}`}
+                  rel="nofollow"
+                  className="action-btn bookmark"
+                  style={{ textAlign: 'center', textDecoration: 'none' }}
+                >
+                  Open Interactive Study Workspace
+                </Link>
               </div>
             </div>
 
@@ -467,7 +689,7 @@ export default async function NodeDetailPage({ params }) {
                 </div>
                 <div className="meta-stat">
                   <span className="label">PYQs</span>
-                  <span className="value">{node.pyqLinks?.length || 0}</span>
+                  <span className="value">{linkedPyqs.length || node.pyqLinks?.length || 0}</span>
                 </div>
               </div>
             </div>

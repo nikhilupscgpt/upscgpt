@@ -1,6 +1,35 @@
 import prisma from '@/lib/prisma'
 import { generateQuestionSlug } from '@/lib/pyqSlug'
 import { isIssueJsonPopulated, isJsonPopulated, isQuestionPopulated } from '@/lib/seo'
+import { isAtlasPlaceIndexable } from '@/lib/atlasPlaces'
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+function normalizeOptionsKey(options) {
+  let opts = options
+  if (typeof opts === 'string') {
+    try {
+      opts = JSON.parse(opts)
+    } catch {
+      return normalizeText(opts)
+    }
+  }
+  if (Array.isArray(opts)) {
+    return opts.map((o) => normalizeText(o?.text ?? o)).join('|')
+  }
+  return ''
+}
+
+function normalizeQuestionKey(q) {
+  const stem = normalizeText(q?.stem)
+  if (!stem) return ''
+  return `${stem}::${normalizeOptionsKey(q?.options)}`
+}
 
 // Cache sitemap.xml for 24 hours so bot fetches consume 0 database compute
 export const revalidate = 86400
@@ -11,11 +40,11 @@ export default async function sitemap() {
   let issues = []
   let articles = []
   let streaks = []
-  let entries = []
+  let places = []
   let questions = []
 
   try {
-    ;[issues, articles, streaks, entries, questions] = await Promise.all([
+    ;[issues, articles, streaks, places, questions] = await Promise.all([
       prisma.issue.findMany({
         select: {
           slug: true,
@@ -41,10 +70,23 @@ export default async function sitemap() {
         select: { id: true, updatedAt: true },
         where: { status: 'ACTIVE' },
       }),
-      prisma.mapEntry.findMany({
-        select: { id: true, updatedAt: true },
+      prisma.placeInNews.findMany({
+        select: {
+          slug: true,
+          updatedAt: true,
+          tier: true,
+          priority: true,
+          staticFacts: true,
+          newsTriggers: true,
+          upscAngle: true,
+        },
+        where: { slug: { not: '' } },
       }),
       prisma.questionDraft.findMany({
+        where: {
+          status: 'PUBLISHED',
+          contentStatus: { not: 'broken' },
+        },
         select: {
           id: true,
           dedupHash: true,
@@ -94,21 +136,45 @@ export default async function sitemap() {
     priority: 0.8,
   }))
 
-  const atlasUrls = entries.map((entry) => ({
-    url: `${baseUrl}/atlas/map?entry=${entry.id}`,
-    lastModified: entry.updatedAt,
-    changeFrequency: 'weekly',
-    priority: 0.6,
-  }))
-
-  const pyqUrls = questions
-    .filter((q) => isQuestionPopulated(q))
-    .map((q) => ({
-      url: `${baseUrl}/prelims/pyq/${generateQuestionSlug(q)}`,
-      lastModified: q.updatedAt || q.reviewedAt || q.createdAt || new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.85,
+  const atlasUrls = places
+    .filter(isAtlasPlaceIndexable)
+    .map((p) => ({
+      url: `${baseUrl}/atlas/places/${p.slug}`,
+      lastModified: p.updatedAt,
+      changeFrequency: 'weekly',
+      priority: p.tier === 'master' || p.priority === 'High' ? 0.85 : 0.8,
     }))
+
+  const dedupedPyqMap = new Map()
+  for (const q of questions) {
+    if (!isQuestionPopulated(q)) continue
+    const key = `${q.examYear || ''}|${normalizeQuestionKey(q) || q.dedupHash || q.id}`
+    const existing = dedupedPyqMap.get(key)
+    if (!existing) {
+      dedupedPyqMap.set(key, q)
+      continue
+    }
+    const qHasJson = isJsonPopulated(q.explanationJson) ? 1 : 0
+    const exHasJson = isJsonPopulated(existing.explanationJson) ? 1 : 0
+    const qExpLen = (q.explanation || '').length
+    const exExpLen = (existing.explanation || '').length
+    const qTime = new Date(q.updatedAt || q.reviewedAt || q.createdAt || 0).getTime()
+    const exTime = new Date(existing.updatedAt || existing.reviewedAt || existing.createdAt || 0).getTime()
+    if (
+      qHasJson > exHasJson ||
+      (qHasJson === exHasJson && qExpLen > exExpLen) ||
+      (qHasJson === exHasJson && qExpLen === exExpLen && qTime > exTime)
+    ) {
+      dedupedPyqMap.set(key, q)
+    }
+  }
+
+  const pyqUrls = Array.from(dedupedPyqMap.values()).map((q) => ({
+    url: `${baseUrl}/prelims/pyq/${generateQuestionSlug(q)}`,
+    lastModified: q.updatedAt || q.reviewedAt || q.createdAt || new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }))
 
   return [
     {
@@ -142,16 +208,16 @@ export default async function sitemap() {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/mapping`,
+      url: `${baseUrl}/atlas`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/atlas`,
+      url: `${baseUrl}/atlas/places`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      changeFrequency: 'daily',
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/issues`,

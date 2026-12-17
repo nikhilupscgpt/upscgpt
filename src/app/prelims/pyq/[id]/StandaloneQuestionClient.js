@@ -93,12 +93,11 @@ export default function StandaloneQuestionClient({ question: q }) {
       }}>
         {/* Semantic H1 Context Header for Search & AI Engines */}
         <h1 style={{
-          fontSize: '13px',
-          fontWeight: 800,
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          color: '#38bdf8',
-          margin: '0 0 12px 0'
+          fontSize: 'clamp(17px, 2.2vw, 21px)',
+          fontWeight: 700,
+          lineHeight: 1.35,
+          color: 'var(--text-primary)',
+          margin: '0 0 14px 0'
         }}>
           {q.coreEntity && q.coreEntity !== q.srcTopic ? `${q.coreEntity} · ` : ''}{q.examName} {q.examYear} Solved Prelims PYQ · {q.srcSubject} ({q.srcTopic})
         </h1>
