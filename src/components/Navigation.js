@@ -11,7 +11,8 @@ import {
   LogOut,
   Shield,
   Layers,
-  Map
+  Map,
+  BarChart3
 } from "lucide-react";
 import { useNavContext } from "@/context/NavContext";
 import ThemeToggle from "./ThemeToggle";
@@ -72,7 +73,8 @@ export default function Navigation({ children }) {
     pathname.startsWith("/remote");
   if (!pathname || isHiddenRoute) return null;
 
-  const isPrelimsActive = pathname.startsWith("/prelims");
+  const isAnalysisActive = pathname.startsWith("/prelims/analysis");
+  const isPrelimsActive = pathname.startsWith("/prelims") && !isAnalysisActive;
   const isAtlasActive = pathname.startsWith("/atlas") || pathname.startsWith("/mapping");
   const isEnvActive = pathname.startsWith("/environment");
 
@@ -127,6 +129,21 @@ export default function Navigation({ children }) {
               >
                 <Layers size={15} />
                 PYQ Explorer
+              </Link>
+
+              <Link
+                href="/prelims/analysis"
+                className={`app-nav__link ${isAnalysisActive ? 'active' : ''}`}
+                style={{
+                  color: isAnalysisActive ? 'var(--color-blue, #3b82f6)' : undefined,
+                  fontWeight: isAnalysisActive ? 900 : 800,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <BarChart3 size={15} />
+                PYQ Analysis
               </Link>
 
               <Link
@@ -367,6 +384,9 @@ export default function Navigation({ children }) {
           <div className="app-nav__mobile-links">
             <Link href="/prelims/pyq" className="app-nav__mobile-link" onClick={() => setMobileMenuOpen(false)}>
               PYQ Explorer
+            </Link>
+            <Link href="/prelims/analysis" className="app-nav__mobile-link" onClick={() => setMobileMenuOpen(false)}>
+              12-Year PYQ Analysis
             </Link>
             <Link href="/atlas" className="app-nav__mobile-link" onClick={() => setMobileMenuOpen(false)}>
               Mapping &amp; Atlas

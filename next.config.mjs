@@ -97,6 +97,15 @@ const nextConfig = {
         source: '/notes/:path*',
         headers: noIndexHeaders,
       },
+      {
+        source: '/prelims/analysis-deck.html',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, follow',
+          },
+        ],
+      },
     ];
   },
 };

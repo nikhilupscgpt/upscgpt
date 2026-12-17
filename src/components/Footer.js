@@ -41,6 +41,7 @@ export default function Footer() {
             <h4 className="footer-col-title">Study Engines</h4>
             <ul className="footer-nav-list">
               <li><Link href="/prelims/pyq">Prelims PYQ Explorer (2011–2026)</Link></li>
+              <li><Link href="/prelims/analysis">12-Year PYQ Analysis (2015–2026)</Link></li>
               <li><Link href="/atlas">Interactive Geography Atlas</Link></li>
               <li><Link href="/atlas/places">Places in News (PIN)</Link></li>
               <li><Link href="/prelims/mocks">Prelims Mock Simulator</Link></li>

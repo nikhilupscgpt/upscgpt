@@ -190,6 +190,12 @@ export default async function sitemap() {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/prelims/analysis`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/environment`,
       lastModified: new Date(),
       changeFrequency: 'daily',
