@@ -197,6 +197,9 @@ export async function generateMetadata({ params }) {
   const shouldIndex =
     hasValidContent && (q._source !== 'question-only' || hasExplanation);
   const canonicalSlug = generateQuestionSlug(q);
+  if (decodedId !== canonicalSlug) {
+    permanentRedirect(`/prelims/pyq/${canonicalSlug}`);
+  }
   const canonicalUrl = `https://www.upscgpt.in/prelims/pyq/${canonicalSlug}`;
   const ogImageUrl = `https://www.upscgpt.in/api/og/pyq/${canonicalSlug}`;
   const examLabel = `${q.examName || 'UPSC Prelims'} ${q.examYear || ''}`.trim();

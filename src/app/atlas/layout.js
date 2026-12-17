@@ -1,5 +1,8 @@
 export const metadata = {
-  title: 'Interactive UPSC Geography Atlas & Places in News (PIN)',
+  title: {
+    default: 'Interactive UPSC Geography Atlas & Places in News (PIN) | UPSCGPT',
+    template: '%s | UPSCGPT',
+  },
   description: 'Interactive GIS Atlas for UPSC Civil Services Examination. Explore National Parks, Tiger Reserves, Ramsar Wetlands, Rivers, Mountain Passes, and Global Geopolitics linked directly to PYQs.',
   keywords: [
     'UPSC Atlas',
