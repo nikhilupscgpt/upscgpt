@@ -30,8 +30,9 @@ export async function proxy(request) {
     return withNoIndexHeader(NextResponse.next());
   }
 
-  // Allow all API routes, static files, and public study routes through
+  // Allow all API routes, static files/assets, and public study routes through
   if (
+    /\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|map|woff2?|ttf|eot|json|xml|txt)$/i.test(pathname) ||
     pathname === "/" ||
     pathname.startsWith("/api/") ||
     pathname.startsWith("/_next/") ||
