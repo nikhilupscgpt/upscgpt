@@ -143,6 +143,9 @@ export async function GET(req) {
       questionReports,
       gscMetrics,
       lifecycleDispatches,
+      timeSinkQuestions,
+      abandonmentCurve,
+      filterThrashing,
     ] = await Promise.all([
       getLiveTodaySummary(now),
       safeQueryRaw(() =>
@@ -262,6 +265,53 @@ export async function GET(req) {
         where: { sentAt: { gte: sinceDate } },
         _count: { _all: true },
       }).catch(() => []),
+      safeQueryRaw(() =>
+        prisma.$queryRaw`
+          SELECT
+            aa."sourceId",
+            aa."sourceType",
+            COUNT(*)::int AS wrong_slow_count,
+            ROUND(AVG(aa."timeSpentSec"))::int AS avg_sec,
+            qs."medianSec",
+            qs."pCorrect"
+          FROM "AttemptAnswer" aa
+          JOIN "QuestionStats" qs ON qs."sourceType" = aa."sourceType" AND qs."sourceId" = aa."sourceId"
+          WHERE aa."createdAt" >= ${sinceDate}
+            AND aa."isCorrect" = false
+            AND qs."medianSec" > 0
+            AND aa."timeSpentSec" > (qs."medianSec" * 2)
+          GROUP BY aa."sourceId", aa."sourceType", qs."medianSec", qs."pCorrect"
+          ORDER BY wrong_slow_count DESC
+          LIMIT 25
+        `
+      ),
+      safeQueryRaw(() =>
+        prisma.$queryRaw`
+          SELECT
+            COALESCE(props->>'mode', 'practice') AS mode,
+            COALESCE((props->>'exitQuestionIndex')::int, 0) AS exit_index,
+            COUNT(*)::int AS abandoned_count
+          FROM event_raw
+          WHERE created_at >= ${sinceDate} AND name = 'practice_abandoned'
+          GROUP BY COALESCE(props->>'mode', 'practice'), COALESCE((props->>'exitQuestionIndex')::int, 0)
+          ORDER BY abandoned_count DESC
+          LIMIT 20
+        `
+      ),
+      safeQueryRaw(() =>
+        prisma.$queryRaw`
+          SELECT
+            COALESCE(module, 'unknown') AS module,
+            COUNT(*)::int AS filter_events,
+            COUNT(DISTINCT session_id)::int AS sessions
+          FROM event_raw
+          WHERE created_at >= ${sinceDate} AND name = 'filter_change'
+          GROUP BY COALESCE(module, 'unknown')
+          HAVING COUNT(*) >= 4
+          ORDER BY filter_events DESC
+          LIMIT 15
+        `
+      ),
     ]);
 
     const currentPeriod = kpiRows[0] || null;
@@ -280,10 +330,13 @@ export async function GET(req) {
         subjects: learningRows,
         questionStats,
         openReports: questionReports,
+        timeSinkQuestions,
+        abandonmentCurve,
       },
       product: {
         features: featureRows,
         searchZero: searchZeroRows,
+        filterThrashing,
       },
       costs: {
         breakdown: costRows,

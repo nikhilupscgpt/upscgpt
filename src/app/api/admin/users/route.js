@@ -58,9 +58,9 @@ export async function POST(req) {
 
     const { email, name, tier, role, password, username } = validation.data
 
-    if ((role === 'FACULTY' || role === 'ADMIN') && (!username || !password)) {
+    if ((role === 'FACULTY' || role === 'ADMIN') && (!username || !password || password.length < 12)) {
       return NextResponse.json(
-        { error: 'Username and Password (min 6 chars) are required for Faculty / Admin accounts.' },
+        { error: 'Username and Password (min 12 chars) are required for Faculty / Admin accounts.' },
         { status: 400 }
       )
     }

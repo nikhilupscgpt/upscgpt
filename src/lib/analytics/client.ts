@@ -46,8 +46,23 @@ function setCookie(name: string, value: string, maxAgeSec: number) {
   document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAgeSec}; SameSite=Lax`;
 }
 
+let ephemeralAnonId: string | null = null;
+
+function hasAnalyticsConsent(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem('upsc_analytics_consent_v1') === 'granted';
+  } catch {
+    return false;
+  }
+}
+
 export function getAnonId(): string {
   if (typeof window === 'undefined') return 'anon_ssr';
+  if (!hasAnalyticsConsent()) {
+    if (!ephemeralAnonId) ephemeralAnonId = `anon_${uuid()}`;
+    return ephemeralAnonId;
+  }
   let id = getCookie(ANON_COOKIE);
   if (!id) {
     try {
@@ -55,7 +70,7 @@ export function getAnonId(): string {
     } catch {}
   }
   if (!id) {
-    id = `anon_${uuid()}`;
+    id = ephemeralAnonId || `anon_${uuid()}`;
   }
   setCookie(ANON_COOKIE, id, 60 * 60 * 24 * 365);
   try {
@@ -197,6 +212,39 @@ export function captureFirstVisitIfNeeded() {
     landing,
     ...(partner ? { partner } : {}),
   });
+}
+
+export function setClarityStuckSignal(
+  signal: 'checkout_dismissed' | 'payment_failed' | 'otp_failed' | 'practice_abandoned',
+  userTier: 'guest' | 'free' | 'pro' = 'guest'
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    const w = window as any;
+    if (typeof w.clarity === 'function') {
+      w.clarity('set', 'user_tier', userTier);
+      w.clarity('set', 'stuck_signal', signal);
+    }
+  } catch {}
+}
+
+export function trackScrollDepth(route: string, pageType?: string) {
+  if (typeof window === 'undefined') return () => {};
+  const fired = new Set<number>();
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+    const pct = Math.round((window.scrollY / maxScroll) * 100);
+    for (const m of [25, 50, 75, 100] as const) {
+      if (pct >= m && !fired.has(m)) {
+        fired.add(m);
+        track('scroll_depth', { route: route.slice(0, 256), ...(pageType ? { pageType } : {}), milestone: m });
+      }
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  return () => window.removeEventListener('scroll', onScroll);
 }
 
 /**

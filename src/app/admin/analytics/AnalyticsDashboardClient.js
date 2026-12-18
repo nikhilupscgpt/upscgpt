@@ -11,12 +11,16 @@ import {
   Megaphone,
   ShieldAlert,
   RefreshCw,
+  Filter,
+  UserSearch,
 } from 'lucide-react';
 
 const TABS = [
   { id: 'overview', label: 'Overview', Icon: BarChart3 },
+  { id: 'funnel', label: 'Funnel & Checkout', Icon: Filter },
   { id: 'learning', label: 'Learning', Icon: BookOpen },
   { id: 'product', label: 'Product', Icon: Layers },
+  { id: 'timeline', label: 'User Explorer', Icon: UserSearch },
   { id: 'costs', label: 'Costs & Ops', Icon: IndianRupee },
   { id: 'marketing', label: 'Marketing', Icon: Megaphone },
   { id: 'security', label: 'Security', Icon: ShieldAlert },
@@ -85,15 +89,23 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
   const [csvType, setCsvType] = useState('marketing_spend');
   const [csvText, setCsvText] = useState('');
   const [opsStatus, setOpsStatus] = useState(null);
+  const [health, setHealth] = useState(null);
+  const [runningRollup, setRunningRollup] = useState(false);
+  const [funnelData, setFunnelData] = useState(null);
+  const [timelineQuery, setTimelineQuery] = useState('');
+  const [timelineData, setTimelineData] = useState(null);
+  const [timelineBusy, setTimelineBusy] = useState(false);
 
   const loadAnalytics = useCallback(async (selectedPeriod) => {
     setLoading(true);
     setError(null);
     try {
-      const [mainRes, flagsRes, partnersRes] = await Promise.all([
+      const [mainRes, flagsRes, partnersRes, healthRes, funnelRes] = await Promise.all([
         fetch(`/api/admin/analytics?period=${selectedPeriod}`, { cache: 'no-store' }),
         fetch('/api/admin/analytics/flags', { cache: 'no-store' }),
         fetch('/api/admin/analytics/partners', { cache: 'no-store' }),
+        fetch('/api/admin/analytics/health', { cache: 'no-store' }),
+        fetch('/api/admin/analytics/funnel?days=30', { cache: 'no-store' }),
       ]);
       if (!mainRes.ok) {
         const errJson = await mainRes.json().catch(() => ({}));
@@ -109,12 +121,58 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
         const pj = await partnersRes.json();
         setPartners(pj.partners || []);
       }
+      if (healthRes.ok) {
+        const hj = await healthRes.json();
+        setHealth(hj.health || null);
+      }
+      if (funnelRes.ok) {
+        const fuj = await funnelRes.json();
+        setFunnelData(fuj);
+      }
     } catch (err) {
       setError(err.message || 'Failed to load analytics');
     } finally {
       setLoading(false);
     }
   }, []);
+
+  async function searchUserTimeline(e) {
+    e.preventDefault();
+    const q = timelineQuery.trim();
+    if (!q) return;
+    setTimelineBusy(true);
+    try {
+      const res = await fetch(`/api/admin/analytics/user-timeline?q=${encodeURIComponent(q)}`, {
+        cache: 'no-store',
+      });
+      const json = await res.json().catch(() => ({}));
+      setTimelineData(res.ok ? json : { error: json.error || 'Lookup failed' });
+    } catch (err) {
+      setTimelineData({ error: err?.message || 'Lookup failed' });
+    } finally {
+      setTimelineBusy(false);
+    }
+  }
+
+  async function runRollupNow() {
+    setRunningRollup(true);
+    setOpsStatus(null);
+    try {
+      const res = await fetch('/api/admin/analytics/health', { method: 'POST' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setOpsStatus(json.error || 'Failed to run rollup');
+      } else {
+        if (json.health) setHealth(json.health);
+        setOpsStatus(`Rollup complete for ${(json.rebuiltDates || []).join(', ')}`);
+        loadAnalytics(period);
+      }
+    } catch (err) {
+      setOpsStatus(err?.message || 'Rollup failed');
+    } finally {
+      setRunningRollup(false);
+    }
+  }
 
   useEffect(() => {
     loadAnalytics(period);
@@ -258,6 +316,54 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
       </header>
 
       <main className="ad-main">
+        {health ? (
+          <div className="ad-health-bar">
+            <div className="ad-health-items">
+              <span className={`ad-health-pill ${health.lastEventAt ? 'ok' : 'warn'}`}>
+                Events (24h): <strong>{formatNum(health.events24h)}</strong>
+                {health.lastEventAt
+                  ? ` · Last ${new Date(health.lastEventAt).toLocaleTimeString()}`
+                  : ' · No events yet'}
+              </span>
+              <span
+                className={`ad-health-pill ${
+                  health.hasCurrentMonthPartition && health.hasNextMonthPartition ? 'ok' : 'warn'
+                }`}
+              >
+                Partitions: <strong>{health.partitions?.length || 0}</strong> (
+                {health.hasCurrentMonthPartition && health.hasNextMonthPartition
+                  ? 'Curr + Next OK'
+                  : 'Missing month'}
+                )
+              </span>
+              <span
+                className={`ad-health-pill ${
+                  health.lastCronDaily?.status === 'ok' ? 'ok' : 'warn'
+                }`}
+              >
+                Daily Rollup:{' '}
+                <strong>
+                  {health.lastCronDaily
+                    ? `${health.lastCronDaily.status.toUpperCase()} (${new Date(
+                        health.lastCronDaily.createdAt
+                      ).toLocaleDateString()})`
+                    : 'Not recorded'}
+                </strong>
+              </span>
+              <span className={`ad-health-pill ${health.dropRatePct > 5 ? 'warn' : 'neutral'}`}>
+                24h Drops: <strong>{formatNum(health.dropped24h)}</strong> ({health.dropRatePct}%)
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={runRollupNow}
+              disabled={runningRollup}
+              className="ad-btn ad-btn-ghost"
+            >
+              {runningRollup ? 'Running Rollup...' : 'Run Rollup Now'}
+            </button>
+          </div>
+        ) : null}
         {error && (
           <div className="ad-alert ad-alert-error">
             <strong>Failed to load analytics:</strong> {error}
@@ -455,6 +561,68 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
                     )}
                   </tbody>
                 </table>
+              </div>
+            </section>
+
+            <section className="ad-grid-2">
+              <div className="ad-card ad-table-card">
+                <div className="ad-card-header">Time-Sink Trap Questions (&gt;2x Median &amp; Wrong)</div>
+                <div className="ad-table-wrap">
+                  <table className="ad-table">
+                    <thead>
+                      <tr>
+                        <th>Question ID</th>
+                        <th className="num">Slow-Wrong</th>
+                        <th className="num">Avg (s)</th>
+                        <th className="num">Median (s)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(data.learning?.timeSinkQuestions || []).map((q) => (
+                        <tr key={`${q.sourceType}-${q.sourceId}`}>
+                          <td className="mono">{q.sourceId}</td>
+                          <td className="num">{formatNum(q.wrong_slow_count)}</td>
+                          <td className="num">{formatNum(q.avg_sec)}</td>
+                          <td className="num">{formatNum(q.medianSec)}</td>
+                        </tr>
+                      ))}
+                      {(!data.learning?.timeSinkQuestions || data.learning.timeSinkQuestions.length === 0) && (
+                        <tr>
+                          <td colSpan={4} className="ad-empty-cell">No time-sink trap questions yet.</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="ad-card ad-table-card">
+                <div className="ad-card-header">Practice Abandonment Curve (Exit Index)</div>
+                <div className="ad-table-wrap">
+                  <table className="ad-table">
+                    <thead>
+                      <tr>
+                        <th>Mode</th>
+                        <th className="num">Exit Q#</th>
+                        <th className="num">Abandoned</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(data.learning?.abandonmentCurve || []).map((row, i) => (
+                        <tr key={i}>
+                          <td className="mono">{row.mode}</td>
+                          <td className="num">Q{Number(row.exit_index || 0) + 1}</td>
+                          <td className="num">{formatNum(row.abandoned_count)}</td>
+                        </tr>
+                      ))}
+                      {(!data.learning?.abandonmentCurve || data.learning.abandonmentCurve.length === 0) && (
+                        <tr>
+                          <td colSpan={3} className="ad-empty-cell">No abandonment events yet.</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </section>
 
@@ -899,6 +1067,211 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
             </section>
           </div>
         )}
+
+        {/* TAB 2: FUNNEL & CHECKOUT */}
+        {!loading && data && activeTab === 'funnel' && (
+          <div className="ad-stack">
+            <section>
+              <h2 className="ad-section-label">End-to-End Conversion Funnel (Last 30 Days)</h2>
+              <div className="ad-grid-4">
+                {[
+                  ['Landing Actors', funnelData?.funnel?.landing],
+                  ['Auth Gate Open', funnelData?.funnel?.auth_gate],
+                  ['Signups', funnelData?.funnel?.signup],
+                  ['Activated Users', funnelData?.funnel?.activated],
+                  ['Paywall Hits', funnelData?.funnel?.paywall],
+                  ['Pricing Views', funnelData?.funnel?.pricing],
+                  ['Plan Select', funnelData?.funnel?.plan_select],
+                  ['Checkout Start', funnelData?.funnel?.checkout_start],
+                  ['Paid PRO', funnelData?.funnel?.paid],
+                ].map(([label, val]) => (
+                  <StatCard key={label} title={label} value={formatNum(val || 0)} />
+                ))}
+              </div>
+            </section>
+
+            <section className="ad-grid-2">
+              <div className="ad-card ad-panel">
+                <h3 className="ad-panel-title">Checkout Drop-Offs by Plan &amp; WebView</h3>
+                <div className="ad-table-wrap">
+                  <table className="ad-table">
+                    <thead>
+                      <tr>
+                        <th>Plan</th>
+                        <th>In-App Browser</th>
+                        <th className="num">Started</th>
+                        <th className="num">&lt;15s Dismiss</th>
+                        <th className="num">&gt;=15s Dismiss</th>
+                        <th className="num">Failed</th>
+                        <th className="num">Paid (Retry)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(funnelData?.checkoutDropoffs || []).map((row, idx) => (
+                        <tr key={idx}>
+                          <td className="mono">{row.plan_id}</td>
+                          <td>{row.in_app_browser ? 'Yes (WebView)' : 'No'}</td>
+                          <td className="num">{formatNum(row.started)}</td>
+                          <td className="num">{formatNum(row.dismissed_fast_15s)}</td>
+                          <td className="num">{formatNum(row.dismissed_slow)}</td>
+                          <td className="num">{formatNum(row.payment_failed)}</td>
+                          <td className="num">
+                            {formatNum(row.paid)} ({formatNum(row.retry_recovered)})
+                          </td>
+                        </tr>
+                      ))}
+                      {(!funnelData?.checkoutDropoffs || funnelData.checkoutDropoffs.length === 0) && (
+                        <tr>
+                          <td colSpan={7} className="ad-empty-cell">No checkout data yet.</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="ad-card ad-panel">
+                <h3 className="ad-panel-title">Auth Method Split &amp; Paywall Trigger Revenue</h3>
+                <div className="ad-table-wrap">
+                  <table className="ad-table">
+                    <thead>
+                      <tr>
+                        <th>Auth Method</th>
+                        <th className="num">Selected</th>
+                        <th className="num">Failed</th>
+                        <th className="num">Completed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(funnelData?.authBreakdown || []).map((a) => (
+                        <tr key={a.method}>
+                          <td className="mono">{a.method}</td>
+                          <td className="num">{formatNum(a.selected)}</td>
+                          <td className="num">{formatNum(a.failed)}</td>
+                          <td className="num">{formatNum(a.completed)}</td>
+                        </tr>
+                      ))}
+                      {(!funnelData?.authBreakdown || funnelData.authBreakdown.length === 0) && (
+                        <tr>
+                          <td colSpan={4} className="ad-empty-cell">No auth telemetry yet.</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="ad-table-wrap" style={{ marginTop: 14 }}>
+                  <table className="ad-table">
+                    <thead>
+                      <tr>
+                        <th>Paywall Trigger</th>
+                        <th className="num">Paid Orders</th>
+                        <th className="num">Revenue</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(funnelData?.paywallTriggers || []).map((t) => (
+                        <tr key={t.trigger}>
+                          <td className="mono">{t.trigger}</td>
+                          <td className="num">{formatNum(t.orders)}</td>
+                          <td className="num">{formatInr(t.revenuePaise)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* TAB 5: USER EXPLORER & SINGLE-USER TIMELINE */}
+        {!loading && data && activeTab === 'timeline' && (
+          <div className="ad-stack">
+            <section className="ad-card ad-panel">
+              <h3 className="ad-panel-title">Single-User Journey Lookup</h3>
+              <form onSubmit={searchUserTimeline} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  className="ad-input"
+                  style={{ flex: '1 1 280px' }}
+                  placeholder="Enter email, userId, anonId, or razorpayOrderId..."
+                  value={timelineQuery}
+                  onChange={(e) => setTimelineQuery(e.target.value)}
+                />
+                <button type="submit" className="ad-btn ad-btn-primary" disabled={timelineBusy}>
+                  {timelineBusy ? 'Searching...' : 'Inspect Timeline'}
+                </button>
+              </form>
+              {timelineData?.error ? (
+                <div className="ad-alert ad-alert-error" style={{ marginTop: 12 }}>
+                  {timelineData.error}
+                </div>
+              ) : null}
+            </section>
+
+            {timelineData?.success ? (
+              <>
+                <section className="ad-grid-4">
+                  <StatCard
+                    title="User"
+                    value={timelineData.user?.email || timelineData.anonProfiles?.[0]?.anonId || 'Guest'}
+                    sub={timelineData.user ? `Role: ${timelineData.user.role} · Tier: ${timelineData.user.tier}` : 'Anonymous'}
+                  />
+                  <StatCard
+                    title="LTV"
+                    value={formatInr(timelineData.summary?.ltvPaise || 0)}
+                    sub={`First Touch: ${timelineData.user?.firstTouchSource || timelineData.anonProfiles?.[0]?.utmSource || 'direct'}`}
+                  />
+                  <StatCard
+                    title="Attempts (Recent)"
+                    value={formatNum(timelineData.summary?.totalAttempts || 0)}
+                    sub={`Devices: ${timelineData.devices?.length || 0}`}
+                  />
+                  <StatCard
+                    title="Events (90d)"
+                    value={formatNum(timelineData.summary?.totalEvents90d || 0)}
+                    sub={`Anon IDs linked: ${timelineData.anonProfiles?.length || 0}`}
+                  />
+                </section>
+
+                <section className="ad-card ad-panel">
+                  <h3 className="ad-panel-title">Chronological Timeline (Newest First)</h3>
+                  <div className="ad-table-wrap">
+                    <table className="ad-table">
+                      <thead>
+                        <tr>
+                          <th>Timestamp</th>
+                          <th>Type</th>
+                          <th>Event / Action</th>
+                          <th>Meta</th>
+                          <th>Details</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(timelineData.timeline || []).map((item, idx) => (
+                          <tr key={idx}>
+                            <td className="muted">{new Date(item.at).toLocaleString()}</td>
+                            <td className="mono">{item.kind}</td>
+                            <td className="mono">{item.title}</td>
+                            <td>{item.meta || '-'}</td>
+                            <td className="mono" style={{ maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {JSON.stringify(item.detail || {})}
+                            </td>
+                          </tr>
+                        ))}
+                        {(!timelineData.timeline || timelineData.timeline.length === 0) && (
+                          <tr>
+                            <td colSpan={5} className="ad-empty-cell">No timeline records found.</td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </>
+            ) : null}
+          </div>
+        )}
       </main>
 
       <style jsx>{`
@@ -1269,6 +1642,42 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
           background: rgba(255, 255, 255, 0.06);
           color: var(--text-secondary, #94a3b8);
           border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ad-health-bar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 10px 14px;
+          margin-bottom: 16px;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+        }
+        .ad-health-items {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          align-items: center;
+        }
+        .ad-health-pill {
+          font-size: 12px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          color: #cbd5e1;
+          background: rgba(255, 255, 255, 0.04);
+        }
+        .ad-health-pill.ok {
+          border-color: rgba(16, 185, 129, 0.35);
+          background: rgba(16, 185, 129, 0.1);
+          color: #a7f3d0;
+        }
+        .ad-health-pill.warn {
+          border-color: rgba(245, 158, 11, 0.4);
+          background: rgba(245, 158, 11, 0.12);
+          color: #fde68a;
         }
         .ad-spin {
           animation: adSpin 1s linear infinite;

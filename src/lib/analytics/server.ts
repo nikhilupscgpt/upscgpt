@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { validateEvents, type EventName } from './events.ts';
 import { toIp24 } from '../cost/recordUsage.ts';
+import { ensureUpcomingEventPartitions } from './partitions.ts';
 
 export function detectDevice(userAgent: string | null | undefined): 'mobile' | 'tablet' | 'desktop' {
   const ua = (userAgent || '').toLowerCase();
@@ -69,8 +70,92 @@ export async function insertEventRawBatch(db: any, rows: RawEventInsertRow[]): P
     ON CONFLICT (created_at, event_id) DO NOTHING
   `;
 
-  await db.$executeRawUnsafe(sql, ...values);
+  try {
+    await db.$executeRawUnsafe(sql, ...values);
+  } catch (err: any) {
+    const msg = String(err?.message || '');
+    if (msg.includes('no partition of relation') || msg.includes('23514')) {
+      await ensureUpcomingEventPartitions(db, undefined, 2);
+      await db.$executeRawUnsafe(sql, ...values);
+    } else {
+      throw err;
+    }
+  }
   return rows.length;
+}
+
+/**
+ * Links an anonymous browser `anonId` to an authenticated `userId` on `AnonProfile`
+ * and backfills `User.firstTouch*` attribution fields if they are currently empty.
+ */
+export async function bridgeAnonProfileToUser(
+  db: any,
+  anonId: string | null | undefined,
+  userId: string | null | undefined
+): Promise<void> {
+  if (!db || !anonId || !userId) return;
+  if (anonId === 'anon_server' || anonId.startsWith('user_')) return;
+
+  try {
+    const profile = await db.anonProfile.findUnique({
+      where: { anonId },
+    });
+    if (!profile) return;
+
+    if (!profile.userId) {
+      await db.anonProfile.updateMany({
+        where: { anonId, userId: null },
+        data: { userId },
+      });
+    }
+
+    const hasAttribution = Boolean(
+      profile.utmSource ||
+        profile.utmMedium ||
+        profile.utmCampaign ||
+        profile.utmContent ||
+        profile.referrer ||
+        profile.landingPath ||
+        profile.partnerCode
+    );
+
+    if (hasAttribution) {
+      await db.user.updateMany({
+        where: { id: userId, firstTouchSource: null, firstTouchLanding: null },
+        data: {
+          firstTouchSource: profile.utmSource || null,
+          firstTouchMedium: profile.utmMedium || null,
+          firstTouchCampaign: profile.utmCampaign || null,
+          firstTouchContent: profile.utmContent || null,
+          firstTouchReferrer: profile.referrer || null,
+          firstTouchLanding: profile.landingPath || null,
+          firstTouchPartner: profile.partnerCode || null,
+        },
+      });
+    }
+  } catch {
+    // Non-blocking: never fail login or ingestion on attribution backfill
+  }
+}
+
+export async function recordPipelineHealth(
+  db: any,
+  component: string,
+  status: 'ok' | 'warn' | 'error',
+  details: Record<string, unknown> = {}
+): Promise<void> {
+  if (!db?.pipelineHealthLog) return;
+  try {
+    await db.pipelineHealthLog.create({
+      data: {
+        component,
+        status,
+        details: details as any,
+      },
+    });
+  } catch {
+    // Non-blocking observability write
+  }
 }
 
 /**

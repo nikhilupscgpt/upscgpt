@@ -210,9 +210,8 @@ export const authOptions = {
         const isMatch = await bcrypt.compare(password, user.password);
         if (isMatch) {
           await clearHits({ bucket: 'pw-fail', key: idKey })
-          const isSuperAdmin = user.username?.toLowerCase() === 'admin';
-          const role = isSuperAdmin ? 'ADMIN' : (user.role || 'USER');
-          const tier = (isSuperAdmin || role === 'ADMIN' || role === 'FACULTY') ? 'PRO' : (user.tier || 'FREE');
+          const role = user.role || 'USER';
+          const tier = (role === 'ADMIN' || role === 'FACULTY') ? 'PRO' : (user.tier || 'FREE');
           return {
             id: user.id,
             name: user.name || user.username,
@@ -290,6 +289,22 @@ export const authOptions = {
   },
   pages: {
     signIn: '/login',
+  },
+  events: {
+    async signIn({ user }) {
+      if (!user?.id) return;
+      try {
+        const { cookies } = await import('next/headers');
+        const cookieStore = await cookies();
+        const anonId = cookieStore.get('upsc_anon_id')?.value;
+        if (anonId) {
+          const { bridgeAnonProfileToUser } = await import('@/lib/analytics/server');
+          await bridgeAnonProfileToUser(prisma, anonId, user.id);
+        }
+      } catch {
+        // Non-blocking: cookies() may be unavailable outside request contexts
+      }
+    },
   },
   secret: process.env.NEXTAUTH_SECRET,
 }

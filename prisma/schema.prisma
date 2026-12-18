@@ -40,6 +40,8 @@ model User {
   lastTouchSource    String?
   marketingOptOut    Boolean            @default(false)
   marketingOptOutAt  DateTime?
+  dailyMapSeconds    Int                @default(0)
+  lastMapAccessDate  DateTime?
   accounts           Account[]
   logs               ActionLog[]
   bookmarks          Bookmark[]
@@ -1339,17 +1341,24 @@ model AnonProfile {
 
 // ---------- Phase 4: Money, Audit & Security ----------
 model Order {
-  id              String    @id @default(cuid())
-  userId          String
-  plan            String
-  amountPaise     Int // after coupon
-  listPricePaise  Int
-  couponCode      String?
-  partnerCode     String?
-  razorpayOrderId String    @unique
-  status          String // created | paid | failed | abandoned | refunded
-  createdAt       DateTime  @default(now())
-  paidAt          DateTime?
+  id                String    @id @default(cuid())
+  userId            String
+  plan              String
+  amountPaise       Int // after coupon
+  listPricePaise    Int
+  couponCode        String?
+  partnerCode       String?
+  razorpayOrderId   String    @unique
+  status            String // created | paid | failed | abandoned | refunded
+  lastTouchTrigger  String?
+  uaInAppBrowser    Boolean   @default(false)
+  dismissedAt       DateTime?
+  dismissTimeMs     Int?
+  failureCode       String?
+  failureReason     String?
+  wasRetryAfterFail Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  paidAt            DateTime?
 
   @@index([status, createdAt])
   @@index([userId, status])
@@ -1586,5 +1595,43 @@ model FacultyPrefs {
   secondsPerQuestion Int     @default(75)
   lastSectionPath    String?
 }
+
+// ---------- Analytics v2: Pipeline Health & Telemetry Observability ----------
+model PipelineHealthLog {
+  id        String   @id @default(cuid())
+  component String   // ingest_e | cron_daily | cron_15m | webhook_payment
+  status    String   // ok | warn | error
+  details   Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([component, createdAt])
+}
+
+model ConsentLog {
+  id               String   @id @default(cuid())
+  anonId           String
+  userId           String?
+  bannerVersion    String   @default("v1")
+  analyticsGranted Boolean
+  ip24             String?
+  createdAt        DateTime @default(now())
+
+  @@index([anonId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model AlertCooldown {
+  alertKey    String   @id
+  lastSentAt  DateTime @default(now())
+  payloadHash String?
+}
+
+model ScrapeCounter {
+  actorKey  String   @id
+  itemCount Int      @default(0)
+  windowEnd DateTime
+  updatedAt DateTime @updatedAt
+}
+
 
 

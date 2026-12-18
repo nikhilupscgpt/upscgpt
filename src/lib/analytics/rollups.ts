@@ -118,6 +118,42 @@ export async function sendOpsAlert(params: { subject: string; message: string })
 }
 
 /**
+ * Deduplicated ops alert backed by `AlertCooldown` (default 4h cooldown per key).
+ */
+export async function sendOpsAlertWithCooldown(
+  db: any,
+  params: { alertKey: string; subject: string; message: string; cooldownHours?: number }
+): Promise<boolean> {
+  const cooldownMs = (params.cooldownHours ?? 4) * 60 * 60 * 1000;
+  try {
+    if (db?.alertCooldown) {
+      const existing = await db.alertCooldown.findUnique({
+        where: { alertKey: params.alertKey },
+      });
+      if (existing && Date.now() - new Date(existing.lastSentAt).getTime() < cooldownMs) {
+        return false;
+      }
+      await db.alertCooldown.upsert({
+        where: { alertKey: params.alertKey },
+        create: {
+          alertKey: params.alertKey,
+          lastSentAt: new Date(),
+          payloadHash: params.message.slice(0, 120),
+        },
+        update: {
+          lastSentAt: new Date(),
+          payloadHash: params.message.slice(0, 120),
+        },
+      });
+    }
+  } catch {
+    // Fall through and send if cooldown table lookup fails
+  }
+  await sendOpsAlert({ subject: params.subject, message: params.message });
+  return true;
+}
+
+/**
  * Computes & upserts kpi_period for day | week | month over exact IST boundaries.
  */
 export async function rebuildPeriodKpi(
@@ -406,6 +442,95 @@ export async function rebuildDailyRollups(db: any, istDateStr: string) {
     GROUP BY COALESCE(props->>'scope', 'all'), props->>'query'
     ON CONFLICT (date, scope, query) DO UPDATE SET
       count = EXCLUDED.count
+    `,
+    istDateStr,
+    startUtc,
+    endUtc
+  ).catch(() => {});
+
+  // 6. funnel_daily (actor-stitched via AnonProfile)
+  await db.$executeRawUnsafe(
+    `
+    WITH stitched AS (
+      SELECT
+        COALESCE(e.user_id, ap."userId", e.anon_id) AS actor,
+        COALESCE(NULLIF(ap."utmSource", ''), 'direct') AS source,
+        e.name
+      FROM event_raw e
+      LEFT JOIN "AnonProfile" ap ON ap."anonId" = e.anon_id
+      WHERE e.created_at >= $2 AND e.created_at < $3
+    ),
+    activated_users AS (
+      SELECT DISTINCT aa."attemptId", a."userId"
+      FROM "AttemptAnswer" aa
+      JOIN "Attempt" a ON a.id = aa."attemptId"
+      WHERE aa."createdAt" >= $2 AND aa."createdAt" < $3
+    )
+    INSERT INTO funnel_daily (
+      date, source,
+      landing_actors, auth_gate_actors, signup_actors, activated_actors,
+      paywall_actors, pricing_actors, plan_select_actors, checkout_start_actors, paid_actors
+    )
+    SELECT
+      $1::date,
+      source,
+      COUNT(DISTINCT actor) FILTER (WHERE name IN ('first_visit', 'page_view'))::int,
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'auth_gate_open')::int,
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'signup_complete')::int,
+      (SELECT COUNT(DISTINCT "userId")::int FROM activated_users),
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'paywall_hit')::int,
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'pricing_view')::int,
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'plan_select')::int,
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'checkout_start')::int,
+      COUNT(DISTINCT actor) FILTER (WHERE name = 'payment_succeeded')::int
+    FROM stitched
+    GROUP BY source
+    ON CONFLICT (date, source) DO UPDATE SET
+      landing_actors = EXCLUDED.landing_actors,
+      auth_gate_actors = EXCLUDED.auth_gate_actors,
+      signup_actors = EXCLUDED.signup_actors,
+      activated_actors = EXCLUDED.activated_actors,
+      paywall_actors = EXCLUDED.paywall_actors,
+      pricing_actors = EXCLUDED.pricing_actors,
+      plan_select_actors = EXCLUDED.plan_select_actors,
+      checkout_start_actors = EXCLUDED.checkout_start_actors,
+      paid_actors = EXCLUDED.paid_actors
+    `,
+    istDateStr,
+    startUtc,
+    endUtc
+  ).catch(() => {});
+
+  // 7. checkout_dropoff_daily
+  await db.$executeRawUnsafe(
+    `
+    INSERT INTO checkout_dropoff_daily (
+      date, plan_id, in_app_browser,
+      started, modal_opened, dismissed_fast_15s, dismissed_slow,
+      payment_failed, paid, retry_recovered
+    )
+    SELECT
+      $1::date,
+      o.plan,
+      o."uaInAppBrowser",
+      COUNT(*)::int AS started,
+      COUNT(*) FILTER (WHERE o."dismissedAt" IS NOT NULL OR o.status IN ('paid', 'failed'))::int AS modal_opened,
+      COUNT(*) FILTER (WHERE o."dismissedAt" IS NOT NULL AND COALESCE(o."dismissTimeMs", 0) < 15000)::int AS dismissed_fast_15s,
+      COUNT(*) FILTER (WHERE o."dismissedAt" IS NOT NULL AND COALESCE(o."dismissTimeMs", 0) >= 15000)::int AS dismissed_slow,
+      COUNT(*) FILTER (WHERE o.status = 'failed')::int AS payment_failed,
+      COUNT(*) FILTER (WHERE o.status = 'paid')::int AS paid,
+      COUNT(*) FILTER (WHERE o.status = 'paid' AND o."wasRetryAfterFail" = true)::int AS retry_recovered
+    FROM "Order" o
+    WHERE o."createdAt" >= $2 AND o."createdAt" < $3
+    GROUP BY o.plan, o."uaInAppBrowser"
+    ON CONFLICT (date, plan_id, in_app_browser) DO UPDATE SET
+      started = EXCLUDED.started,
+      modal_opened = EXCLUDED.modal_opened,
+      dismissed_fast_15s = EXCLUDED.dismissed_fast_15s,
+      dismissed_slow = EXCLUDED.dismissed_slow,
+      payment_failed = EXCLUDED.payment_failed,
+      paid = EXCLUDED.paid,
+      retry_recovered = EXCLUDED.retry_recovered
     `,
     istDateStr,
     startUtc,

@@ -160,6 +160,133 @@ export const EVENT_SCHEMAS = {
       plan: shortStr(64),
       amountPaise: z.number().int().min(0),
       orderId: shortStr(64),
+      uaInAppBrowser: z.boolean().optional(),
+      lastTouchTrigger: optShortStr(120),
+    })
+    .strict(),
+
+  scroll_depth: z
+    .object({
+      route: shortStr(256),
+      pageType: optShortStr(64),
+      milestone: z.union([z.literal(25), z.literal(50), z.literal(75), z.literal(100)]),
+    })
+    .strict(),
+
+  auth_gate_open: z
+    .object({
+      surface: z.enum(['login_page', 'modal']),
+      triggerSource: optShortStr(64),
+      callbackPath: optShortStr(256),
+    })
+    .strict(),
+
+  auth_method_select: z
+    .object({
+      method: z.enum(['google', 'otp', 'password']),
+    })
+    .strict(),
+
+  auth_otp_sent: z
+    .object({
+      channel: z.enum(['email', 'sms', 'whatsapp']),
+      latencyMs: z.number().int().min(0).max(60000).optional(),
+    })
+    .strict(),
+
+  auth_failed: z
+    .object({
+      method: z.enum(['google', 'otp', 'password']),
+      errorCode: shortStr(64),
+    })
+    .strict(),
+
+  signup_complete: z
+    .object({
+      method: z.enum(['google', 'otp', 'password']),
+      triggerSource: optShortStr(64),
+    })
+    .strict(),
+
+  login_complete: z
+    .object({
+      method: z.enum(['google', 'otp', 'password']),
+      triggerSource: optShortStr(64),
+    })
+    .strict(),
+
+  practice_abandoned: z
+    .object({
+      attemptId: shortStr(64),
+      mode: shortStr(32),
+      exitQuestionIndex: z.number().int().min(0).max(500),
+      answeredCount: z.number().int().min(0).max(500),
+      totalQuestions: z.number().int().min(1).max(500),
+      elapsedSec: z.number().int().min(0).max(86400),
+    })
+    .strict(),
+
+  bookmark_toggle: z
+    .object({
+      entityType: z.enum(['pyq', 'news', 'node']),
+      entityId: shortStr(128),
+      action: z.enum(['add', 'remove']),
+    })
+    .strict(),
+
+  note_created: z
+    .object({
+      subject: optShortStr(80),
+      sourcePageType: optShortStr(64),
+    })
+    .strict(),
+
+  plan_switch: z
+    .object({
+      fromPlanId: shortStr(64),
+      toPlanId: shortStr(64),
+    })
+    .strict(),
+
+  coupon_failed: z
+    .object({
+      code: shortStr(64),
+      reason: shortStr(64),
+    })
+    .strict(),
+
+  checkout_modal_opened: z
+    .object({
+      orderId: shortStr(64),
+      plan: shortStr(64),
+    })
+    .strict(),
+
+  checkout_modal_dismissed: z
+    .object({
+      orderId: shortStr(64),
+      plan: shortStr(64),
+      timeSinceOpenMs: z.number().int().min(0).max(3600000),
+    })
+    .strict(),
+
+  payment_failed: z
+    .object({
+      orderId: shortStr(64),
+      paymentId: optShortStr(64),
+      method: optShortStr(32),
+      errorCode: optShortStr(64),
+      errorReason: optShortStr(120),
+    })
+    .strict(),
+
+  payment_succeeded: z
+    .object({
+      orderId: shortStr(64),
+      paymentId: optShortStr(64),
+      method: optShortStr(32),
+      amountPaise: z.number().int().min(0),
+      wasRetryAfterFail: z.boolean().optional(),
     })
     .strict(),
 

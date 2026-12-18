@@ -1,9 +1,10 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { signIn } from "next-auth/react"
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Mail, Key, ShieldCheck, Sparkles } from 'lucide-react'
+import { track } from '@/lib/analytics/client'
 
 export default function StudentLogin() {
   const [email, setEmail] = useState("")
@@ -16,6 +17,8 @@ export default function StudentLogin() {
     e.preventDefault()
     setLoading(true)
     setError(null)
+    track('auth_method_select', { method: 'otp' })
+    const t0 = Date.now()
     try {
       const res = await fetch('/api/auth/otp/request', {
         method: 'POST',
@@ -24,18 +27,29 @@ export default function StudentLogin() {
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok && data.success) {
+        track('auth_otp_sent', { channel: 'email', latencyMs: Date.now() - t0 })
         setStep(2)
       } else if (res.status === 429) {
+        track('auth_failed', { method: 'otp', errorCode: 'rate_limited' })
         setError(data.error || "Too many requests. Please try again later.")
       } else {
+        track('auth_failed', { method: 'otp', errorCode: 'otp_send_failed' })
         setError(data.error || "Failed to send OTP")
       }
     } catch (err) {
+      track('auth_failed', { method: 'otp', errorCode: 'network_error' })
       setError("Connection error")
     } finally {
       setLoading(false)
     }
   }
+
+  useEffect(() => {
+    track('auth_gate_open', {
+      surface: 'login_page',
+      callbackPath: getCallbackUrl(),
+    })
+  }, [])
 
   const getCallbackUrl = () => {
     if (typeof window !== 'undefined') {
@@ -60,11 +74,14 @@ export default function StudentLogin() {
     })
 
     if (result?.ok) {
+      track('login_complete', { method: 'otp' })
       window.location.href = targetUrl
     } else if (result?.error === "TooManyAttempts") {
+      track('auth_failed', { method: 'otp', errorCode: 'rate_limited' })
       setError("Too many attempts — request a new code")
       setLoading(false)
     } else {
+      track('auth_failed', { method: 'otp', errorCode: 'invalid_otp' })
       setError("Invalid OTP or expired")
       setLoading(false)
     }
@@ -184,7 +201,10 @@ export default function StudentLogin() {
 
         {/* Secondary Action: Google */}
         <button
-          onClick={() => signIn('google', { callbackUrl: getCallbackUrl() })}
+          onClick={() => {
+            track('auth_method_select', { method: 'google' })
+            signIn('google', { callbackUrl: getCallbackUrl() })
+          }}
           style={{
             width: '100%', padding: '14px 24px', borderRadius: '16px', border: '1px solid var(--border-color)',
             background: 'transparent', color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.95rem',

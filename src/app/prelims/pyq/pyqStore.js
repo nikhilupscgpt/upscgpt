@@ -195,9 +195,19 @@ export function usePyqStore() {
   const toggleBookmark = useCallback((id) => {
     setBookmarks(prev => {
       const next = { ...prev };
-      if (next[id]) delete next[id];
+      const removing = Boolean(next[id]);
+      if (removing) delete next[id];
       else next[id] = true;
       write(BOOKMARKS_KEY, next);
+      import('@/lib/analytics/client')
+        .then(({ track }) =>
+          track('bookmark_toggle', {
+            entityType: 'pyq',
+            entityId: String(id).slice(0, 128),
+            action: removing ? 'remove' : 'add',
+          })
+        )
+        .catch(() => {});
       return next;
     });
   }, []);

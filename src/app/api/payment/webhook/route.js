@@ -62,10 +62,16 @@ export async function POST(request) {
     if (eventType === 'payment.failed') {
       const failedPay = event?.payload?.payment?.entity;
       const failedOrderId = failedPay?.order_id || null;
+      const failureCode = failedPay?.error_code ? String(failedPay.error_code).slice(0, 64) : null;
+      const failureReason = failedPay?.error_description || failedPay?.error_reason || null;
       if (failedOrderId) {
         await prisma.order.updateMany({
           where: { razorpayOrderId: failedOrderId, status: 'created' },
-          data: { status: 'failed' },
+          data: {
+            status: 'failed',
+            failureCode,
+            failureReason: failureReason ? String(failureReason).slice(0, 200) : null,
+          },
         }).catch(() => {});
       }
       await prisma.paymentEvent.create({
@@ -78,7 +84,34 @@ export async function POST(request) {
           payload: event,
         },
       }).catch(() => {});
+      if (failedOrderId) {
+        const { emitServerEvent } = await import('@/lib/analytics/server');
+        const ordRow = await prisma.order.findUnique({
+          where: { razorpayOrderId: failedOrderId },
+          select: { userId: true },
+        }).catch(() => null);
+        emitServerEvent({
+          name: 'payment_failed',
+          props: {
+            orderId: failedOrderId,
+            ...(failedPay?.id ? { paymentId: String(failedPay.id).slice(0, 64) } : {}),
+            ...(failedPay?.method ? { method: String(failedPay.method).slice(0, 32) } : {}),
+            ...(failureCode ? { errorCode: failureCode } : {}),
+            ...(failureReason ? { errorReason: String(failureReason).slice(0, 120) } : {}),
+          },
+          userId: ordRow?.userId || null,
+        }).catch(() => {});
+      }
       return NextResponse.json({ received: true, recorded: 'payment.failed' });
+    }
+
+    if (String(eventType || '').startsWith('payment.downtime.')) {
+      const { recordPipelineHealth } = await import('@/lib/analytics/server');
+      await recordPipelineHealth(prisma, 'webhook_payment', 'warn', {
+        eventType,
+        instrument: event?.payload?.payment_downtime?.entity?.instrument || null,
+      });
+      return NextResponse.json({ received: true, recorded: eventType });
     }
 
     if (eventType === 'refund.processed') {
@@ -213,6 +246,13 @@ export async function POST(request) {
     const feePaise = Number(paymentEntity?.fee) || null;
     const taxOnFeePaise = Number(paymentEntity?.tax) || null;
 
+    const existingOrder = await prisma.order.findUnique({
+      where: { razorpayOrderId: orderId },
+      select: { status: true, failureCode: true },
+    }).catch(() => null);
+    const wasRetryAfterFail =
+      existingOrder?.status === 'failed' || Boolean(existingOrder?.failureCode);
+
     await prisma.$transaction([
       prisma.user.update({
         where: { id: userId },
@@ -223,7 +263,7 @@ export async function POST(request) {
       }),
       prisma.order.updateMany({
         where: { razorpayOrderId: orderId },
-        data: { status: 'paid', paidAt: new Date() },
+        data: { status: 'paid', paidAt: new Date(), wasRetryAfterFail },
       }),
       prisma.paymentEvent.create({
         data: {
@@ -271,6 +311,19 @@ export async function POST(request) {
     if (couponCode) {
       await incrementCouponUsage(couponCode);
     }
+
+    const { emitServerEvent } = await import('@/lib/analytics/server');
+    emitServerEvent({
+      name: 'payment_succeeded',
+      props: {
+        orderId,
+        paymentId: String(paymentId).slice(0, 64),
+        ...(paymentEntity?.method ? { method: String(paymentEntity.method).slice(0, 32) } : {}),
+        amountPaise: Number(amountPaise),
+        wasRetryAfterFail,
+      },
+      userId,
+    }).catch(() => {});
 
     return NextResponse.json({
       received: true,

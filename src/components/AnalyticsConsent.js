@@ -24,7 +24,12 @@ export default function AnalyticsConsent() {
         setConsent('pending');
       }
     }, 0);
-    return () => window.clearTimeout(id);
+    const onOpenConsent = () => setConsent('pending');
+    window.addEventListener('upscgpt:open-consent', onOpenConsent);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener('upscgpt:open-consent', onOpenConsent);
+    };
   }, []);
 
   // Essential first-party telemetry (first_visit, page_view, client_error, 10% web_vital)
@@ -93,8 +98,18 @@ export default function AnalyticsConsent() {
   const choose = (val) => {
     try {
       window.localStorage.setItem(CONSENT_KEY, val);
+      window.dispatchEvent(new CustomEvent('upscgpt:consent-updated', { detail: val }));
     } catch {}
     setConsent(val);
+    fetch('/api/consent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        analyticsGranted: val === 'granted',
+        bannerVersion: 'v1',
+      }),
+      keepalive: true,
+    }).catch(() => {});
   };
 
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || 'zfk0xdmnjp';

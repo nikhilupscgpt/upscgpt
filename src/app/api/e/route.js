@@ -3,7 +3,12 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import { validateEvents } from '@/lib/analytics/events';
-import { detectDevice, insertEventRawBatch } from '@/lib/analytics/server';
+import {
+  bridgeAnonProfileToUser,
+  detectDevice,
+  insertEventRawBatch,
+  recordPipelineHealth,
+} from '@/lib/analytics/server';
 import { toIp24 } from '@/lib/cost/recordUsage';
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +25,20 @@ export async function POST(req) {
     const rawList = Array.isArray(body?.events) ? body.events.slice(0, 100) : [];
 
     const { accepted, dropped } = validateEvents(rawList);
+
+    if (dropped.length > 0) {
+      const reasons = {};
+      for (const d of dropped) {
+        const key = `${d.name || 'unknown'}:${d.reason}`;
+        reasons[key] = (reasons[key] || 0) + 1;
+      }
+      recordPipelineHealth(prisma, 'ingest_e', 'warn', {
+        droppedCount: dropped.length,
+        acceptedCount: accepted.length,
+        reasons,
+      });
+    }
+
     if (accepted.length === 0) {
       return NextResponse.json({ accepted: 0, dropped: dropped.length });
     }
@@ -51,6 +70,14 @@ export async function POST(req) {
           update: userId ? { userId } : {},
         })
         .catch(() => {});
+    }
+
+    // Bridge any authenticated event's anonId to userId even if first_visit happened pre-login
+    if (userId) {
+      const uniqueAnons = Array.from(new Set(accepted.map((e) => e.anonId).filter(Boolean)));
+      for (const aid of uniqueAnons) {
+        await bridgeAnonProfileToUser(prisma, aid, userId);
+      }
     }
 
     const rows = accepted.map((ev) => ({

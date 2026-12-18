@@ -6,32 +6,13 @@ import {
   rebuildQuestionStats,
   toIstDateStr,
 } from '@/lib/analytics/rollups';
+import { ensureUpcomingEventPartitions } from '@/lib/analytics/partitions';
+import { recordPipelineHealth } from '@/lib/analytics/server';
 
 function shiftIstDate(istDateStr, deltaDays) {
   const [y, m, d] = istDateStr.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
   return dt.toISOString().slice(0, 10);
-}
-
-async function ensureNextMonthEventPartition(todayIst) {
-  const [y, m] = todayIst.split('-').map(Number);
-  const nextMonthDate = new Date(Date.UTC(y, m, 1)); // m is 1-based so UTC(y, m, 1) is next month
-  const ny = nextMonthDate.getUTCFullYear();
-  const nm = nextMonthDate.getUTCMonth() + 1;
-  const mm = String(nm).padStart(2, '0');
-  const partName = `event_raw_${ny}_${mm}`;
-
-  const afterMonthDate = new Date(Date.UTC(ny, nm, 1));
-  const ay = afterMonthDate.getUTCFullYear();
-  const am = String(afterMonthDate.getUTCMonth() + 1).padStart(2, '0');
-
-  const fromIso = `${ny}-${mm}-01T00:00:00+05:30`;
-  const toIso = `${ay}-${am}-01T00:00:00+05:30`;
-
-  await prisma.$executeRawUnsafe(
-    `CREATE TABLE IF NOT EXISTS "${partName}" PARTITION OF "event_raw" FOR VALUES FROM ('${fromIso}') TO ('${toIso}')`
-  );
-  return partName;
 }
 
 async function dropExpiredEventPartitions(now) {
@@ -87,35 +68,46 @@ export async function GET(req) {
     await rebuildPeriodKpi(prisma, 'week', yesterdayIst);
     await rebuildPeriodKpi(prisma, 'month', yesterdayIst);
 
-    // 3. On the 1st of the IST month, create next month's event_raw partition
-    let createdPartition = null;
-    if (todayIst.endsWith('-01')) {
-      createdPartition = await ensureNextMonthEventPartition(todayIst);
-    }
+    // 3. Always ensure current + next 3 months of event_raw partitions exist
+    const partitionStatus = await ensureUpcomingEventPartitions(prisma, todayIst, 3);
 
     // 4. Rebuild QuestionStats
     await rebuildQuestionStats(prisma);
 
-    // 5. Retention cleanup (30d SecurityEvent & OtpRequest, 90d event_raw partitions)
+    // 5. Retention cleanup (30d SecurityEvent, OtpRequest & PipelineHealthLog; 90d event_raw partitions)
     const cutoff30d = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-    const [secDeleted, otpDeleted, droppedPartitions] = await Promise.all([
+    const [secDeleted, otpDeleted, healthDeleted, droppedPartitions] = await Promise.all([
       prisma.securityEvent.deleteMany({ where: { at: { lt: cutoff30d } } }),
       prisma.otpRequest.deleteMany({ where: { createdAt: { lt: cutoff30d } } }),
+      prisma.pipelineHealthLog.deleteMany({ where: { createdAt: { lt: cutoff30d } } }).catch(() => ({ count: 0 })),
       dropExpiredEventPartitions(now),
     ]);
 
-    return NextResponse.json({
+    const payload = {
       success: true,
       todayIst,
       rebuiltDates: [dayBeforeIst, yesterdayIst],
-      createdPartition,
+      verifiedPartitions: partitionStatus.verified,
+      createdPartitions: partitionStatus.created,
       droppedPartitions,
       deletedSecurityEvents: secDeleted.count,
       deletedOtpRequests: otpDeleted.count,
+      deletedHealthLogs: healthDeleted.count,
       timestamp: now.toISOString(),
+    };
+
+    await recordPipelineHealth(prisma, 'cron_daily', 'ok', {
+      rebuiltDates: payload.rebuiltDates,
+      createdPartitions: payload.createdPartitions,
+      droppedPartitions: payload.droppedPartitions,
     });
+
+    return NextResponse.json(payload);
   } catch (error) {
     console.error('[Cron analytics-daily Error]:', error);
+    await recordPipelineHealth(prisma, 'cron_daily', 'error', {
+      message: error?.message || 'Unknown cron_daily error',
+    });
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

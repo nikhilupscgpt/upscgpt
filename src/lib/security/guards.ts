@@ -151,11 +151,34 @@ export async function checkScrapeGuard(params: {
     if (id) win.items.add(String(id));
   }
 
-  const distinctCount = win.items.size;
+  let distinctCount = win.items.size;
+  const db = params.db || (await import('../prisma.js')).default;
+  try {
+    if (db?.scrapeCounter) {
+      const windowEnd = new Date(now + 3600_000);
+      const existing = await db.scrapeCounter.findUnique({ where: { actorKey: params.actorKey } });
+      if (!existing || new Date(existing.windowEnd).getTime() <= now) {
+        const up = await db.scrapeCounter.upsert({
+          where: { actorKey: params.actorKey },
+          create: { actorKey: params.actorKey, itemCount: params.itemIds.length, windowEnd },
+          update: { itemCount: params.itemIds.length, windowEnd },
+        });
+        distinctCount = Math.max(distinctCount, up.itemCount);
+      } else {
+        const up = await db.scrapeCounter.update({
+          where: { actorKey: params.actorKey },
+          data: { itemCount: { increment: params.itemIds.length } },
+        });
+        distinctCount = Math.max(distinctCount, up.itemCount);
+      }
+    }
+  } catch {
+    // Fall back to in-memory count if ScrapeCounter table is unavailable
+  }
+
   if (distinctCount > limit) {
     if (!win.flagged) {
       win.flagged = true;
-      const db = params.db || (await import('../prisma.js')).default;
       await db.securityEvent
         ?.create({
           data: {

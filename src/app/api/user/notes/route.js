@@ -146,6 +146,21 @@ export async function POST(req) {
       },
     });
 
+    import('@/lib/analytics/server')
+      .then(({ emitServerEvent }) =>
+        emitServerEvent({
+          name: 'note_created',
+          props: {
+            ...(subject ? { subject: String(subject).slice(0, 80) } : {}),
+            sourcePageType: String(entityType).slice(0, 64),
+          },
+          userId: session.user.id,
+          anonId: req.cookies?.get('upsc_anon_id')?.value || null,
+          tier: session.user.tier || null,
+        })
+      )
+      .catch(() => {});
+
     return NextResponse.json({ note }, { status: 201 });
   } catch (error) {
     console.error('Failed to create note:', error);

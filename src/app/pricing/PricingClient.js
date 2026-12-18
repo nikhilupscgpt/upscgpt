@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import { track } from '@/lib/analytics/client';
 import {
   CheckCircle2,
   Sparkles,
@@ -31,6 +32,11 @@ export default function PricingClient() {
   const [couponBusy, setCouponBusy] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const prevPlanRef = useRef('PRELIMS_PASS_2027');
+
+  useEffect(() => {
+    track('pricing_view', {});
+  }, []);
 
   useEffect(() => {
     async function loadPlans() {
@@ -71,12 +77,18 @@ export default function PricingClient() {
       const data = await res.json();
       if (data.valid) {
         setCouponQuote(data);
+        track('coupon_apply', { code: codeToTest.toUpperCase(), valid: true });
         setFeedback({
           type: 'success',
           text: `Coupon ${data.coupon.code} applied! You save ₹${data.discountInr}.`,
         });
       } else {
         setCouponQuote(null);
+        track('coupon_apply', { code: codeToTest.toUpperCase(), valid: false });
+        track('coupon_failed', {
+          code: codeToTest.toUpperCase(),
+          reason: String(data.error || 'invalid').slice(0, 64),
+        });
         setFeedback({ type: 'error', text: data.error || 'Invalid coupon code.' });
       }
     } catch {
@@ -92,6 +104,12 @@ export default function PricingClient() {
       return;
     }
 
+    if (prevPlanRef.current && prevPlanRef.current !== plan.code) {
+      track('plan_switch', { fromPlanId: prevPlanRef.current, toPlanId: plan.code });
+    }
+    prevPlanRef.current = plan.code;
+    track('plan_select', { plan: plan.code });
+
     setSelectedPlanCode(plan.code);
     setCheckoutBusy(true);
     setFeedback(null);
@@ -102,12 +120,17 @@ export default function PricingClient() {
           ? couponQuote.coupon.code
           : couponInput.trim() || null;
 
+      const uaInAppBrowser =
+        typeof navigator !== 'undefined' &&
+        /(Instagram|FBAN|FBAV|Telegram|WhatsApp|Line\/|MicroMessenger)/i.test(navigator.userAgent || '');
+
       const orderRes = await fetch('/api/payment/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           planCode: plan.code,
           couponCode: activeCoupon,
+          uaInAppBrowser,
         }),
       });
 
@@ -166,6 +189,18 @@ export default function PricingClient() {
         },
         modal: {
           ondismiss: function () {
+            const elapsedMs = Date.now() - modalOpenedAt;
+            track('checkout_modal_dismissed', {
+              orderId: orderData.id,
+              plan: plan.code,
+              timeSinceOpenMs: elapsedMs,
+            });
+            fetch('/api/payment/order', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderId: orderData.id, dismissTimeMs: elapsedMs }),
+              keepalive: true,
+            }).catch(() => {});
             setCheckoutBusy(false);
           },
         },
@@ -176,8 +211,10 @@ export default function PricingClient() {
         theme: { color: '#10b981' },
       };
 
+      const modalOpenedAt = Date.now();
       const rzp = new window.Razorpay(options);
       rzp.open();
+      track('checkout_modal_opened', { orderId: orderData.id, plan: plan.code });
     } catch (err) {
       setFeedback({ type: 'error', text: err.message || 'Checkout failed.' });
       setCheckoutBusy(false);

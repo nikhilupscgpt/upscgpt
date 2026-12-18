@@ -3,9 +3,12 @@ import prisma from '@/lib/prisma';
 import {
   getIstDayBounds,
   getIstMonthBounds,
-  sendOpsAlert,
+  sendOpsAlertWithCooldown,
   toIstDateStr,
 } from '@/lib/analytics/rollups';
+import { recordPipelineHealth } from '@/lib/analytics/server';
+import { canSendLifecycleMessage, signUnsubscribeToken } from '@/lib/analytics/marketing';
+import { sendEmail } from '@/lib/comms';
 
 export async function GET(req) {
   const authHeader = req.headers.get('authorization');
@@ -77,14 +80,22 @@ export async function GET(req) {
       if (hitThreshold) {
         const msg = `Budget "${limit.category}" reached ${pct}% (Rs ${(scopedSpend / 100).toFixed(2)} / Rs ${(cap / 100).toFixed(2)})`;
         alerts.push(msg);
-        await sendOpsAlert({ subject: `${hitThreshold}% Budget Alert (${limit.category})`, message: msg });
+        await sendOpsAlertWithCooldown(prisma, {
+          alertKey: `budget_${limit.category}_${hitThreshold}`,
+          subject: `${hitThreshold}% Budget Alert (${limit.category})`,
+          message: msg,
+        });
       }
     }
 
     if (avg7dDailyPaise > 0 && todaySpendPaise >= avg7dDailyPaise * 3) {
       const msg = `Today's cost (Rs ${(todaySpendPaise / 100).toFixed(2)}) is >= 3x 7-day daily avg (Rs ${(avg7dDailyPaise / 100).toFixed(2)})`;
       alerts.push(msg);
-      await sendOpsAlert({ subject: '3x Daily Cost Spike Detected', message: msg });
+      await sendOpsAlertWithCooldown(prisma, {
+        alertKey: `cost_spike_3x_${todayIst}`,
+        subject: '3x Daily Cost Spike Detected',
+        message: msg,
+      });
     }
 
     // 3. Hourly OTP verify rate (< 40% with >= 10 requests)
@@ -98,12 +109,86 @@ export async function GET(req) {
     if (otpTotal >= 10 && otpVerifyRate < 0.4) {
       const msg = `Hourly OTP verify rate dropped to ${(otpVerifyRate * 100).toFixed(1)}% (${otpVerified}/${otpTotal})`;
       alerts.push(msg);
-      await sendOpsAlert({ subject: 'Low OTP Verify Rate Alert', message: msg });
+      await sendOpsAlertWithCooldown(prisma, {
+        alertKey: 'otp_low_verify_rate',
+        subject: 'Low OTP Verify Rate Alert',
+        message: msg,
+      });
     }
+
+    // 4. Pipeline freshness check (daily rollup > 26h old)
+    const lastDaily = await prisma.pipelineHealthLog
+      .findFirst({
+        where: { component: 'cron_daily', status: 'ok' },
+        orderBy: { createdAt: 'desc' },
+      })
+      .catch(() => null);
+    if (lastDaily && now.getTime() - new Date(lastDaily.createdAt).getTime() > 26 * 60 * 60 * 1000) {
+      const msg = `Daily analytics rollup is stale (last OK at ${lastDaily.createdAt.toISOString()})`;
+      alerts.push(msg);
+      await sendOpsAlertWithCooldown(prisma, {
+        alertKey: 'cron_daily_stale',
+        subject: 'Analytics Daily Rollup Stale',
+        message: msg,
+      });
+    }
+
+    // 5. Bucket A 15m payment-failed recovery (failed 15m..2h ago, no subsequent paid order)
+    let recoveredEmailsSent = 0;
+    const min15Ago = new Date(now.getTime() - 15 * 60 * 1000);
+    const hours2Ago = new Date(now.getTime() - 2 * 60 * 60 * 1000);
+    const failedOrders = await prisma.order.findMany({
+      where: {
+        status: 'failed',
+        createdAt: { gte: hours2Ago, lte: min15Ago },
+      },
+      take: 25,
+    }).catch(() => []);
+
+    const appBase = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'https://www.upscgpt.in';
+    for (const fo of failedOrders) {
+      const paidSince = await prisma.order.count({
+        where: { userId: fo.userId, status: 'paid', createdAt: { gte: fo.createdAt } },
+      }).catch(() => 0);
+      if (paidSince > 0) continue;
+
+      const user = await prisma.user.findUnique({ where: { id: fo.userId } }).catch(() => null);
+      if (!user || !canSendLifecycleMessage(user)) continue;
+
+      const cycleKey = fo.id;
+      const already = await prisma.lifecycleDispatch.findUnique({
+        where: { userId_flow_cycleKey: { userId: user.id, flow: 'payment_failed_15m', cycleKey } },
+      }).catch(() => null);
+      if (already) continue;
+
+      const unsubUrl = `${appBase}/api/unsubscribe?token=${encodeURIComponent(signUnsubscribeToken(user.id))}`;
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: 'Your UPSCGPT payment did not go through — resume in 1 click',
+          html: `<p>Hi ${user.name || 'Aspirant'},</p><p>Your recent payment attempt for <strong>${fo.plan}</strong> did not complete. You can resume safely at <a href="${appBase}/pricing">${appBase}/pricing</a>.</p><p style="font-size:12px;color:#64748b;"><a href="${unsubUrl}">Unsubscribe</a></p>`,
+          text: `Your payment for ${fo.plan} did not complete. Resume at ${appBase}/pricing`,
+          purpose: 'marketing',
+          template: 'lifecycle_payment_failed_15m',
+          userId: user.id,
+        });
+        await prisma.lifecycleDispatch.create({
+          data: { userId: user.id, flow: 'payment_failed_15m', cycleKey, channel: 'email', status: 'sent' },
+        });
+        recoveredEmailsSent++;
+      } catch {}
+    }
+
+    await recordPipelineHealth(prisma, 'cron_15m', 'ok', {
+      abandonedOrders: abandonedRes.count,
+      recoveredEmailsSent,
+      alertsCount: alerts.length,
+    });
 
     return NextResponse.json({
       success: true,
       abandonedOrders: abandonedRes.count,
+      recoveredEmailsSent,
       monthSpendPaise,
       todaySpendPaise,
       avg7dDailyPaise,

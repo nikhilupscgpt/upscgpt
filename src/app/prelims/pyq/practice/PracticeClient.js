@@ -8,6 +8,7 @@ import { usePyqStore } from '../pyqStore';
 import { isPairQuestion, isStatementQuestion } from '@/lib/pyqPattern';
 import { triggerNativeHaptic } from '@/lib/capacitorBridge';
 import { getStructuredExplanation } from '@/lib/pyqExplanationHelper';
+import { track, setClarityStuckSignal } from '@/lib/analytics/client';
 import '../pyq-ui.css';
 
 // Explanations may be stored as JSON ({ explanation, analysis }); show only the readable text.
@@ -43,6 +44,40 @@ export default function PracticeClient({ questions, mode: initialMode = 'exam', 
   const [reviewFilter, setReviewFilter] = useState('ALL');
   const qStartRef = useRef(Date.now());
   const attemptPromiseRef = useRef(null);
+  const abandonStateRef = useRef({ phase: 'test', idx: 0, answeredCount: 0, elapsed: 0, attemptId: null, sent: false });
+
+  useEffect(() => {
+    abandonStateRef.current = {
+      ...abandonStateRef.current,
+      phase,
+      idx,
+      answeredCount: Object.keys(answers).length,
+      elapsed,
+      attemptId,
+    };
+  }, [phase, idx, answers, elapsed, attemptId]);
+
+  useEffect(() => {
+    const emitAbandoned = () => {
+      const st = abandonStateRef.current;
+      if (st.sent || st.phase !== 'test' || !st.attemptId) return;
+      st.sent = true;
+      track('practice_abandoned', {
+        attemptId: st.attemptId,
+        mode: isDailyDrill ? 'daily_drill' : activeMode,
+        exitQuestionIndex: st.idx,
+        answeredCount: st.answeredCount,
+        totalQuestions: total,
+        elapsedSec: st.elapsed,
+      });
+      setClarityStuckSignal('practice_abandoned');
+    };
+    window.addEventListener('pagehide', emitAbandoned);
+    return () => {
+      window.removeEventListener('pagehide', emitAbandoned);
+      emitAbandoned();
+    };
+  }, [isDailyDrill, activeMode, total]);
 
   const { recordAttempt, recordMany, streak, completeDailyStreak } = usePyqStore();
 

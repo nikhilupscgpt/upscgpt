@@ -67,7 +67,18 @@ export async function POST(request) {
     }
 
     // 2. Record server-side order quote in ActionLog so verify & webhook use exact server metadata
-    const lastTouch = req.cookies?.get('upsc_last_touch_source_v1')?.value || null;
+    const lastTouch = request.cookies?.get('upsc_last_touch_source_v1')?.value || null;
+    const lastTouchTrigger = body?.lastTouchTrigger
+      ? String(body.lastTouchTrigger).slice(0, 120)
+      : lastTouch
+      ? String(lastTouch).slice(0, 120)
+      : null;
+    const ua = request.headers.get('user-agent') || '';
+    const uaInAppBrowser =
+      typeof body?.uaInAppBrowser === 'boolean'
+        ? body.uaInAppBrowser
+        : /(Instagram|FBAN|FBAV|Telegram|WhatsApp|Line\/|MicroMessenger)/i.test(ua);
+
     if (lastTouch) {
       await prisma.user.update({
         where: { id: session.user.id },
@@ -77,11 +88,17 @@ export async function POST(request) {
     const { emitServerEvent } = await import('@/lib/analytics/server');
     emitServerEvent({
       name: 'checkout_start',
-      props: { plan: plan.code, amountPaise: Number(amountPaise), orderId: order.id },
+      props: {
+        plan: plan.code,
+        amountPaise: Number(amountPaise),
+        orderId: order.id,
+        uaInAppBrowser,
+        ...(lastTouchTrigger ? { lastTouchTrigger } : {}),
+      },
       userId: session.user.id,
-      anonId: req.cookies?.get('upsc_anon_id')?.value || null,
+      anonId: request.cookies?.get('upsc_anon_id')?.value || null,
       tier: session.user.tier || null,
-      userAgent: req.headers.get('user-agent'),
+      userAgent: ua,
     }).catch(() => {});
 
     await prisma.order.create({
@@ -91,9 +108,11 @@ export async function POST(request) {
         amountPaise: Number(amountPaise),
         listPricePaise: Math.round(Number(scheduledPriceInr || 0) * 100),
         couponCode: appliedCoupon?.code || null,
-        partnerCode: req.cookies?.get('upsc_partner_code')?.value || null,
+        partnerCode: request.cookies?.get('upsc_partner_code')?.value || null,
         razorpayOrderId: order.id,
         status: 'created',
+        lastTouchTrigger,
+        uaInAppBrowser,
       },
     }).catch(() => {});
 
@@ -137,5 +156,27 @@ export async function POST(request) {
       { error: error.message || 'Error creating payment order' },
       { status: 400 }
     );
+  }
+}
+
+export async function PATCH(request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    const body = await request.json().catch(() => ({}));
+    const orderId = body?.orderId ? String(body.orderId).slice(0, 64) : null;
+    const dismissTimeMs = Math.max(0, Math.min(3600000, Math.round(Number(body?.dismissTimeMs || 0))));
+    if (!orderId) {
+      return NextResponse.json({ error: 'orderId required' }, { status: 400 });
+    }
+    await prisma.order.updateMany({
+      where: { razorpayOrderId: orderId, userId: session.user.id, status: 'created' },
+      data: { dismissedAt: new Date(), dismissTimeMs },
+    });
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: 'Failed to record dismiss' }, { status: 500 });
   }
 }

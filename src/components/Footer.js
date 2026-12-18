@@ -125,6 +125,22 @@ export default function Footer() {
             <span>IT Act 2000 &amp; DPDP 2023 Compliant</span>
             <span className="dot-sep">&bull;</span>
             <Link href="/contact">Grievance Redressal</Link>
+            <span className="dot-sep">&bull;</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('upscgpt:open-consent'))}
+              style={{
+                background: 'none',
+                border: 0,
+                padding: 0,
+                color: 'inherit',
+                font: 'inherit',
+                cursor: 'pointer',
+                textDecoration: 'underline',
+              }}
+            >
+              Cookie Preferences
+            </button>
           </div>
         </div>
       </div>
