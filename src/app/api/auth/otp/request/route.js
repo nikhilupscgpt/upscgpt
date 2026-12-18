@@ -66,23 +66,21 @@ export async function POST(req) {
     const token = crypto.randomBytes(32).toString('hex');
     const expires = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
-    // Save to Database
-    await prisma.verificationToken.upsert({
-      where: { identifier: cleanEmail },
-      update: { 
-        code: otp, 
-        token, 
-        expires, 
-        type: 'EMAIL_OTP' 
-      },
-      create: { 
-        identifier: cleanEmail, 
-        code: otp, 
-        token, 
-        expires, 
-        type: 'EMAIL_OTP' 
-      }
-    });
+    // Save to Database (replace any existing EMAIL_OTP token for this identifier)
+    await prisma.$transaction([
+      prisma.verificationToken.deleteMany({
+        where: { identifier: cleanEmail, type: 'EMAIL_OTP' },
+      }),
+      prisma.verificationToken.create({
+        data: {
+          identifier: cleanEmail,
+          code: otp,
+          token,
+          expires,
+          type: 'EMAIL_OTP',
+        },
+      }),
+    ]);
 
     // A fresh code resets the wrong-code counter for this email (sends are capped at 5/hour above).
     await clearHits({ bucket: 'otp-fail', key: cleanEmail });
