@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { sendEmail } from '@/lib/comms';
+import { sendEmail, getLifecycleEmailHtml } from '@/lib/comms';
 import { canSendLifecycleMessage, signUnsubscribeToken } from '@/lib/analytics/marketing';
 import { toIstDateStr } from '@/lib/analytics/rollups';
 
@@ -23,16 +23,14 @@ async function dispatchFlowEmail({ user, flow, cycleKey, subject, bodyText }) {
 
   const token = signUnsubscribeToken(user.id);
   const unsubUrl = `${APP_BASE_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`;
-  const html = `
-    <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0f172a;">
-      <p>Hi ${user.name || 'Aspirant'},</p>
-      <p>${bodyText}</p>
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
-      <p style="font-size:12px;color:#64748b;">
-        Don't want these updates? <a href="${unsubUrl}">Unsubscribe in one click</a>.
-      </p>
-    </div>
-  `;
+  const html = getLifecycleEmailHtml({
+    recipientName: user.name || 'Aspirant',
+    title: subject,
+    bodyHtml: `<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #334155;">${bodyText}</p>`,
+    ctaLabel: 'Open UPSCGPT',
+    ctaUrl: APP_BASE_URL,
+    unsubscribeUrl: unsubUrl,
+  });
 
   try {
     await sendEmail({

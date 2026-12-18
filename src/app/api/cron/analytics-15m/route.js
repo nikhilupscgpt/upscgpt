@@ -8,7 +8,7 @@ import {
 } from '@/lib/analytics/rollups';
 import { recordPipelineHealth } from '@/lib/analytics/server';
 import { canSendLifecycleMessage, signUnsubscribeToken } from '@/lib/analytics/marketing';
-import { sendEmail } from '@/lib/comms';
+import { sendEmail, getLifecycleEmailHtml } from '@/lib/comms';
 
 export async function GET(req) {
   const authHeader = req.headers.get('authorization');
@@ -166,7 +166,14 @@ export async function GET(req) {
         await sendEmail({
           to: user.email,
           subject: 'Your UPSCGPT payment did not go through — resume in 1 click',
-          html: `<p>Hi ${user.name || 'Aspirant'},</p><p>Your recent payment attempt for <strong>${fo.plan}</strong> did not complete. You can resume safely at <a href="${appBase}/pricing">${appBase}/pricing</a>.</p><p style="font-size:12px;color:#64748b;"><a href="${unsubUrl}">Unsubscribe</a></p>`,
+          html: getLifecycleEmailHtml({
+            recipientName: user.name || 'Aspirant',
+            title: 'Your payment did not go through',
+            bodyHtml: `<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #334155;">Your recent payment attempt for <strong>${fo.plan}</strong> did not complete. You can resume safely below without starting over.</p>`,
+            ctaLabel: 'Resume Checkout',
+            ctaUrl: `${appBase}/pricing`,
+            unsubscribeUrl: unsubUrl,
+          }),
           text: `Your payment for ${fo.plan} did not complete. Resume at ${appBase}/pricing`,
           purpose: 'marketing',
           template: 'lifecycle_payment_failed_15m',

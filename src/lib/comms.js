@@ -243,76 +243,79 @@ export async function sendEmail({ to, subject, html, text, purpose = 'transactio
 /**
  * Branded Responsive OTP Email Template
  */
-export function getOtpEmailHtml({ otp, email }) {
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Shared editorial email shell matching upscgpt.in (#FAF8F5 paper, #1E3354 navy, #E3B23C gold).
+ */
+export function renderEmailLayout({
+  preheader = '',
+  eyebrow = 'UPSCGPT',
+  title = '',
+  bodyHtml = '',
+  ctaLabel = '',
+  ctaUrl = '',
+  unsubscribeUrl = '',
+}) {
   return `
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your UPSCGPT Verification Code</title>
+  <title>${escapeHtml(title || 'UPSCGPT')}</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #f1f5f9;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #0b1120; padding: 40px 16px;">
+<body style="margin: 0; padding: 0; background-color: #FAF8F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; -webkit-font-smoothing: antialiased;">
+  ${preheader ? `<div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">${escapeHtml(preheader)}</div>` : ''}
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #FAF8F5; padding: 32px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" style="max-width: 560px; background-color: #111c34; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);" cellspacing="0" cellpadding="0">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #FFFFFF; border: 1px solid #E5E0D8; border-top: 3px solid #1E3354; border-radius: 12px; overflow: hidden;">
           <!-- Header -->
           <tr>
-            <td style="padding: 32px 36px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); border-bottom: 1px solid rgba(255,255,255,0.08);">
-              <table role="presentation" width="100%">
+            <td style="padding: 24px 32px 18px; border-bottom: 1px solid #EFECE6;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.05em; color: #ffffff;">
-                      UPSCGPT <span style="color: #38bdf8; font-size: 15px; font-weight: 700;">· ATLAS & STUDIO</span>
-                    </div>
-                    <div style="font-size: 12px; color: #94a3b8; margin-top: 4px; letter-spacing: 0.08em; text-transform: uppercase;">
-                      Secure Account Authentication
-                    </div>
+                    <span style="font-size: 18px; font-weight: 800; letter-spacing: 0.04em; color: #1E3354;">UPSCGPT</span>
+                    <span style="display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9A6B16;">${escapeHtml(eyebrow)}</span>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Content Body -->
+          <!-- Body -->
           <tr>
-            <td style="padding: 36px 36px 28px;">
-              <h2 style="font-size: 20px; font-weight: 800; color: #ffffff; margin: 0 0 14px;">Your One-Time Passcode (OTP)</h2>
-              <p style="font-size: 15px; line-height: 1.6; color: #cbd5e1; margin: 0 0 24px;">
-                Use the following 6-digit verification code to complete your login to <strong>UPSCGPT Atlas</strong>.
-              </p>
-
-              <!-- OTP Code Display -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 0 0 26px;">
+            <td style="padding: 28px 32px;">
+              ${title ? `<h1 style="margin: 0 0 14px; font-size: 20px; font-weight: 800; line-height: 1.3; color: #0F172A;">${escapeHtml(title)}</h1>` : ''}
+              ${bodyHtml}
+              ${ctaLabel && ctaUrl ? `
+              <table role="presentation" cellspacing="0" cellpadding="0" style="margin: 24px 0 6px;">
                 <tr>
-                  <td align="center" style="background: rgba(56, 189, 248, 0.08); border: 2px dashed #0284c7; border-radius: 14px; padding: 22px 16px;">
-                    <span style="font-size: 38px; font-weight: 900; letter-spacing: 12px; color: #38bdf8; font-family: monospace; display: inline-block; padding-left: 12px;">
-                      ${otp}
-                    </span>
+                  <td align="center" style="background-color: #1E3354; border-radius: 8px;">
+                    <a href="${escapeHtml(ctaUrl)}" style="display: inline-block; padding: 12px 22px; font-size: 14px; font-weight: 700; color: #FFFFFF; text-decoration: none; border-radius: 8px;">
+                      ${escapeHtml(ctaLabel)}
+                    </a>
                   </td>
                 </tr>
-              </table>
-
-              <!-- Expiry & Security Warning -->
-              <div style="background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px;">
-                <p style="margin: 0; font-size: 13.5px; color: #fbbf24; line-height: 1.5;">
-                  ⏱️ This code is valid for <strong>10 minutes</strong>. Never share your OTP with anyone.
-                </p>
-              </div>
-
-              <p style="font-size: 13px; line-height: 1.5; color: #64748b; margin: 0;">
-                If you did not request this verification email for <span style="color: #94a3b8;">${email}</span>, you can safely ignore this message.
-              </p>
+              </table>` : ''}
             </td>
           </tr>
 
           <!-- Footer -->
           <tr>
-            <td style="padding: 24px 36px; background-color: #0b1120; border-top: 1px solid rgba(255, 255, 255, 0.06); text-align: center;">
-              <p style="margin: 0; font-size: 12px; color: #64748b; line-height: 1.5;">
-                UPSCGPT Knowledge Systems · India's Intelligent UPSC Preparation Ecosystem<br>
-                <a href="https://upscgpt.in" style="color: #38bdf8; text-decoration: none;">upscgpt.in</a>
+            <td style="padding: 18px 32px; background-color: #FAF8F5; border-top: 1px solid #EFECE6;">
+              <p style="margin: 0; font-size: 12px; color: #64748B; line-height: 1.6;">
+                <a href="https://www.upscgpt.in" style="color: #1E3354; font-weight: 600; text-decoration: none;">upscgpt.in</a> &middot; Built for serious UPSC aspirants
+                ${unsubscribeUrl ? `<br><a href="${escapeHtml(unsubscribeUrl)}" style="color: #64748B; text-decoration: underline;">Unsubscribe from updates</a>` : ''}
               </p>
             </td>
           </tr>
@@ -326,79 +329,115 @@ export function getOtpEmailHtml({ otp, email }) {
 }
 
 /**
+ * Branded Responsive OTP Email Template
+ */
+export function getOtpEmailHtml({ otp, email }) {
+  const safeOtp = escapeHtml(otp);
+  const safeEmail = escapeHtml(email);
+  return renderEmailLayout({
+    preheader: `Your UPSCGPT login code is ${safeOtp} (valid for 10 minutes).`,
+    eyebrow: 'Sign-in Code',
+    title: 'Your verification code',
+    bodyHtml: `
+      <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #334155;">
+        Enter this 6-digit code to sign in to your UPSCGPT account:
+      </p>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 0 0 20px;">
+        <tr>
+          <td align="center" style="background-color: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 16px;">
+            <span style="font-size: 34px; font-weight: 800; letter-spacing: 10px; color: #1E3354; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; display: inline-block; padding-left: 10px;">
+              ${safeOtp}
+            </span>
+          </td>
+        </tr>
+      </table>
+      <p style="margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569;">
+        This code expires in <strong>10 minutes</strong>. Do not share it with anyone.
+      </p>
+      <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #64748B;">
+        If you didn't request a sign-in code for ${safeEmail}, you can safely ignore this email.
+      </p>
+    `,
+  });
+}
+
+/**
  * Branded Responsive Announcement / Update Email Template
  */
 export function getAnnouncementEmailHtml({ subject, content, recipientName }) {
   const paragraphs = String(content || '')
     .split('\n\n')
     .filter(Boolean)
-    .map(p => `<p style="font-size: 15.5px; line-height: 1.65; color: #cbd5e1; margin: 0 0 16px;">${p.replace(/\n/g, '<br/>')}</p>`)
+    .map(
+      (p) =>
+        `<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #334155;">${escapeHtml(p).replace(/\n/g, '<br/>')}</p>`
+    )
     .join('');
 
-  return `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${subject || 'UPSCGPT Update'}</title>
-</head>
-<body style="margin: 0; padding: 0; background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #f1f5f9;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #0b1120; padding: 40px 16px;">
-    <tr>
-      <td align="center">
-        <table role="presentation" width="100%" style="max-width: 600px; background-color: #111c34; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);" cellspacing="0" cellpadding="0">
-          <!-- Header -->
-          <tr>
-            <td style="padding: 32px 38px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); border-bottom: 1px solid rgba(255,255,255,0.08);">
-              <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.05em; color: #ffffff;">
-                UPSCGPT <span style="color: #38bdf8; font-size: 15px; font-weight: 700;">· OFFICIAL UPDATE</span>
-              </div>
-            </td>
-          </tr>
+  return renderEmailLayout({
+    preheader: subject || 'Update from UPSCGPT',
+    eyebrow: 'Update',
+    title: subject || 'UPSCGPT Update',
+    bodyHtml: `
+      ${recipientName ? `<p style="margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #0F172A;">Hi ${escapeHtml(recipientName)},</p>` : ''}
+      ${paragraphs}
+    `,
+    ctaLabel: 'Open UPSCGPT',
+    ctaUrl: 'https://www.upscgpt.in',
+  });
+}
 
-          <!-- Content Body -->
-          <tr>
-            <td style="padding: 36px 38px 28px;">
-              ${recipientName ? `<p style="font-size: 16px; font-weight: 700; color: #ffffff; margin: 0 0 18px;">Hi ${recipientName},</p>` : ''}
-              
-              <h1 style="font-size: 22px; font-weight: 800; color: #ffffff; margin: 0 0 20px; line-height: 1.35;">
-                ${subject || 'UPSCGPT Platform Announcement'}
-              </h1>
+/**
+ * Payment Confirmation Email Template
+ */
+export function getPaymentConfirmationEmailHtml({ recipientName, planName, validUntilLabel }) {
+  return renderEmailLayout({
+    preheader: `Your ${planName} is active until ${validUntilLabel}.`,
+    eyebrow: 'Payment Receipt',
+    title: 'Your Prelims Pass is active',
+    bodyHtml: `
+      <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #334155;">
+        Hi ${escapeHtml(recipientName || 'Aspirant')},
+      </p>
+      <p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #334155;">
+        Thank you for subscribing. Your payment for <strong>${escapeHtml(planName)}</strong> has been confirmed, and full PRO access is now enabled on your account.
+      </p>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 0 0 8px;">
+        <tr>
+          <td style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1E3354; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; margin-bottom: 4px;">
+              Access Valid Until
+            </div>
+            <div style="font-size: 16px; font-weight: 800; color: #0F172A;">
+              ${escapeHtml(validUntilLabel)}
+            </div>
+          </td>
+        </tr>
+      </table>
+    `,
+    ctaLabel: 'Start Practicing',
+    ctaUrl: 'https://www.upscgpt.in/prelims/pyq',
+  });
+}
 
-              <div style="margin-bottom: 28px;">
-                ${paragraphs}
-              </div>
-
-              <!-- CTA Button -->
-              <table role="presentation" cellspacing="0" cellpadding="0" style="margin: 30px 0 20px;">
-                <tr>
-                  <td align="center" style="background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%); border-radius: 12px;">
-                    <a href="https://upscgpt.in" style="display: inline-block; padding: 14px 28px; font-size: 15px; font-weight: 800; color: #ffffff; text-decoration: none; border-radius: 12px; letter-spacing: 0.02em;">
-                      Open UPSCGPT Platform →
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style="padding: 24px 38px; background-color: #0b1120; border-top: 1px solid rgba(255, 255, 255, 0.06); text-align: center;">
-              <p style="margin: 0; font-size: 12px; color: #64748b; line-height: 1.5;">
-                UPSCGPT Knowledge Systems · You are receiving this because you have an account on UPSCGPT.<br>
-                To manage your preferences or unsubscribe, visit your account settings.
-              </p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-  `.trim();
+/**
+ * Lifecycle & Checkout Recovery Email Template
+ */
+export function getLifecycleEmailHtml({ recipientName, title, bodyHtml, ctaLabel, ctaUrl, unsubscribeUrl }) {
+  return renderEmailLayout({
+    preheader: title || 'UPSCGPT Update',
+    eyebrow: 'Account',
+    title: title || '',
+    bodyHtml: `
+      <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #334155;">
+        Hi ${escapeHtml(recipientName || 'Aspirant')},
+      </p>
+      ${bodyHtml}
+    `,
+    ctaLabel,
+    ctaUrl,
+    unsubscribeUrl,
+  });
 }
 
 /**
