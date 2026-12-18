@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { sendEmail, sendSMS, sendWhatsApp, getAnnouncementEmailHtml, getEmailProviderInfo } from '@/lib/comms';
+import { signUnsubscribeToken } from '@/lib/analytics/marketing';
 import { commsSchema } from "@/lib/validations";
 
 export async function GET() {
@@ -13,9 +14,9 @@ export async function GET() {
 
   try {
     const [totalUsers, proUsers, freeUsers, recentLogs] = await Promise.all([
-      prisma.user.count({ where: { email: { not: null } } }),
-      prisma.user.count({ where: { email: { not: null }, tier: 'PRO' } }),
-      prisma.user.count({ where: { email: { not: null }, tier: 'FREE' } }),
+      prisma.user.count({ where: { email: { not: null }, marketingOptOut: false } }),
+      prisma.user.count({ where: { email: { not: null }, marketingOptOut: false, tier: 'PRO' } }),
+      prisma.user.count({ where: { email: { not: null }, marketingOptOut: false, tier: 'FREE' } }),
       prisma.communicationLog.findMany({
         take: 30,
         orderBy: { createdAt: 'desc' },
@@ -59,17 +60,17 @@ export async function POST(req) {
     let targetUsers = [];
     if (recipients === 'ALL') {
       targetUsers = await prisma.user.findMany({
-        where: { email: { not: null } },
+        where: { email: { not: null }, marketingOptOut: false },
         select: { id: true, email: true, name: true, phone: true },
       });
     } else if (recipients === 'PRO') {
       targetUsers = await prisma.user.findMany({
-        where: { email: { not: null }, tier: 'PRO' },
+        where: { email: { not: null }, marketingOptOut: false, tier: 'PRO' },
         select: { id: true, email: true, name: true, phone: true },
       });
     } else if (recipients === 'FREE') {
       targetUsers = await prisma.user.findMany({
-        where: { email: { not: null }, tier: 'FREE' },
+        where: { email: { not: null }, marketingOptOut: false, tier: 'FREE' },
         select: { id: true, email: true, name: true, phone: true },
       });
     } else if (Array.isArray(recipients)) {
@@ -92,17 +93,25 @@ export async function POST(req) {
 
       let res;
       if (channel === 'EMAIL') {
+        const appBase = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'https://www.upscgpt.in';
+        const unsubscribeUrl = user.id
+          ? `${appBase}/api/unsubscribe?token=${encodeURIComponent(signUnsubscribeToken(user.id))}`
+          : '';
         const emailHtml = html || getAnnouncementEmailHtml({
           subject: emailSubject,
           content,
           recipientName: user.name,
+          unsubscribeUrl,
         });
 
         res = await sendEmail({
           to: user.email,
           subject: emailSubject,
-          text: content,
+          text: unsubscribeUrl ? `${content}\n\nUnsubscribe: ${unsubscribeUrl}` : content,
           html: emailHtml,
+          purpose: Array.isArray(recipients) ? 'transactional' : 'marketing',
+          template: 'admin_announcement',
+          userId: user.id || null,
         });
       } else if (channel === 'SMS') {
         res = await sendSMS({ to: user.phone || user.email, message: content });

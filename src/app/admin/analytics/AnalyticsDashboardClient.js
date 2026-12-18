@@ -626,6 +626,61 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
               </div>
             </section>
 
+            {/* Daily Streaks & Habit Health */}
+            <section className="ad-card ad-table-card">
+              <div className="ad-card-header">
+                Daily Practice Streaks &amp; Habit Adoption
+                {data.learning?.streaks && (
+                  <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#64748b', marginLeft: 10 }}>
+                    {data.learning.streaks.activeStreakUsersCount} of {data.learning.streaks.totalUsers} users ({data.learning.streaks.activeStreakPct}%) on ≥ 2-day streak · {data.learning.streaks.practicedTodayCount} practiced today
+                  </span>
+                )}
+              </div>
+              {data.learning?.streaks && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '0 16px 14px' }}>
+                  <span className="ad-badge">1 day: {data.learning.streaks.buckets?.d1 || 0}</span>
+                  <span className="ad-badge">2–6 days: {data.learning.streaks.buckets?.d2_6 || 0}</span>
+                  <span className="ad-badge">7–13 days: {data.learning.streaks.buckets?.d7_13 || 0}</span>
+                  <span className="ad-badge">14–29 days: {data.learning.streaks.buckets?.d14_29 || 0}</span>
+                  <span className="ad-badge">30+ days: {data.learning.streaks.buckets?.d30_plus || 0}</span>
+                </div>
+              )}
+              <div className="ad-table-wrap">
+                <table className="ad-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Tier</th>
+                      <th className="num">Current Streak</th>
+                      <th className="num">Best (60d)</th>
+                      <th>Practiced Today</th>
+                      <th>Last Active (IST)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(data.learning?.streaks?.users || []).map((u) => (
+                      <tr key={u.userId}>
+                        <td>
+                          <div style={{ fontWeight: 600 }}>{u.name || 'Aspirant'}</div>
+                          <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{u.email}</div>
+                        </td>
+                        <td><span className="ad-badge">{u.tier}</span></td>
+                        <td className="num">{u.currentStreak}d</td>
+                        <td className="num">{u.longestStreak}d</td>
+                        <td>{u.practicedToday ? 'Yes' : 'At risk'}</td>
+                        <td className="mono">{u.lastActiveIst}</td>
+                      </tr>
+                    ))}
+                    {(!data.learning?.streaks?.users || data.learning.streaks.users.length === 0) && (
+                      <tr>
+                        <td colSpan={6} className="ad-empty-cell">No active practice streaks in the last 60 days.</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
             <section className="ad-card ad-table-card">
               <div className="ad-card-header">Open Question Reports (QuestionReport)</div>
               <div className="ad-table-wrap">

@@ -89,8 +89,8 @@ export async function GET(req) {
         user: u,
         flow: 'welcome',
         cycleKey: 'signup',
-        subject: 'Welcome to UPSC Atlas — Your Prelims & Mains Workspace',
-        bodyText: 'Start with a quick PYQ diagnostic or explore the interactive Environment & Geography Atlases.',
+        subject: 'Welcome to UPSCGPT — Your Prelims & Atlas Workspace',
+        bodyText: 'Start with a daily 10-question Prelims drill or explore 16 years of PYQs and the Interactive Geography Atlas.',
       });
       if (res === 'sent') summary.welcome++;
     }
@@ -113,8 +113,8 @@ export async function GET(req) {
         user: u,
         flow: 'abandoned_cart_1h',
         cycleKey: ord.id,
-        subject: 'Complete your UPSC Atlas PRO upgrade',
-        bodyText: 'Your checkout was interrupted. Resume anytime to unlock unlimited PYQs, MapBot, and analytics.',
+        subject: 'Complete your UPSCGPT PRO upgrade',
+        bodyText: 'Your checkout was interrupted. Resume anytime to unlock unlimited 16-year PYQs, Prelims Mock Simulator, and Atlas.',
       });
       if (res === 'sent') summary.abandoned_cart_1h++;
     }
@@ -136,8 +136,8 @@ export async function GET(req) {
         user: u,
         flow: 'abandoned_cart_24h',
         cycleKey: ord.id,
-        subject: 'Still deciding on UPSC Atlas PRO?',
-        bodyText: 'Pick up where you left off and unlock full access to Mains Answer Evaluation and Atlas Revision.',
+        subject: 'Still deciding on UPSCGPT PRO?',
+        bodyText: 'Pick up where you left off and unlock full access to 16-Year PYQ Analysis, Mock Simulator, and Interactive Atlas.',
       });
       if (res === 'sent') summary.abandoned_cart_24h++;
     }
@@ -155,8 +155,8 @@ export async function GET(req) {
         user: u,
         flow: 'pro_expiry_7d',
         cycleKey: todayIst,
-        subject: 'Your UPSC Atlas PRO pass expires in 7 days',
-        bodyText: 'Renew before expiry to keep your revision streak, saved notes, and neural analytics uninterrupted.',
+        subject: 'Your UPSCGPT PRO pass expires in 7 days',
+        bodyText: 'Renew before expiry to keep your revision streak, saved notes, and Prelims analytics uninterrupted.',
       });
       if (res === 'sent') summary.pro_expiry_7d++;
     }
@@ -173,7 +173,7 @@ export async function GET(req) {
         user: u,
         flow: 'pro_expiry_1d',
         cycleKey: todayIst,
-        subject: 'Final reminder: UPSC Atlas PRO expires tomorrow',
+        subject: 'Final reminder: UPSCGPT PRO expires tomorrow',
         bodyText: 'Renew today so you do not lose access to your PRO practice tools tomorrow.',
       });
       if (res === 'sent') summary.pro_expiry_1d++;

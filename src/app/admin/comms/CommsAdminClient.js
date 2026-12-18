@@ -433,26 +433,50 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
               </label>
 
               {previewMode ? (
-                /* Interactive Preview */
+                /* Live Editorial Email Preview matching comms.js (#F1F5F9 / #FFFFFF / upscgpt✦) */
                 <div style={{
-                  padding: '24px',
+                  padding: '24px 16px',
                   borderRadius: 16,
-                  border: '1px solid rgba(59, 130, 246, 0.3)',
-                  background: '#0b1120',
-                  color: '#f1f5f9',
-                  minHeight: 220,
+                  border: '1px solid #CBD5E1',
+                  background: '#F1F5F9',
+                  color: '#0F172A',
+                  fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                 }}>
-                  <div style={{ paddingBottom: 14, borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: 16 }}>
-                    <div style={{ fontSize: 12, color: '#94a3b8' }}>To: {recipientType === 'CUSTOM' ? customEmail : `${recipientType} Users`}</div>
-                    <div style={{ fontSize: 17, fontWeight: 800, color: '#ffffff', marginTop: 4 }}>
-                      {subject || '(No Subject)'}
+                  <div style={{ maxWidth: 540, margin: '0 auto' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, padding: '0 2px' }}>
+                      <div style={{ fontSize: 21, fontWeight: 800, letterSpacing: '-0.03em' }}>
+                        <span style={{ color: '#0F172A' }}>upsc</span><span style={{ color: '#4F46E5' }}>gpt</span><span style={{ color: '#4F46E5', fontSize: 17 }}>&#10022;</span>
+                      </div>
+                      <span style={{ background: '#EEF2FF', border: '1px solid #C7D2FE', color: '#4F46E5', fontSize: 10.5, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: 999 }}>
+                        Announcement
+                      </span>
                     </div>
-                  </div>
-                  <div style={{ fontSize: 14.5, lineHeight: 1.65, color: '#cbd5e1', whiteSpace: 'pre-wrap' }}>
-                    {content || 'Message preview will appear here...'}
-                  </div>
-                  <div style={{ marginTop: 24, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.08)', fontSize: 12, color: '#64748b' }}>
-                    UPSCGPT Knowledge Systems · upscgpt.in
+                    <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 14, overflow: 'hidden', boxShadow: '0 8px 20px rgba(15,23,42,0.06)' }}>
+                      <div style={{ height: 4, background: 'linear-gradient(90deg, #0F172A 0%, #4F46E5 55%, #3B82F6 100%)' }} />
+                      <div style={{ padding: '26px 28px 22px' }}>
+                        <div style={{ fontSize: 19, fontWeight: 800, color: '#0F172A', marginBottom: 10, lineHeight: 1.3 }}>
+                          {subject || 'UPSCGPT Platform Update'}
+                        </div>
+                        <div style={{ fontSize: 14.5, lineHeight: 1.65, color: '#475569', whiteSpace: 'pre-wrap' }}>
+                          {content || 'Message preview will appear here...'}
+                        </div>
+                        <div style={{ marginTop: 16, fontSize: 13, color: '#64748B' }}>
+                          <strong style={{ color: '#0F172A' }}>Nikhil Wandhe</strong> &middot; Founder &amp; Academic Lead, UPSCGPT
+                        </div>
+                        <div style={{ marginTop: 18 }}>
+                          <span style={{ display: 'inline-block', background: '#0F172A', color: '#FFFFFF', fontSize: 13, fontWeight: 700, padding: '10px 18px', borderRadius: 8 }}>
+                            Explore on UPSCGPT &rarr;
+                          </span>
+                        </div>
+                      </div>
+                      <div style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '14px 28px', display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: '#64748B' }}>
+                        <span><strong style={{ color: '#0F172A' }}>upscgpt.in</strong> &middot; Built for serious UPSC aspirants.</span>
+                        <span style={{ color: '#2563EB', fontWeight: 600 }}>Open UPSCGPT &rarr;</span>
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'center', fontSize: 11, color: '#64748B', marginTop: 12 }}>
+                      To: {recipientType === 'CUSTOM' ? (customEmail || 'recipient') : `${recipientType} Users (opted-in)`} &middot; 1-Click Unsubscribe included
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -477,29 +501,82 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
               )}
             </div>
 
-            {/* Send Action Button */}
-            <button
-              type="submit"
-              disabled={sending}
-              style={{
-                padding: '16px 24px',
-                borderRadius: 14,
-                border: 'none',
-                background: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)',
-                color: '#ffffff',
-                fontSize: 15,
-                fontWeight: 800,
-                cursor: sending ? 'not-allowed' : 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 10,
-                boxShadow: '0 8px 24px rgba(59, 130, 246, 0.35)',
-              }}
-            >
-              <Send size={18} />
-              <span>{sending ? 'Dispatching...' : `Dispatch ${recipientType === 'CUSTOM' ? 'Email' : 'Broadcast'}`}</span>
-            </button>
+            {/* Send Action Buttons */}
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                disabled={sending}
+                onClick={async () => {
+                  if (!content.trim()) {
+                    alert('Please enter message content first.');
+                    return;
+                  }
+                  try {
+                    setSending(true);
+                    setStatusMessage(null);
+                    const res = await fetch('/api/admin/comms/send', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        channel: 'EMAIL',
+                        type,
+                        subject: `[TEST] ${subject.trim() || 'UPSCGPT Update'}`,
+                        content: content.trim(),
+                        recipients: ['nikhil@upscgpt.in'],
+                      }),
+                    });
+                    const json = await res.json();
+                    if (!res.ok) throw new Error(json.error || 'Test dispatch failed');
+                    setStatusMessage({ type: 'success', text: 'Test email sent to nikhil@upscgpt.in!' });
+                    fetchCommsData();
+                  } catch (err) {
+                    setStatusMessage({ type: 'error', text: err.message });
+                  } finally {
+                    setSending(false);
+                  }
+                }}
+                style={{
+                  padding: '15px 18px',
+                  borderRadius: 14,
+                  border: '1px solid var(--card-border)',
+                  background: 'rgba(255,255,255,0.06)',
+                  color: '#e2e8f0',
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  cursor: sending ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
+              >
+                <Mail size={16} />
+                <span>Send Test to Me</span>
+              </button>
+
+              <button
+                type="submit"
+                disabled={sending}
+                style={{
+                  flex: 1,
+                  padding: '16px 24px',
+                  borderRadius: 14,
+                  border: 'none',
+                  background: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)',
+                  color: '#ffffff',
+                  fontSize: 15,
+                  fontWeight: 800,
+                  cursor: sending ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 10,
+                  boxShadow: '0 8px 24px rgba(59, 130, 246, 0.35)',
+                }}
+              >
+                <Send size={18} />
+                <span>{sending ? 'Dispatching...' : `Dispatch ${recipientType === 'CUSTOM' ? 'Email' : 'Broadcast'}`}</span>
+              </button>
+            </div>
           </form>
         </section>
 

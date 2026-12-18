@@ -6,6 +6,7 @@ import {
   getIstDayBounds,
   toIstDateStr,
 } from '@/lib/analytics/rollups';
+import { computeUserStreaks } from '@/lib/analytics/streaks';
 
 const CACHE_TTL_MS = 60 * 1000;
 
@@ -110,6 +111,13 @@ async function getLiveTodaySummary(now) {
 export async function GET(req) {
   const session = await getServerSession(authOptions);
   if (!session || session.user?.role !== 'ADMIN') {
+    const streakSummary = streakReport
+      ? {
+          ...streakReport,
+          users: (streakReport.users || []).slice(0, 30),
+        }
+      : null;
+
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -146,6 +154,7 @@ export async function GET(req) {
       timeSinkQuestions,
       abandonmentCurve,
       filterThrashing,
+      streakReport,
     ] = await Promise.all([
       getLiveTodaySummary(now),
       safeQueryRaw(() =>
@@ -312,10 +321,18 @@ export async function GET(req) {
           LIMIT 15
         `
       ),
+      computeUserStreaks(prisma, now).catch(() => null),
     ]);
 
     const currentPeriod = kpiRows[0] || null;
     const previousPeriod = kpiRows[1] || null;
+
+    const streakSummary = streakReport
+      ? {
+          ...streakReport,
+          users: (streakReport.users || []).slice(0, 30),
+        }
+      : null;
 
     return NextResponse.json({
       period,
@@ -332,6 +349,7 @@ export async function GET(req) {
         openReports: questionReports,
         timeSinkQuestions,
         abandonmentCurve,
+        streaks: streakSummary,
       },
       product: {
         features: featureRows,
@@ -370,6 +388,13 @@ export async function GET(req) {
     });
   } catch (error) {
     console.error('[GET /api/admin/analytics Error]:', error);
+    const streakSummary = streakReport
+      ? {
+          ...streakReport,
+          users: (streakReport.users || []).slice(0, 30),
+        }
+      : null;
+
     return NextResponse.json({ error: error.message || 'Analytics query failed' }, { status: 500 });
   }
 }

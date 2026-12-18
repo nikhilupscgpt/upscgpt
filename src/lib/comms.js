@@ -253,70 +253,102 @@ function escapeHtml(str) {
 }
 
 /**
- * Shared editorial email shell matching upscgpt.in (#FAF8F5 paper, #1E3354 navy, #E3B23C gold).
+ * Shared editorial email shell matching upscgpt.in (#F1F5F9 slate canvas, #FFFFFF card, upscgpt✦ wordmark).
  */
 export function renderEmailLayout({
   preheader = '',
-  eyebrow = 'UPSCGPT',
+  eyebrow = 'Update',
+  badgeBg = '#EFF6FF',
+  badgeBorder = '#DBEAFE',
+  badgeColor = '#2563EB',
+  strip = 'linear-gradient(90deg, #0F172A 0%, #3B82F6 55%, #4F46E5 100%)',
   title = '',
   bodyHtml = '',
   ctaLabel = '',
   ctaUrl = '',
+  ctaBg = '#0F172A',
   unsubscribeUrl = '',
 }) {
   return `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title || 'UPSCGPT')}</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #FAF8F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; -webkit-font-smoothing: antialiased;">
-  ${preheader ? `<div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">${escapeHtml(preheader)}</div>` : ''}
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #FAF8F5; padding: 32px 16px;">
+<body style="margin: 0; padding: 0; background-color: #F1F5F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; -webkit-font-smoothing: antialiased;">
+  ${preheader ? `<div style="display: none; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all;">${escapeHtml(preheader)}</div>` : ''}
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #F1F5F9;">
     <tr>
-      <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #FFFFFF; border: 1px solid #E5E0D8; border-top: 3px solid #1E3354; border-radius: 12px; overflow: hidden;">
-          <!-- Header -->
+      <td align="center" style="padding: 36px 16px 40px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; width: 100%; margin: 0 auto;">
+          <!-- Top Brand Bar -->
           <tr>
-            <td style="padding: 24px 32px 18px; border-bottom: 1px solid #EFECE6;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+            <td style="padding: 0 4px 18px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td>
-                    <span style="font-size: 18px; font-weight: 800; letter-spacing: 0.04em; color: #1E3354;">UPSCGPT</span>
-                    <span style="display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9A6B16;">${escapeHtml(eyebrow)}</span>
+                  <td align="left" valign="middle">
+                    <a href="https://www.upscgpt.in" target="_blank" style="display: inline-block; font-size: 23px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-decoration: none;">
+                      <span style="color: #0F172A;">upsc</span><span style="color: #4F46E5;">gpt</span><span style="color: #4F46E5; font-size: 19px; padding-left: 2px;">&#10022;</span>
+                    </a>
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="display: inline-block; background-color: ${badgeBg}; border: 1px solid ${badgeBorder}; color: ${badgeColor}; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;">
+                      ${escapeHtml(eyebrow)}
+                    </span>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Body -->
+          <!-- Elevated Card -->
           <tr>
-            <td style="padding: 28px 32px;">
-              ${title ? `<h1 style="margin: 0 0 14px; font-size: 20px; font-weight: 800; line-height: 1.3; color: #0F172A;">${escapeHtml(title)}</h1>` : ''}
-              ${bodyHtml}
-              ${ctaLabel && ctaUrl ? `
-              <table role="presentation" cellspacing="0" cellpadding="0" style="margin: 24px 0 6px;">
+            <td style="background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td align="center" style="background-color: #1E3354; border-radius: 8px;">
-                    <a href="${escapeHtml(ctaUrl)}" style="display: inline-block; padding: 12px 22px; font-size: 14px; font-weight: 700; color: #FFFFFF; text-decoration: none; border-radius: 8px;">
-                      ${escapeHtml(ctaLabel)}
-                    </a>
+                  <td style="height: 4px; background: ${strip}; font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td style="padding: 32px 36px 28px;">
+                    ${title ? `<h1 style="margin: 0 0 12px; font-size: 22px; font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; color: #0F172A;">${escapeHtml(title)}</h1>` : ''}
+                    ${bodyHtml}
+                    ${ctaLabel && ctaUrl ? `
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 24px 0 4px;">
+                      <tr>
+                        <td align="center" style="background-color: ${ctaBg}; border-radius: 10px;">
+                          <a href="${escapeHtml(ctaUrl)}" target="_blank" style="display: inline-block; padding: 13px 24px; font-size: 14px; font-weight: 700; color: #FFFFFF; text-decoration: none; border-radius: 10px;">
+                            ${escapeHtml(ctaLabel)}
+                          </a>
+                        </td>
+                      </tr>
+                    </table>` : ''}
                   </td>
                 </tr>
-              </table>` : ''}
+                <tr>
+                  <td style="background-color: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 18px 36px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td align="left" style="font-size: 12px; color: #64748B;">
+                          <strong style="color: #0F172A;">upscgpt.in</strong> &middot; Built for serious UPSC aspirants.
+                        </td>
+                        <td align="right" style="font-size: 12px;">
+                          <a href="https://www.upscgpt.in" target="_blank" style="color: #2563EB; font-weight: 600; text-decoration: none;">Open UPSCGPT &rarr;</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
-          <!-- Footer -->
+          <!-- Sub-card Footer -->
           <tr>
-            <td style="padding: 18px 32px; background-color: #FAF8F5; border-top: 1px solid #EFECE6;">
-              <p style="margin: 0; font-size: 12px; color: #64748B; line-height: 1.6;">
-                <a href="https://www.upscgpt.in" style="color: #1E3354; font-weight: 600; text-decoration: none;">upscgpt.in</a> &middot; Built for serious UPSC aspirants
-                ${unsubscribeUrl ? `<br><a href="${escapeHtml(unsubscribeUrl)}" style="color: #64748B; text-decoration: underline;">Unsubscribe from updates</a>` : ''}
-              </p>
+            <td align="center" style="padding: 18px 16px 0; font-size: 11.5px; line-height: 1.6; color: #94A3B8;">
+              &copy; ${new Date().getFullYear()} UPSCGPT &middot; Need help? <a href="mailto:nikhil@upscgpt.in" style="color: #64748B; text-decoration: underline;">nikhil@upscgpt.in</a>
+              ${unsubscribeUrl ? ` &middot; <a href="${escapeHtml(unsubscribeUrl)}" style="color: #64748B; text-decoration: underline;">1-Click Unsubscribe</a>` : ''}
             </td>
           </tr>
         </table>
@@ -335,27 +367,34 @@ export function getOtpEmailHtml({ otp, email }) {
   const safeOtp = escapeHtml(otp);
   const safeEmail = escapeHtml(email);
   return renderEmailLayout({
-    preheader: `Your UPSCGPT login code is ${safeOtp} (valid for 10 minutes).`,
-    eyebrow: 'Sign-in Code',
+    preheader: `Your UPSCGPT sign-in verification code is ${safeOtp}. It expires in 10 minutes.`,
+    eyebrow: 'Sign-In Code',
+    badgeBg: '#EFF6FF',
+    badgeBorder: '#DBEAFE',
+    badgeColor: '#2563EB',
+    strip: 'linear-gradient(90deg, #0F172A 0%, #3B82F6 55%, #4F46E5 100%)',
     title: 'Your verification code',
     bodyHtml: `
-      <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #334155;">
-        Enter this 6-digit code to sign in to your UPSCGPT account:
+      <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #475569;">
+        Enter this 6-digit code to sign in to your <strong style="color: #0F172A;">UPSCGPT</strong> account and continue your Prelims prep.
       </p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 0 0 20px;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 0 0 22px; background-color: #F8FAFC; border: 1.5px solid #DBEAFE; border-radius: 14px;">
         <tr>
-          <td align="center" style="background-color: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 16px;">
-            <span style="font-size: 34px; font-weight: 800; letter-spacing: 10px; color: #1E3354; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; display: inline-block; padding-left: 10px;">
+          <td align="center" style="padding: 26px 16px 22px;">
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; margin-bottom: 10px;">
+              One-Time Verification Code
+            </div>
+            <div style="font-size: 36px; font-weight: 800; letter-spacing: 12px; color: #0F172A; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; padding-left: 12px;">
               ${safeOtp}
-            </span>
+            </div>
+            <div style="display: inline-block; margin-top: 16px; background-color: #FFF7ED; border: 1px solid #FED7AA; border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: #EA580C;">
+              &#9201; Expires in 10 minutes &middot; Do not share
+            </div>
           </td>
         </tr>
       </table>
-      <p style="margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #475569;">
-        This code expires in <strong>10 minutes</strong>. Do not share it with anyone.
-      </p>
-      <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #64748B;">
-        If you didn't request a sign-in code for ${safeEmail}, you can safely ignore this email.
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #64748B;">
+        If you didn&rsquo;t request a sign-in code for <span style="color: #2563EB; font-weight: 500;">${safeEmail}</span>, you can safely ignore this email.
       </p>
     `,
   });
@@ -364,78 +403,138 @@ export function getOtpEmailHtml({ otp, email }) {
 /**
  * Branded Responsive Announcement / Update Email Template
  */
-export function getAnnouncementEmailHtml({ subject, content, recipientName }) {
+export function getAnnouncementEmailHtml({ subject, content, recipientName, unsubscribeUrl = '' }) {
   const paragraphs = String(content || '')
     .split('\n\n')
     .filter(Boolean)
     .map(
       (p) =>
-        `<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #334155;">${escapeHtml(p).replace(/\n/g, '<br/>')}</p>`
+        `<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #475569;">${escapeHtml(p).replace(/\n/g, '<br/>')}</p>`
     )
     .join('');
 
   return renderEmailLayout({
     preheader: subject || 'Update from UPSCGPT',
-    eyebrow: 'Update',
-    title: subject || 'UPSCGPT Update',
+    eyebrow: 'Announcement',
+    badgeBg: '#EEF2FF',
+    badgeBorder: '#C7D2FE',
+    badgeColor: '#4F46E5',
+    strip: 'linear-gradient(90deg, #0F172A 0%, #4F46E5 55%, #3B82F6 100%)',
+    title: subject || 'UPSCGPT Platform Update',
     bodyHtml: `
       ${recipientName ? `<p style="margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #0F172A;">Hi ${escapeHtml(recipientName)},</p>` : ''}
       ${paragraphs}
+      <p style="margin: 18px 0 0; font-size: 13.5px; line-height: 1.6; color: #64748B;">
+        <strong style="color: #0F172A;">Nikhil Wandhe</strong> &middot; Founder &amp; Academic Lead, UPSCGPT
+      </p>
     `,
-    ctaLabel: 'Open UPSCGPT',
+    ctaLabel: 'Explore on UPSCGPT →',
     ctaUrl: 'https://www.upscgpt.in',
+    ctaBg: '#0F172A',
+    unsubscribeUrl,
   });
 }
 
 /**
  * Payment Confirmation Email Template
  */
-export function getPaymentConfirmationEmailHtml({ recipientName, planName, validUntilLabel }) {
+export function getPaymentConfirmationEmailHtml({
+  recipientName,
+  planName,
+  validUntilLabel,
+  amountPaise = null,
+  paymentId = '',
+}) {
+  const amountText =
+    typeof amountPaise === 'number' && amountPaise > 0
+      ? `&#8377;${(amountPaise / 100).toFixed(2)}`
+      : null;
+
   return renderEmailLayout({
     preheader: `Your ${planName} is active until ${validUntilLabel}.`,
     eyebrow: 'Payment Receipt',
-    title: 'Your Prelims Pass is active',
+    badgeBg: '#ECFDF5',
+    badgeBorder: '#A7F3D0',
+    badgeColor: '#059669',
+    strip: 'linear-gradient(90deg, #059669 0%, #3B82F6 60%, #4F46E5 100%)',
+    title: 'Payment confirmed. Welcome to PRO!',
     bodyHtml: `
-      <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #334155;">
+      <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #475569;">
         Hi ${escapeHtml(recipientName || 'Aspirant')},
       </p>
-      <p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #334155;">
-        Thank you for subscribing. Your payment for <strong>${escapeHtml(planName)}</strong> has been confirmed, and full PRO access is now enabled on your account.
+      <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #475569;">
+        Thank you for upgrading to <strong style="color: #0F172A;">UPSCGPT PRO</strong>. Your pass is now active with full access to 16 years of PYQs, Prelims Mock Simulator, and the Interactive Atlas.
       </p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 0 0 8px;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;">
         <tr>
-          <td style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1E3354; border-radius: 8px; padding: 14px 16px;">
-            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; margin-bottom: 4px;">
-              Access Valid Until
-            </div>
-            <div style="font-size: 16px; font-weight: 800; color: #0F172A;">
-              ${escapeHtml(validUntilLabel)}
-            </div>
+          <td style="padding: 12px 18px; border-bottom: 1px solid #E2E8F0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B;">
+            Pass &amp; Billing Summary
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 18px;">
+            <table width="100%" cellspacing="0" cellpadding="0" style="font-size: 13.5px;">
+              <tr>
+                <td style="padding: 5px 0; color: #64748B;">Plan</td>
+                <td align="right" style="padding: 5px 0; font-weight: 600; color: #0F172A;">${escapeHtml(planName)}</td>
+              </tr>
+              ${amountText ? `
+              <tr>
+                <td style="padding: 5px 0; color: #64748B;">Amount Paid</td>
+                <td align="right" style="padding: 5px 0; font-weight: 600; color: #0F172A;">${amountText}</td>
+              </tr>` : ''}
+              <tr>
+                <td style="padding: 5px 0; color: #64748B;">PRO Valid Until</td>
+                <td align="right" style="padding: 5px 0; font-weight: 700; color: #059669;">${escapeHtml(validUntilLabel)}</td>
+              </tr>
+              ${paymentId ? `
+              <tr>
+                <td style="padding: 5px 0; color: #64748B;">Razorpay Payment ID</td>
+                <td align="right" style="padding: 5px 0; font-family: monospace; font-size: 12.5px; color: #475569;">${escapeHtml(paymentId)}</td>
+              </tr>` : ''}
+            </table>
           </td>
         </tr>
       </table>
     `,
-    ctaLabel: 'Start Practicing',
+    ctaLabel: 'Start Practicing →',
     ctaUrl: 'https://www.upscgpt.in/prelims/pyq',
+    ctaBg: '#0F172A',
   });
 }
 
 /**
- * Lifecycle & Checkout Recovery Email Template
+ * Lifecycle, Streak & Digest Email Template
  */
-export function getLifecycleEmailHtml({ recipientName, title, bodyHtml, ctaLabel, ctaUrl, unsubscribeUrl }) {
+export function getLifecycleEmailHtml({
+  recipientName,
+  eyebrow = 'Account',
+  urgent = false,
+  title,
+  bodyHtml,
+  ctaLabel,
+  ctaUrl,
+  unsubscribeUrl,
+}) {
   return renderEmailLayout({
     preheader: title || 'UPSCGPT Update',
-    eyebrow: 'Account',
+    eyebrow,
+    badgeBg: urgent ? '#FFF7ED' : '#EEF2FF',
+    badgeBorder: urgent ? '#FED7AA' : '#C7D2FE',
+    badgeColor: urgent ? '#EA580C' : '#4F46E5',
+    strip: urgent
+      ? 'linear-gradient(90deg, #F97316 0%, #FB923C 55%, #4F46E5 100%)'
+      : 'linear-gradient(90deg, #0F172A 0%, #4F46E5 55%, #3B82F6 100%)',
     title: title || '',
     bodyHtml: `
-      <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #334155;">
+      <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #475569;">
         Hi ${escapeHtml(recipientName || 'Aspirant')},
       </p>
       ${bodyHtml}
     `,
     ctaLabel,
     ctaUrl,
+    ctaBg: urgent ? '#F97316' : '#0F172A',
     unsubscribeUrl,
   });
 }

@@ -218,6 +218,8 @@ export async function POST(request) {
           recipientName: updatedUser.name || 'Aspirant',
           planName: plan.name,
           validUntilLabel: formattedDate,
+          amountPaise,
+          paymentId: razorpay_payment_id,
         }),
       }).catch((err) => console.error('[Payment] Confirmation email dispatch error:', err));
     }
