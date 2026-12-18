@@ -21,8 +21,8 @@ export function getMonthPartitionMeta(year: number, month: number) {
 
   return {
     partName: `event_raw_${ny}_${mm}`,
-    fromIso: `${ny}-${mm}-01T00:00:00+05:30`,
-    toIso: `${ay}-${am}-01T00:00:00+05:30`,
+    fromIso: `${ny}-${mm}-01T00:00:00Z`,
+    toIso: `${ay}-${am}-01T00:00:00Z`,
   };
 }
 

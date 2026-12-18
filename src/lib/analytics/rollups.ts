@@ -464,7 +464,7 @@ export async function rebuildDailyRollups(db: any, istDateStr: string) {
       SELECT DISTINCT aa."attemptId", a."userId"
       FROM "AttemptAnswer" aa
       JOIN "Attempt" a ON a.id = aa."attemptId"
-      WHERE aa."createdAt" >= $2 AND aa."createdAt" < $3
+      WHERE aa."answeredAt" >= $2 AND aa."answeredAt" < $3
     )
     INSERT INTO funnel_daily (
       date, source,

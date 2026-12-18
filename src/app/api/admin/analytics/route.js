@@ -276,7 +276,7 @@ export async function GET(req) {
             qs."pCorrect"
           FROM "AttemptAnswer" aa
           JOIN "QuestionStats" qs ON qs."sourceType" = aa."sourceType" AND qs."sourceId" = aa."sourceId"
-          WHERE aa."createdAt" >= ${sinceDate}
+          WHERE aa."answeredAt" >= ${sinceDate}
             AND aa."isCorrect" = false
             AND qs."medianSec" > 0
             AND aa."timeSpentSec" > (qs."medianSec" * 2)
