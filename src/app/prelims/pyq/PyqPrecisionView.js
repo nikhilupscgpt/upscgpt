@@ -10,6 +10,7 @@ import {
   ArrowLeft 
 } from 'lucide-react';
 import SyllabusNodeBridge from '@/components/SyllabusNodeBridge';
+import FreeSignupPromptCard from '@/components/FreeSignupPromptCard';
 import SafeHtml from './SafeHtml';
 import './pyq-ui.css';
 
@@ -353,6 +354,16 @@ export default function PyqPrecisionView({ question: q }) {
               <strong>References:</strong> {analysis.references}
             </div>
           )}
+
+          <div style={{ marginTop: '18px' }}>
+            <FreeSignupPromptCard
+              triggerSource="pyq_precision_practice_cta"
+              title={`Practice more ${theme.topic || theme.subject || 'UPSC Prelims'} PYQs & save your notes`}
+              subtitle="Sign in free to save personal notes, bookmark tough PYQs, and track your topic accuracy."
+              ctaHref={`/prelims/pyq?subject=${encodeURIComponent(theme.subject || 'ALL')}&topic=${encodeURIComponent(theme.topic || 'ALL')}`}
+              ctaLabel={`Practice ${theme.topic || 'Topic'}`}
+            />
+          </div>
 
         </div>
 

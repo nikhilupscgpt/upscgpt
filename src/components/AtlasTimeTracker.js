@@ -1,8 +1,10 @@
 "use client"
 import { useState, useEffect } from 'react'
 import { useSession, signIn } from 'next-auth/react'
+import { track } from '@/lib/analytics/client'
 
-const FREE_LIMIT = 5 * 60 // 300 seconds (5 minutes)
+const GUEST_LIMIT = 3 * 60 // 3 minutes free guest preview
+const FREE_LIMIT = 15 * 60 // 15 minutes daily for signed-in free accounts
 
 function getTodayString() {
   const d = new Date()
@@ -12,6 +14,7 @@ function getTodayString() {
 export default function AtlasTimeTracker() {
   const { data: session, status } = useSession()
   const isPremium = session?.user?.tier === 'PRO' || session?.user?.role === 'ADMIN'
+  const activeLimit = session?.user ? FREE_LIMIT : GUEST_LIMIT
   const [usedSeconds, setUsedSeconds] = useState(0)
   const [exhausted, setExhausted] = useState(false)
   const [initialized, setInitialized] = useState(false)
@@ -42,7 +45,7 @@ export default function AtlasTimeTracker() {
       }
       
       setUsedSeconds(currentUsage)
-      setExhausted(currentUsage >= FREE_LIMIT)
+      setExhausted(currentUsage >= activeLimit)
       setInitialized(true)
     }
     
@@ -53,7 +56,7 @@ export default function AtlasTimeTracker() {
       setUsedSeconds(prev => {
         const next = prev + 1
         localStorage.setItem('atlas_usage_seconds', next.toString())
-        if (next >= FREE_LIMIT) {
+        if (next >= activeLimit) {
           setExhausted(true)
         }
         return next
@@ -61,7 +64,7 @@ export default function AtlasTimeTracker() {
     }, 1000)
 
     return () => clearInterval(interval)
-  }, [status, isPremium, exhausted])
+  }, [status, isPremium, exhausted, activeLimit])
 
   if (status === 'loading' || isPremium) return null
 
@@ -73,19 +76,32 @@ export default function AtlasTimeTracker() {
         alignItems: 'center', justifyContent: 'center', color: 'white', fontFamily: "'Outfit', sans-serif"
       }}>
         <div style={{ fontSize: '4rem', marginBottom: '20px' }}>⏳</div>
-        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, margin: '0 0 10px', textAlign: 'center' }}>Daily Map Limit Reached</h2>
-        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '400px', textAlign: 'center', margin: '0 0 30px', lineHeight: 1.5 }}>
-          Your free daily allowance of 5 minutes mapped time has expired. Please upgrade to <span style={{ color: '#f59e0b', fontWeight: 800 }}>PRO</span> for unlimited Atlas access.
+        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, margin: '0 0 10px', textAlign: 'center' }}>
+          {session ? 'Daily Map Limit Reached' : 'Free Preview Ended — Sign In for 15 Min/Day'}
+        </h2>
+        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '440px', textAlign: 'center', margin: '0 0 30px', lineHeight: 1.5 }}>
+          {session ? (
+            <>Your free daily allowance of 15 minutes mapped time has expired. Upgrade to <span style={{ color: '#f59e0b', fontWeight: 800 }}>PRO</span> for unlimited Atlas access.</>
+          ) : (
+            <>Sign in free with Google to get <span style={{ color: '#38bdf8', fontWeight: 800 }}>15 minutes/day</span> on the Atlas and save Places in News, or upgrade to <span style={{ color: '#f59e0b', fontWeight: 800 }}>PRO</span>.</>
+          )}
         </p>
         
-        <div style={{ display: 'flex', gap: '12px' }}>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
           {!session && (
-            <button onClick={() => signIn('google')} style={{
-              padding: '12px 28px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)',
-              background: 'rgba(255,255,255,0.1)', color: 'white', 
+            <button onClick={() => {
+              track('auth_gate_open', {
+                triggerSource: 'atlas_time_gate',
+                callbackPath: typeof window !== 'undefined' ? window.location.pathname : '/atlas',
+              });
+              track('auth_method_select', { method: 'google' });
+              signIn('google');
+            }} style={{
+              padding: '12px 28px', borderRadius: '12px', border: '1px solid rgba(59,130,246,0.4)',
+              background: '#2563eb', color: 'white', 
               fontWeight: 700, fontSize: '1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px'
             }}>
-              Sign In
+              Continue with Google (Free)
             </button>
           )}
           <button style={{
@@ -101,7 +117,7 @@ export default function AtlasTimeTracker() {
 
   // Timer HUD
   if (!initialized) return null
-  const remaining = Math.max(0, FREE_LIMIT - usedSeconds)
+  const remaining = Math.max(0, activeLimit - usedSeconds)
   
   return (
     <div style={{

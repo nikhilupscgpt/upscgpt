@@ -18,6 +18,7 @@ import {
   stripHtml,
 } from '@/lib/seo';
 import FacultyByline from '@/components/FacultyByline';
+import FreeSignupPromptCard from '@/components/FreeSignupPromptCard';
 import { buildAuthorPersonRef } from '@/lib/authorEntity';
 
 // 24-hour ISR Cache: Ensures search crawlers consume 0 DB/server compute after initial cache
@@ -617,6 +618,14 @@ export default async function NodeDetailPage({ params }) {
                 </Link>
               </div>
             </div>
+
+            <FreeSignupPromptCard
+              compact
+              triggerSource="node_seo_sidebar_cta"
+              title={`Save "${node.title}" & practice linked PYQs`}
+              subtitle="Bookmark notes, highlight key facts, and test yourself on topic-wise PYQs for free."
+              ctaHref={`/mains/node/${node.slug}`}
+            />
 
             {relatedNodes.length > 0 && (
               <div className="sidebar-card">
