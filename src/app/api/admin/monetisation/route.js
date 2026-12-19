@@ -8,6 +8,7 @@ import {
   computeValidUntilForPlan,
   DEFAULT_MONETISATION_CONFIG,
 } from '@/lib/monetisation';
+import { sendProPassActivatedEmail } from '@/lib/comms';
 
 async function requireAdmin() {
   const session = await getServerSession(authOptions);
@@ -220,8 +221,18 @@ export async function POST(request) {
       },
     });
 
+    const emailRes = await sendProPassActivatedEmail({
+      user: updated,
+      planName: plan?.name || 'UPSCGPT PRO Pass',
+      validUntil,
+    }).catch((err) => {
+      console.warn('[Admin Monetisation] PRO pass email failed:', err?.message);
+      return { success: false };
+    });
+
     return NextResponse.json({
       success: true,
+      emailSent: Boolean(emailRes?.success && !emailRes?.simulated && !emailRes?.skipped),
       message: `Granted ${plan?.name || 'PRO Pass'} to ${targetUser.email} until ${validUntil.toLocaleDateString('en-IN')}.`,
       user: updated,
     });

@@ -10,6 +10,7 @@ async function checkAdmin() {
 }
 
 import { adminUserSchema } from "@/lib/validations"
+import { sendProPassActivatedEmail } from "@/lib/comms"
 
 export async function PATCH(req, { params }) {
   const session = await getServerSession(authOptions)
@@ -47,6 +48,20 @@ export async function PATCH(req, { params }) {
       where: { id },
       data: updateData
     })
+
+    const upgradedToPro = user.tier === 'PRO' && existingUser?.tier !== 'PRO';
+    const extendedWhilePro =
+      user.tier === 'PRO' &&
+      updateData.validUntil !== undefined &&
+      String(existingUser?.validUntil || '') !== String(user.validUntil || '');
+
+    if ((upgradedToPro || extendedWhilePro) && user.email) {
+      await sendProPassActivatedEmail({
+        user,
+        planName: 'UPSCGPT PRO Pass',
+        validUntil: user.validUntil,
+      }).catch((err) => console.warn('[Admin User PATCH] PRO email failed:', err?.message));
+    }
 
     // Audit the action (non-blocking)
     try {

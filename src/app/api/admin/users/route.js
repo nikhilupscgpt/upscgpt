@@ -11,6 +11,7 @@ async function checkAdmin() {
 }
 
 import { runWithRetry } from '@/lib/db-retry'
+import { sendProPassActivatedEmail } from '@/lib/comms'
 
 export async function GET() {
   if (!await checkAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -79,9 +80,11 @@ export async function POST(req) {
     
     // Upsert by username or email if user already exists, otherwise create
     let user;
+    let wasAlreadyPro = false;
     if (username) {
       const existingByUsername = await prisma.user.findUnique({ where: { username } });
       if (existingByUsername) {
+        wasAlreadyPro = existingByUsername.tier === 'PRO';
         user = await prisma.user.update({
           where: { id: existingByUsername.id },
           data: {
@@ -97,6 +100,7 @@ export async function POST(req) {
     if (!user && email) {
       const existingByEmail = await prisma.user.findUnique({ where: { email } });
       if (existingByEmail) {
+        wasAlreadyPro = existingByEmail.tier === 'PRO';
         user = await prisma.user.update({
           where: { id: existingByEmail.id },
           data: {
@@ -120,6 +124,14 @@ export async function POST(req) {
           password: hashedPassword
         }
       })
+    }
+
+    if (!wasAlreadyPro && user?.tier === 'PRO' && user?.email) {
+      await sendProPassActivatedEmail({
+        user,
+        planName: 'UPSCGPT PRO Pass',
+        validUntil: user.validUntil,
+      }).catch((err) => console.warn('[Admin Users POST] PRO email failed:', err?.message));
     }
 
     // Audit the action (non-blocking)

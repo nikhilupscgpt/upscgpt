@@ -444,6 +444,9 @@ export function getPaymentConfirmationEmailHtml({
   validUntilLabel,
   amountPaise = null,
   paymentId = '',
+  eyebrow = 'Payment Receipt',
+  title = 'Payment confirmed. Welcome to PRO!',
+  summaryHeading = 'Pass &amp; Billing Summary',
 }) {
   const amountText =
     typeof amountPaise === 'number' && amountPaise > 0
@@ -451,24 +454,24 @@ export function getPaymentConfirmationEmailHtml({
       : null;
 
   return renderEmailLayout({
-    preheader: `Your ${planName} is active until ${validUntilLabel}.`,
-    eyebrow: 'Payment Receipt',
+    preheader: `Your ${planName} is active (${validUntilLabel}).`,
+    eyebrow,
     badgeBg: '#ECFDF5',
     badgeBorder: '#A7F3D0',
     badgeColor: '#059669',
     strip: 'linear-gradient(90deg, #059669 0%, #3B82F6 60%, #4F46E5 100%)',
-    title: 'Payment confirmed. Welcome to PRO!',
+    title,
     bodyHtml: `
       <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #475569;">
         Hi ${escapeHtml(recipientName || 'Aspirant')},
       </p>
       <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #475569;">
-        Thank you for upgrading to <strong style="color: #0F172A;">UPSCGPT PRO</strong>. Your pass is now active with full access to 16 years of PYQs, Prelims Mock Simulator, and the Interactive Atlas.
+        Your <strong style="color: #0F172A;">UPSCGPT PRO</strong> access is now active with full access to 16 years of PYQs, Prelims Mock Simulator, and the Interactive Atlas.
       </p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;">
         <tr>
           <td style="padding: 12px 18px; border-bottom: 1px solid #E2E8F0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B;">
-            Pass &amp; Billing Summary
+            ${summaryHeading}
           </td>
         </tr>
         <tr>
@@ -500,6 +503,47 @@ export function getPaymentConfirmationEmailHtml({
     ctaLabel: 'Start Practicing →',
     ctaUrl: 'https://www.upscgpt.in/prelims/pyq',
     ctaBg: '#0F172A',
+  });
+}
+
+/**
+ * Send transactional PRO activation email when an admin grants a pass or upgrades a user to PRO.
+ */
+export async function sendProPassActivatedEmail({
+  user,
+  planName = 'UPSCGPT PRO Pass',
+  validUntil = null,
+}) {
+  if (!user?.email) return { skipped: true, reason: 'no_email' };
+
+  const validDate = validUntil ? new Date(validUntil) : null;
+  const validUntilLabel =
+    validDate && !Number.isNaN(validDate.getTime())
+      ? validDate.toLocaleDateString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : 'Active (Unlimited)';
+
+  const html = getPaymentConfirmationEmailHtml({
+    recipientName: user.name || user.username || 'Aspirant',
+    planName,
+    validUntilLabel,
+    eyebrow: 'PRO Access Activated',
+    title: 'Your UPSCGPT PRO Pass is active!',
+    summaryHeading: 'Pass Details',
+  });
+
+  return sendEmail({
+    to: user.email,
+    subject: `Your ${planName} is now active on UPSCGPT`,
+    html,
+    text: `Hi ${user.name || 'Aspirant'},\n\nYour ${planName} is now active on UPSCGPT (Valid Until: ${validUntilLabel}).\n\nStart practicing: https://www.upscgpt.in/prelims/pyq`,
+    purpose: 'transactional',
+    template: 'admin_pro_pass_activated',
+    userId: user.id,
   });
 }
 
