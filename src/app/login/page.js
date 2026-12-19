@@ -9,6 +9,8 @@ import { track } from '@/lib/analytics/client'
 export default function StudentLogin() {
   const [email, setEmail] = useState("")
   const [otp, setOtp] = useState("")
+  const [password, setPassword] = useState("")
+  const [usePassword, setUsePassword] = useState(false)
   const [step, setStep] = useState(1) // 1: Email, 2: OTP
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -87,6 +89,29 @@ export default function StudentLogin() {
     }
   }
 
+  const handlePasswordLogin = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+    track('auth_method_select', { method: 'password' })
+    const targetUrl = getCallbackUrl()
+    const result = await signIn('credentials', {
+      username: email.trim(),
+      password,
+      redirect: false,
+      callbackUrl: targetUrl
+    })
+
+    if (result?.ok) {
+      track('login_complete', { method: 'password' })
+      window.location.href = targetUrl
+    } else {
+      track('auth_failed', { method: 'password', errorCode: 'invalid_credentials' })
+      setError("Invalid email/username or password")
+      setLoading(false)
+    }
+  }
+
   return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -120,7 +145,58 @@ export default function StudentLogin() {
 
         {/* Auth Forms */}
         <div style={{ marginBottom: '32px' }}>
-          {step === 1 ? (
+          {usePassword ? (
+            <form onSubmit={handlePasswordLogin}>
+              <div style={{ position: 'relative', marginBottom: '14px' }}>
+                <Mail size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+                <input
+                  type="text"
+                  placeholder="Email or username"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  style={{
+                    width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px',
+                    background: 'var(--bg-input)', border: '1px solid var(--border-color)',
+                    color: 'var(--text-primary)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s'
+                  }}
+                />
+              </div>
+              <div style={{ position: 'relative', marginBottom: '20px' }}>
+                <Key size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+                <input
+                  type="password"
+                  placeholder="Password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{
+                    width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px',
+                    background: 'var(--bg-input)', border: '1px solid var(--border-color)',
+                    color: 'var(--text-primary)', fontSize: '1rem', outline: 'none', transition: 'border-color 0.2s'
+                  }}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: '100%', padding: '16px', borderRadius: '16px', border: 'none',
+                  background: 'linear-gradient(135deg, #38bdf8, #8b5cf6)', color: 'white',
+                  fontWeight: 800, fontSize: '1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
+                }}
+              >
+                {loading ? 'Signing in...' : 'Sign In'} <ArrowRight size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => { setUsePassword(false); setError(null) }}
+                style={{ background: 'none', border: 'none', color: '#64748b', marginTop: '14px', cursor: 'pointer', fontSize: '0.8rem' }}
+              >
+                Sign in with Email OTP instead
+              </button>
+            </form>
+          ) : step === 1 ? (
             <form onSubmit={handleRequestOtp}>
               <div style={{ position: 'relative', marginBottom: '20px' }}>
                 <Mail size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
@@ -147,6 +223,13 @@ export default function StudentLogin() {
                 }}
               >
                 {loading ? 'Processing...' : 'Send Login OTP'} <ArrowRight size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => { setUsePassword(true); setError(null) }}
+                style={{ background: 'none', border: 'none', color: '#64748b', marginTop: '14px', cursor: 'pointer', fontSize: '0.8rem' }}
+              >
+                Sign in with password
               </button>
             </form>
           ) : (
