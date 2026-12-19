@@ -92,6 +92,7 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
   const [health, setHealth] = useState(null);
   const [runningRollup, setRunningRollup] = useState(false);
   const [funnelData, setFunnelData] = useState(null);
+  const [intentFilter, setIntentFilter] = useState('all'); // 'all' | 'paywall'
   const [timelineQuery, setTimelineQuery] = useState('');
   const [timelineData, setTimelineData] = useState(null);
   const [timelineBusy, setTimelineBusy] = useState(false);
@@ -136,9 +137,8 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
     }
   }, []);
 
-  async function searchUserTimeline(e) {
-    e.preventDefault();
-    const q = timelineQuery.trim();
+  async function fetchUserTimeline(rawQuery) {
+    const q = (rawQuery || '').trim();
     if (!q) return;
     setTimelineBusy(true);
     try {
@@ -152,6 +152,18 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
     } finally {
       setTimelineBusy(false);
     }
+  }
+
+  function searchUserTimeline(e) {
+    e.preventDefault();
+    fetchUserTimeline(timelineQuery);
+  }
+
+  function inspectActorInTimeline(q) {
+    if (!q) return;
+    setTimelineQuery(q);
+    setActiveTab('timeline');
+    fetchUserTimeline(q);
   }
 
   async function runRollupNow() {
@@ -1234,6 +1246,125 @@ export default function AnalyticsDashboardClient({ adminEmail }) {
                     </tbody>
                   </table>
                 </div>
+              </div>
+            </section>
+
+            {/* Who Hit the Paywall & High-Intent Visitors */}
+            <section className="ad-card ad-panel">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+                <div>
+                  <h3 className="ad-panel-title" style={{ marginBottom: 2 }}>
+                    Who Hit the Paywall &amp; High-Intent Visitors (Last 30 Days)
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 12, color: '#94A3B8' }}>
+                    Stitched across logged-in users and anonymous visitors. Click &ldquo;View Timeline&rdquo; to inspect their exact journey.
+                  </p>
+                </div>
+                <div className="ad-btn-group">
+                  <button
+                    type="button"
+                    className={`ad-btn ${intentFilter === 'all' ? 'ad-btn-primary' : 'ad-btn-ghost'}`}
+                    onClick={() => setIntentFilter('all')}
+                  >
+                    All High-Intent ({(funnelData?.highIntentActors || []).length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`ad-btn ${intentFilter === 'paywall' ? 'ad-btn-primary' : 'ad-btn-ghost'}`}
+                    onClick={() => setIntentFilter('paywall')}
+                  >
+                    Paywall Hits Only ({(funnelData?.highIntentActors || []).filter((a) => a.paywallHits > 0).length})
+                  </button>
+                </div>
+              </div>
+              <div className="ad-table-wrap">
+                <table className="ad-table">
+                  <thead>
+                    <tr>
+                      <th>User / Visitor</th>
+                      <th>Tier</th>
+                      <th>Paywall / Intent</th>
+                      <th>Feature &amp; Module</th>
+                      <th>Source / Landing</th>
+                      <th>Last Activity</th>
+                      <th className="num">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(funnelData?.highIntentActors || [])
+                      .filter((a) => intentFilter === 'all' || a.paywallHits > 0)
+                      .map((a) => {
+                        const lookupKey = a.userEmail || a.userId || a.anonId;
+                        const tierLabel = a.userTier || (a.userId ? 'FREE' : 'GUEST');
+                        const badges = [];
+                        if (a.paywallHits > 0) badges.push(`${a.paywallHits}x Paywall`);
+                        if (a.ctaClicks > 0) badges.push(`${a.ctaClicks}x CTA`);
+                        if (a.pricingViews > 0) badges.push(`${a.pricingViews}x Pricing`);
+                        if (a.planSelects > 0) badges.push(`${a.planSelects}x Plan`);
+                        if (a.checkoutStarts > 0) badges.push(`${a.checkoutStarts}x Checkout`);
+                        if (a.paidEvents > 0) badges.push('Paid');
+                        return (
+                          <tr key={a.actorKey}>
+                            <td>
+                              {a.userEmail ? (
+                                <div>
+                                  <div style={{ fontWeight: 600 }}>{a.userName || 'Aspirant'}</div>
+                                  <div className="mono" style={{ fontSize: 11, color: '#94A3B8' }}>{a.userEmail}</div>
+                                </div>
+                              ) : (
+                                <div>
+                                  <div style={{ fontWeight: 500, color: '#CBD5E1' }}>Guest Visitor</div>
+                                  <div className="mono" style={{ fontSize: 11, color: '#64748B' }}>
+                                    {a.anonId ? `${a.anonId.slice(0, 14)}…` : a.actorKey}
+                                  </div>
+                                </div>
+                              )}
+                            </td>
+                            <td>
+                              <span className="ad-badge">{tierLabel}</span>
+                            </td>
+                            <td>
+                              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                                {badges.map((b) => (
+                                  <span key={b} className="ad-badge" style={{ fontSize: 11 }}>{b}</span>
+                                ))}
+                              </div>
+                            </td>
+                            <td className="mono" style={{ fontSize: 11.5 }}>
+                              {[...(a.features || []), ...(a.modules || [])].join(', ') || '—'}
+                            </td>
+                            <td style={{ fontSize: 12 }}>
+                              <div>{a.source || 'direct'}</div>
+                              {a.landingPath && (
+                                <div className="mono" style={{ fontSize: 11, color: '#94A3B8', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  {a.landingPath}
+                                </div>
+                              )}
+                            </td>
+                            <td style={{ fontSize: 12, whiteSpace: 'nowrap' }}>
+                              {a.lastIntentAt ? new Date(a.lastIntentAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short' }) : '—'}
+                            </td>
+                            <td className="num">
+                              <button
+                                type="button"
+                                className="ad-btn ad-btn-ghost"
+                                onClick={() => inspectActorInTimeline(lookupKey)}
+                              >
+                                View Timeline &rarr;
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    {(funnelData?.highIntentActors || []).filter((a) => intentFilter === 'all' || a.paywallHits > 0).length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="ad-empty-cell">
+                          No matching paywall or high-intent visitors in the last 30 days.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </section>
           </div>

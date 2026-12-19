@@ -17,7 +17,7 @@ export async function GET(req) {
     const source = searchParams.get('source') || 'ALL';
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
-    const [funnelRows, dropoffRows, authBreakdown, paywallTriggers, recentFailures] =
+    const [funnelRows, dropoffRows, authBreakdown, paywallTriggers, recentFailures, highIntentActors] =
       await Promise.all([
         source === 'ALL'
           ? prisma.$queryRaw`
@@ -99,6 +99,47 @@ export async function GET(req) {
             take: 15,
           })
           .catch(() => []),
+        prisma.$queryRaw`
+          WITH stitched AS (
+            SELECT
+              COALESCE(e.user_id, ap."userId", e.anon_id) AS actor_key,
+              COALESCE(e.user_id, ap."userId") AS resolved_user_id,
+              e.anon_id,
+              e.name,
+              e.props,
+              e.created_at,
+              COALESCE(NULLIF(ap."utmSource", ''), 'direct') AS ap_source,
+              ap."landingPath" AS ap_landing
+            FROM event_raw e
+            LEFT JOIN "AnonProfile" ap ON ap."anonId" = e.anon_id
+            WHERE e.created_at >= ${since}
+              AND e.name IN ('paywall_hit', 'pricing_view', 'plan_select', 'checkout_start', 'upgrade_cta_click', 'payment_succeeded')
+          )
+          SELECT
+            s.actor_key AS "actorKey",
+            MAX(s.resolved_user_id) AS "userId",
+            MAX(s.anon_id) AS "anonId",
+            MAX(u.name) AS "userName",
+            MAX(u.email) AS "userEmail",
+            MAX(u.tier) AS "userTier",
+            MAX(COALESCE(NULLIF(u."firstTouchSource", ''), s.ap_source)) AS source,
+            MAX(COALESCE(NULLIF(u."firstTouchLanding", ''), s.ap_landing)) AS "landingPath",
+            COUNT(*) FILTER (WHERE s.name = 'paywall_hit')::int AS "paywallHits",
+            COUNT(*) FILTER (WHERE s.name = 'pricing_view')::int AS "pricingViews",
+            COUNT(*) FILTER (WHERE s.name = 'plan_select')::int AS "planSelects",
+            COUNT(*) FILTER (WHERE s.name = 'checkout_start')::int AS "checkoutStarts",
+            COUNT(*) FILTER (WHERE s.name = 'upgrade_cta_click')::int AS "ctaClicks",
+            COUNT(*) FILTER (WHERE s.name = 'payment_succeeded')::int AS "paidEvents",
+            ARRAY_REMOVE(ARRAY_AGG(DISTINCT NULLIF(COALESCE(s.props->>'feature', s.props->>'plan', s.props->>'placement'), '')), NULL) AS features,
+            ARRAY_REMOVE(ARRAY_AGG(DISTINCT NULLIF(s.props->>'module', '')), NULL) AS modules,
+            MAX(s.created_at) AS "lastIntentAt"
+          FROM stitched s
+          LEFT JOIN "User" u ON u.id = s.resolved_user_id
+          WHERE s.actor_key IS NOT NULL
+          GROUP BY s.actor_key
+          ORDER BY (COUNT(*) FILTER (WHERE s.name = 'paywall_hit') > 0) DESC, MAX(s.created_at) DESC
+          LIMIT 50
+        `.catch(() => []),
       ]);
 
     return NextResponse.json({
@@ -113,6 +154,11 @@ export async function GET(req) {
         revenuePaise: Number(t._sum?.amountPaise || 0),
       })),
       recentFailures: recentFailures || [],
+      highIntentActors: (highIntentActors || []).map((a) => ({
+        ...a,
+        features: Array.isArray(a.features) ? a.features : [],
+        modules: Array.isArray(a.modules) ? a.modules : [],
+      })),
     });
   } catch (err) {
     return NextResponse.json(
