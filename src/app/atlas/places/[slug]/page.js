@@ -155,7 +155,16 @@ export default async function AtlasPlaceDetailPage({ params }) {
       url: canonicalUrl,
       mainEntityOfPage: canonicalUrl,
       ...(place.date ? { datePublished: place.date } : {}),
-      ...(place.updatedAt ? { dateModified: place.updatedAt.toISOString() } : {}),
+      ...(place.updatedAt
+        ? {
+            dateModified:
+              typeof place.updatedAt === 'string'
+                ? place.updatedAt
+                : place.updatedAt instanceof Date
+                  ? place.updatedAt.toISOString()
+                  : new Date(place.updatedAt).toISOString(),
+          }
+        : {}),
       author: authorRef,
       reviewedBy: authorRef,
       publisher: {
