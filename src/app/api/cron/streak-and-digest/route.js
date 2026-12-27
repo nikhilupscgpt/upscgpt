@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { sendEmail, getLifecycleEmailHtml } from '@/lib/comms';
 import { canSendLifecycleMessage, signUnsubscribeToken } from '@/lib/analytics/marketing';
 import { computeUserStreaks } from '@/lib/analytics/streaks';
+import { sendWeeklyAtlasDigest } from '@/lib/weeklyAtlasDigest';
 
 const APP_BASE_URL = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'https://www.upscgpt.in';
 const MILESTONES = new Set([3, 7, 14, 30, 50, 100]);
@@ -141,58 +142,9 @@ export async function GET(req) {
     }
 
     if (mode === 'digest' || mode === 'all') {
-      const since7d = new Date(now.getTime() - 7 * 86400_000);
-      const recentPlaces = await prisma.placeInNews.findMany({
-        where: { createdAt: { gte: since7d } },
-        orderBy: { createdAt: 'desc' },
-        take: 8,
-        select: { slug: true, place: true, subject: true, placeType: true },
-      });
-      summary.atlasDigestPlaces = recentPlaces.length;
-
-      if (recentPlaces.length > 0) {
-        const weekKey = `${now.getUTCFullYear()}-W${String(Math.ceil((now.getTime() - new Date(now.getUTCFullYear(), 0, 1).getTime()) / (7 * 86400_000))).padStart(2, '0')}`;
-        const listHtml = recentPlaces
-          .map(
-            (p) =>
-              `&bull; <a href="${APP_BASE_URL}/atlas/places/${encodeURIComponent(p.slug)}" style="color: #0F172A; font-weight: 600; text-decoration: underline;">${escapeHtml(p.place)}</a> <span style="color: #64748B;">(${escapeHtml(p.placeType || p.subject)})</span>`
-          )
-          .join('<br>');
-
-        const users = await prisma.user.findMany({
-          where: { email: { not: null }, marketingOptOut: false },
-          select: { id: true, name: true, email: true, marketingOptOut: true },
-          take: 200,
-        });
-
-        for (const u of users) {
-          const res = await sendDedupLifecycleEmail({
-            user: u,
-            flow: 'weekly_atlas_digest',
-            cycleKey: weekKey,
-            subject: `This Week on the Atlas: ${recentPlaces.length} New Places in News`,
-            eyebrow: 'Weekly Atlas Digest',
-            urgent: false,
-            title: `${recentPlaces.length} New Places in News This Week`,
-            bodyHtml: `
-              <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: #475569;">
-                Here are the high-yield mapping entries added to the UPSCGPT Atlas over the last 7 days:
-              </p>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;">
-                <tr>
-                  <td style="padding: 16px 20px; font-size: 14px; line-height: 1.85; color: #334155;">
-                    ${listHtml}
-                  </td>
-                </tr>
-              </table>
-            `,
-            ctaLabel: 'Explore Interactive Atlas →',
-            ctaUrl: `${APP_BASE_URL}/atlas`,
-            text: `${recentPlaces.length} new Places in News added this week on UPSCGPT Atlas: ${APP_BASE_URL}/atlas`,
-          });
-          if (res === 'sent') summary.atlasDigestSent++;
-        }
-      }
+      const digestRes = await sendWeeklyAtlasDigest({ now });
+      summary.atlasDigestPlaces = digestRes.atlasDigestPlaces;
+      summary.atlasDigestSent = digestRes.atlasDigestSent;
     }
 
     return NextResponse.json({ success: true, mode, summary });

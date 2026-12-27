@@ -31,6 +31,9 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
+  const [digestStatus, setDigestStatus] = useState(null);
+  const [sendingDigest, setSendingDigest] = useState(false);
+  const [forceDigest, setForceDigest] = useState(false);
 
   // Composer Form
   const [recipientType, setRecipientType] = useState(prefillEmail ? 'CUSTOM' : 'ALL');
@@ -51,10 +54,17 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
   const fetchCommsData = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/admin/comms/send');
+      const [res, digestRes] = await Promise.all([
+        fetch('/api/admin/comms/send'),
+        fetch('/api/admin/comms/digest'),
+      ]);
       const json = await res.json();
       if (res.ok) {
         setData(json);
+      }
+      if (digestRes.ok) {
+        const digestJson = await digestRes.json();
+        setDigestStatus(digestJson);
       }
     } catch (err) {
       console.error('Failed to load comms data:', err);
@@ -62,6 +72,45 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
       setLoading(false);
     }
   }, []);
+
+  const handleSendDigest = async () => {
+    const placesCount = digestStatus?.recentPlacesCount ?? 0;
+    if (placesCount === 0) {
+      alert('No new Places in News were added in the last 7 days.');
+      return;
+    }
+    const modeNote = forceDigest
+      ? `Force re-send to up to ${digestStatus?.eligibleUsers ?? 0} opted-in users (ignores this week's dedup)?`
+      : `Send Weekly Mapping Digest (${placesCount} places) to opted-in users who haven't received ${digestStatus?.weekKey} yet?`;
+    if (!window.confirm(modeNote)) return;
+
+    try {
+      setSendingDigest(true);
+      setStatusMessage(null);
+      const res = await fetch('/api/admin/comms/digest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ force: forceDigest }),
+      });
+      const result = await res.json();
+      if (res.ok) {
+        setStatusMessage({
+          type: 'success',
+          text: `Weekly Mapping Digest (${result.weekKey}): ${result.atlasDigestSent} sent, ${result.alreadySentCount} already sent, ${result.failedCount} failed (${result.atlasDigestPlaces} places included).`,
+        });
+        fetchCommsData();
+      } else {
+        setStatusMessage({
+          type: 'error',
+          text: `Digest send failed: ${result.error || 'Unknown error'}`,
+        });
+      }
+    } catch (err) {
+      setStatusMessage({ type: 'error', text: err.message });
+    } finally {
+      setSendingDigest(false);
+    }
+  };
 
   useEffect(() => {
     fetchCommsData();
@@ -238,6 +287,85 @@ export default function CommsAdminClient({ prefillEmail = '', onClearPrefill = n
           </button>
         </div>
       )}
+
+      {/* Manual Weekly Mapping / Atlas Digest Trigger */}
+      <div style={{
+        padding: '16px 22px',
+        borderRadius: 16,
+        background: '#1e293b',
+        border: '1px solid rgba(99, 102, 241, 0.35)',
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 14,
+      }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <span style={{ fontSize: 15, fontWeight: 800, color: '#ffffff' }}>
+              🗺️ Weekly Mapping &amp; Atlas Digest
+            </span>
+            <span style={{
+              fontSize: 11,
+              fontWeight: 800,
+              padding: '2px 8px',
+              borderRadius: 6,
+              background: (digestStatus?.recentPlacesCount || 0) > 0 ? 'rgba(99, 102, 241, 0.25)' : 'rgba(148, 163, 184, 0.2)',
+              color: (digestStatus?.recentPlacesCount || 0) > 0 ? '#a5b4fc' : '#cbd5e1',
+            }}>
+              {digestStatus ? `${digestStatus.recentPlacesCount} new places (7d)` : 'Loading...'}
+            </span>
+            {digestStatus && (
+              <span style={{
+                fontSize: 11,
+                fontWeight: 800,
+                padding: '2px 8px',
+                borderRadius: 6,
+                background: digestStatus.sentThisWeek > 0 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)',
+                color: digestStatus.sentThisWeek > 0 ? '#6ee7b7' : '#fde047',
+              }}>
+                {digestStatus.weekKey}: {digestStatus.sentThisWeek > 0 ? `${digestStatus.sentThisWeek} sent` : 'Not sent yet'}
+              </span>
+            )}
+          </div>
+          <p style={{ margin: 0, fontSize: 12.5, color: '#cbd5e1' }}>
+            Manually send the Places in News digest to opted-in users ({digestStatus?.eligibleUsers ?? '...'} eligible) whenever you publish mapping updates.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: '#cbd5e1', cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={forceDigest}
+              onChange={(e) => setForceDigest(e.target.checked)}
+            />
+            <span>Force re-send this week</span>
+          </label>
+          <button
+            type="button"
+            onClick={handleSendDigest}
+            disabled={sendingDigest || !digestStatus || digestStatus.recentPlacesCount === 0}
+            style={{
+              background: '#6366f1',
+              border: 'none',
+              color: '#ffffff',
+              padding: '9px 16px',
+              borderRadius: 10,
+              cursor: sendingDigest || !digestStatus || digestStatus.recentPlacesCount === 0 ? 'not-allowed' : 'pointer',
+              opacity: sendingDigest || !digestStatus || digestStatus.recentPlacesCount === 0 ? 0.55 : 1,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 13,
+              fontWeight: 700,
+            }}
+          >
+            <Send size={14} />
+            <span>{sendingDigest ? 'Sending...' : 'Send Digest Now'}</span>
+          </button>
+        </div>
+      </div>
 
       {/* Main Composer & Log Split Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 32 }}>
