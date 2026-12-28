@@ -1502,7 +1502,7 @@ def chrome_pdf(html_path: Path, pdf_path: Path) -> None:
 def build_front_matter(
     chapters: List[Tuple[int, str, List[dict]]],
     ch_pages: Dict[int, Tuple[int, int]],
-    ak_range: Tuple[int, int],
+    ak_range: Optional[Tuple[int, int]],
     total_pages: int,
     yr_counts: Dict[int, int],
     display_title: str = "Indian Economy",
@@ -1634,18 +1634,20 @@ def build_front_matter(
             f'<td class="r toc-pg">{pg_lbl}</td>'
             f"</tr>"
         )
-    ak_lbl = f"{ak_range[0]}" if ak_range[0] == ak_range[1] else f"{ak_range[0]}–{ak_range[1]}"
-    toc_rows.append(
-        f"<tr>"
-        f'<td class="toc-ch">App.</td>'
-        f"<td>Consolidated Answer Key (Ch. 01–{len(chapters):02d})</td>"
-        f'<td class="c">{total_q}</td>'
-        f'<td class="r toc-pg">{ak_lbl}</td>'
-        f"</tr>"
-    )
+    if ak_range is not None:
+        ak_lbl = f"{ak_range[0]}" if ak_range[0] == ak_range[1] else f"{ak_range[0]}–{ak_range[1]}"
+        toc_rows.append(
+            f"<tr>"
+            f'<td class="toc-ch">App.</td>'
+            f"<td>Consolidated Answer Key (Ch. 01–{len(chapters):02d})</td>"
+            f'<td class="c">{total_q}</td>'
+            f'<td class="r toc-pg">{ak_lbl}</td>'
+            f"</tr>"
+        )
+    tot_label = f"Total · {len(chapters)} Chapters + Answer Key" if ak_range is not None else f"Total · {len(chapters)} Chapters"
     toc_rows.append(
         f'<tr class="toc-total">'
-        f'<td colspan="2">Total · {len(chapters)} Chapters + Answer Key</td>'
+        f'<td colspan="2">{tot_label}</td>'
         f'<td class="c">{total_q}</td>'
         f'<td class="r">{total_pages} pp.</td>'
         f"</tr>"
@@ -1846,6 +1848,7 @@ def main() -> None:
     parser.add_argument("--qr-base-url", default="https://www.upscgpt.in", help="Base URL for QR redirects")
     parser.add_argument("--no-back-matter", action="store_true", help="Omit revision tracker & back cover")
     parser.add_argument("--no-watermark", action="store_true", help="Omit diagonal UPSCGPT background watermark")
+    parser.add_argument("--with-answer-key", action="store_true", help="Include Consolidated Answer Key appendix")
     args = parser.parse_args()
 
     subj_key = args.subject
@@ -1946,19 +1949,23 @@ def main() -> None:
         print(f"  Ch. {ch_no:02d} {topic:<44} -> {np:>2} pp (pp. {cur_pg}–{cur_pg + np - 1})")
         cur_pg += np
 
-    ak_html = work_dir / "answer_key.html"
     ak_pdf = work_dir / "answer_key.pdf"
-    ak_html.write_text(render_html_doc("Consolidated Answer Key", build_answer_key(chapters)), encoding="utf-8")
-    chrome_pdf(ak_html, ak_pdf)
-    d_ak = fitz.open(ak_pdf)
-    ak_np = len(d_ak)
-    d_ak.close()
-    ak_range = (cur_pg, cur_pg + ak_np - 1)
+    ak_np = 0
+    ak_range: Optional[Tuple[int, int]] = None
+    if args.with_answer_key:
+        ak_html = work_dir / "answer_key.html"
+        ak_html.write_text(render_html_doc("Consolidated Answer Key", build_answer_key(chapters)), encoding="utf-8")
+        chrome_pdf(ak_html, ak_pdf)
+        d_ak = fitz.open(ak_pdf)
+        ak_np = len(d_ak)
+        d_ak.close()
+        ak_range = (cur_pg, cur_pg + ak_np - 1)
+        cur_pg += ak_np
 
+    pages_before_bm = cur_pg - 1
     bm_pdf = work_dir / "back_matter.pdf"
     bm_np = 0
     if not args.no_back_matter:
-        pages_before_bm = ak_range[1]
         need_spacer = (pages_before_bm % 2 == 0)
         bm_html_str, bm_np = build_back_matter(chapters, display_title, subj_key, slug, qr_base, need_spacer_page=need_spacer)
         bm_html = work_dir / "back_matter.html"
@@ -1968,10 +1975,11 @@ def main() -> None:
         bm_np = len(d_bm)
         d_bm.close()
 
-    total_pages = ak_range[1] + bm_np
-    print(f"  App.   Consolidated Answer Key                      -> {ak_np:>2} pp (pp. {ak_range[0]}–{ak_range[1]})")
+    total_pages = pages_before_bm + bm_np
+    if ak_range is not None:
+        print(f"  App.   Consolidated Answer Key                      -> {ak_np:>2} pp (pp. {ak_range[0]}–{ak_range[1]})")
     if bm_np:
-        print(f"  Back   Revision Tracker + UPSCGPT Back Cover        -> {bm_np:>2} pp (pp. {ak_range[1] + 1}–{total_pages})")
+        print(f"  Back   Revision Tracker + UPSCGPT Back Cover        -> {bm_np:>2} pp (pp. {pages_before_bm + 1}–{total_pages})")
 
     fm_html = work_dir / "front_matter.html"
     fm_pdf = work_dir / "front_matter.pdf"
@@ -2005,11 +2013,12 @@ def main() -> None:
         for _ in range(np):
             page_section.append((f"Ch. {ch_no:02d}: {topic}", footer_brand))
 
-    d_ak = fitz.open(ak_pdf)
-    master.insert_pdf(d_ak)
-    d_ak.close()
-    for _ in range(ak_np):
-        page_section.append(("Appendix: Consolidated Answer Key", footer_brand))
+    if ak_range is not None:
+        d_ak = fitz.open(ak_pdf)
+        master.insert_pdf(d_ak)
+        d_ak.close()
+        for _ in range(ak_np):
+            page_section.append(("Appendix: Consolidated Answer Key", footer_brand))
 
     if bm_np:
         d_bm = fitz.open(bm_pdf)
@@ -2061,9 +2070,10 @@ def main() -> None:
     toc = [[1, "Cover", 1], [1, "Inside Title Page", 2], [1, "Contents & Weightage", 3]]
     for ch_no, topic, _, _ in ch_pdfs:
         toc.append([1, f"Ch. {ch_no:02d}: {topic}", ch_pages[ch_no][0]])
-    toc.append([1, "Appendix: Consolidated Answer Key", ak_range[0]])
+    if ak_range is not None:
+        toc.append([1, "Appendix: Consolidated Answer Key", ak_range[0]])
     if bm_np == 2:
-        toc.append([1, "Revision Tracker & Mistake Log", ak_range[1] + 1])
+        toc.append([1, "Revision Tracker & Mistake Log", pages_before_bm + 1])
     if bm_np:
         toc.append([1, "Back Cover", total_pages])
     master.set_toc(toc)
@@ -2074,10 +2084,11 @@ def main() -> None:
         if hits:
             r = hits[0]
             toc_pg.insert_link({"kind": fitz.LINK_GOTO, "from": fitz.Rect(margin_x, r.y0 - 2.5, toc_pg.rect.width - margin_x, r.y1 + 2.5), "page": ch_pages[ch_no][0] - 1})
-    ak_hits = [r for r in toc_pg.search_for("Consolidated Answer Key") if 45 < r.y0 < 490]
-    if ak_hits:
-        r = ak_hits[0]
-        toc_pg.insert_link({"kind": fitz.LINK_GOTO, "from": fitz.Rect(margin_x, r.y0 - 2.5, toc_pg.rect.width - margin_x, r.y1 + 2.5), "page": ak_range[0] - 1})
+    if ak_range is not None:
+        ak_hits = [r for r in toc_pg.search_for("Consolidated Answer Key") if 45 < r.y0 < 490]
+        if ak_hits:
+            r = ak_hits[0]
+            toc_pg.insert_link({"kind": fitz.LINK_GOTO, "from": fitz.Rect(margin_x, r.y0 - 2.5, toc_pg.rect.width - margin_x, r.y1 + 2.5), "page": ak_range[0] - 1})
 
     # Make Q#. [YEAR] headers clickable to /bb/q/<id> + Similar PYQs clickable inside PDF
     q_page_lookup: Dict[Tuple[int, int], int] = {}
@@ -2112,7 +2123,8 @@ def main() -> None:
 
     rel_ref_re = re.compile(r"Ch\.\s*(\d+),\s*Q(\d+)\s*\(\d{4}\)")
     linked_rel = 0
-    for p_idx in range(3, ak_range[0] - 1):
+    rel_end_idx = (ak_range[0] - 1) if ak_range is not None else pages_before_bm
+    for p_idx in range(3, rel_end_idx):
         pg = master[p_idx]
         hits = pg.search_for("SIMILAR PYQS:")
         if not hits:
@@ -2142,7 +2154,9 @@ def main() -> None:
 
     # Previews
     check = fitz.open(out_pdf)
-    preview_idxs = [0, 1, 2, ch_pages[1][0] - 1, ch_pages[min(6, len(chapters))][0] - 1, ak_range[0] - 1]
+    preview_idxs = [0, 1, 2, ch_pages[1][0] - 1, ch_pages[min(6, len(chapters))][0] - 1]
+    if ak_range is not None:
+        preview_idxs.append(ak_range[0] - 1)
     if bm_np:
         preview_idxs.append(total_pages - 2 if bm_np == 2 else total_pages - 1)
         preview_idxs.append(total_pages - 1)
