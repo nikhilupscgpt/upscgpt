@@ -351,7 +351,7 @@ body {
   height: 296.5mm;
   background: linear-gradient(155deg, #1a56c4 0%, #12439e 52%, #0c3178 100%);
   color: #ffffff;
-  padding: 18mm 20mm 16mm 20mm;
+  padding: 22mm 22mm 18mm 22mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -360,19 +360,10 @@ body {
 }
 .blue-cover-frame {
   flex: 1;
-  border: 1.1pt solid rgba(255, 255, 255, 0.48);
-  padding: 15mm 14mm 13mm 14mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-}
-.blue-cover-frame::before {
-  content: "";
-  position: absolute;
-  inset: 4pt;
-  border: 0.5pt solid rgba(255, 255, 255, 0.25);
-  pointer-events: none;
 }
 .blue-top {
   display: flex;
@@ -425,12 +416,12 @@ body {
 }
 .blue-kicker {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 8.5pt;
-  font-weight: 700;
-  letter-spacing: 0.24em;
+  font-size: 16pt;
+  font-weight: 800;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #e6c677;
-  margin-bottom: 6mm;
+  color: #ffffff;
+  margin-bottom: 7mm;
 }
 .blue-title {
   font-family: Georgia, "Times New Roman", serif;
@@ -459,17 +450,36 @@ body {
 .blue-orn-line { flex: 1; height: 0.8pt; background: rgba(230, 198, 119, 0.8); }
 .blue-orn-diamond { width: 6pt; height: 6pt; background: #e6c677; transform: rotate(45deg); }
 .blue-highlights {
-  border-top: 0.8pt solid rgba(255, 255, 255, 0.25);
-  border-bottom: 0.8pt solid rgba(255, 255, 255, 0.25);
-  padding: 5.5mm 0;
-  text-align: center;
+  border-top: 0.8pt solid rgba(255, 255, 255, 0.28);
+  border-bottom: 0.8pt solid rgba(255, 255, 255, 0.28);
+  padding: 7mm 4mm;
+  margin: 0 auto;
+  width: 82%;
+}
+.blue-feat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2mm;
+}
+.blue-feat-list li {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 8pt;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 10.2pt;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+}
+.blue-feat-list li::before {
+  content: "\2726";
+  font-size: 8.5pt;
+  color: rgba(255, 255, 255, 0.82);
+  flex-shrink: 0;
 }
 .blue-footer {
   display: flex;
@@ -1349,11 +1359,11 @@ def build_front_matter(
         <div class="blue-logo-sc">upsc<span class="gpt">gpt</span><span class="star">&#10022;</span></div>
         <div class="blue-series">The PYQ Blue Book &nbsp;·&nbsp; UPSC Prelims GS-I</div>
       </div>
-      <div class="blue-badge">Target Prelims 2027<br><span style="font-size:7.2pt;font-weight:600;letter-spacing:0.14em;opacity:0.9;">2011–2026 PYQs</span></div>
+      <div class="blue-badge" style="font-size:10.5pt;padding:6pt 13pt;">2011–2026 PYQs<br><span style="font-size:7.2pt;font-weight:600;letter-spacing:0.14em;opacity:0.9;">GS Paper I</span></div>
     </div>
 
     <div class="blue-hero">
-      <div class="blue-kicker" style="color:#ffffff;opacity:0.92;">Target Prelims 2027 &nbsp;·&nbsp; {esc(volume_label)}</div>
+      <div class="blue-kicker">UPSC Prelims 2027</div>
       <h1 class="blue-title">{title_html}</h1>
       <p class="blue-sub">Solved Previous Year Questions (2011–2026)</p>
       <div class="blue-orn">
@@ -1364,8 +1374,14 @@ def build_front_matter(
     </div>
 
     <div class="blue-highlights">
-      Past 15+ Years PYQs &nbsp;&middot;&nbsp; Chapter-Wise &amp; Topic-Wise<br>
-      Official Answers &nbsp;&middot;&nbsp; Key Terms &nbsp;&middot;&nbsp; Value Addition &nbsp;&middot;&nbsp; Similar PYQs
+      <ul class="blue-feat-list">
+        <li>Past 15+ Years Solved PYQs (2011–2026)</li>
+        <li>Chapter-Wise &amp; Topic-Wise Syllabus Order</li>
+        <li>Official UPSC Answer Keys</li>
+        <li>Key Terms Before Every Solution</li>
+        <li>Statement &amp; Option Analysis + Value Addition</li>
+        <li>Concept-Linked Similar PYQs</li>
+      </ul>
     </div>
 
     <div class="blue-footer">
@@ -1393,7 +1409,7 @@ def build_front_matter(
       </div>
 
       <div class="bb-hero">
-        <div class="bb-kicker">Subject Series · {esc(volume_label)}</div>
+        <div class="bb-kicker">Subject Series · UPSC Prelims GS Paper I</div>
         <h1 class="bb-title">{title_html}</h1>
         <p class="bb-subtitle">Solved Previous Year Questions</p>
         <div class="bb-ornament">
@@ -1573,21 +1589,20 @@ def build_back_matter(
 
     main_qr = make_qr_svg(f"{qr_base_url.rstrip('/')}/bb/{slug}", size_mm=21.0, dark="#102442")
     vols = [
-        ("Vol. I", "Indian Economy", "Economy"),
-        ("Vol. II", "Indian Polity", "Indian Polity"),
-        ("Vol. III", "Environment & Ecology", "Environment"),
-        ("Vol. IV", "Geography", "Geography"),
-        ("Vol. V", "Agriculture", "Agriculture"),
-        ("Vol. VI", "Modern History", "Modern History"),
-        ("Vol. VII", "Science & Technology", "Science & Technology"),
-        ("Vol. VIII", "Art, Culture & Ancient", "Art & Culture"),
+        ("Indian Economy", "Economy"),
+        ("Indian Polity", "Indian Polity"),
+        ("Environment & Ecology", "Environment"),
+        ("Geography", "Geography"),
+        ("Agriculture", "Agriculture"),
+        ("Modern History", "Modern History"),
+        ("Science & Technology", "Science & Technology"),
+        ("Art, Culture & Ancient", "Art & Culture"),
     ]
     vol_cards = "".join(
         f'<div class="back-vol{" active" if s == subject_key else ""}">'
-        f'<div class="back-vol-num">{v}</div>'
         f'<div class="back-vol-name">{n}</div>'
         f'</div>'
-        for v, n, s in vols
+        for n, s in vols
     )
     parts.append(f"""
 <div class="back-cover">
