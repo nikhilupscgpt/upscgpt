@@ -1096,13 +1096,12 @@ table.stem-tbl th {
 .ans-strip .ans-main { font-weight: 700; color: #111111; }
 .ans-strip .ans-note { font-size: 6.8pt; color: #555555; font-style: italic; }
 
-/* --- Framed Key Terms Box (before solution, inside column) --- */
+/* --- Key Terms (before solution, inside column; unboxed so Question stands out) --- */
 .q-terms-box {
-  margin: 1.2pt 0 4.5pt 0;
-  border: 0.55pt solid #777777;
-  border-left: 2pt solid #222222;
-  background: #f8f8f6;
-  padding: 3.4pt 5.5pt 3.5pt 5.5pt;
+  margin: 1.5pt 0 4.2pt 0;
+  border-bottom: 0.45pt solid #cccccc;
+  background: transparent;
+  padding: 1.5pt 0 3pt 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }
