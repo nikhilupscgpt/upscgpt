@@ -1467,8 +1467,12 @@ def render_question(
         for grp in va:
             if not isinstance(grp, dict):
                 continue
-            title = str(grp.get("title") or "").strip()
-            bullets = [re.sub(r"^[•·]\s*", "", str(b).strip()) for b in (grp.get("bullets") or []) if str(b).strip()]
+            title = re.sub(r"\bcommon\s+exam\s+traps?\s*[:\-–—]?\s*", "", str(grp.get("title") or ""), flags=re.I).strip()
+            bullets = [
+                re.sub(r"\bcommon\s+exam\s+traps?\s*[:\-–—]?\s*", "", re.sub(r"^[•·]\s*", "", str(b).strip()), flags=re.I).strip()
+                for b in (grp.get("bullets") or [])
+                if str(b).strip()
+            ]
             if not title and not bullets:
                 continue
             parts.append('    <div class="va-group">')
