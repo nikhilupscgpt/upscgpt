@@ -984,6 +984,10 @@ table.rev-table th.c, table.rev-table td.c { text-align: center; }
   display: inline-block;
   width: 100%;
   vertical-align: top;
+  border-left: 2.2pt solid #111111;
+  background: #f7f7f5;
+  padding: 3.2pt 4.5pt 1.5pt 5.5pt;
+  margin-bottom: 3pt;
 }
 .q-meta {
   display: flex;
