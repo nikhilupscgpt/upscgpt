@@ -1443,16 +1443,13 @@ def build_front_matter(
 
     toc_rows = []
     for ch_no, topic, qs in chapters:
-        n_sol = sum(1 for q in qs if q.get("has_detailed_solution") and q.get("detailed_solution"))
         sp, ep = ch_pages[ch_no]
         pg_lbl = f"{sp}" if sp == ep else f"{sp}–{ep}"
-        sol_lbl = f"{n_sol}" if n_sol == len(qs) else f"{n_sol}*"
         toc_rows.append(
             f"<tr>"
             f'<td class="toc-ch">Ch. {ch_no:02d}</td>'
             f"<td>{esc(topic)}</td>"
             f'<td class="c">{len(qs)}</td>'
-            f'<td class="c">{sol_lbl}</td>'
             f'<td class="r toc-pg">{pg_lbl}</td>'
             f"</tr>"
         )
@@ -1462,7 +1459,6 @@ def build_front_matter(
         f'<td class="toc-ch">App.</td>'
         f"<td>Consolidated Answer Key (Ch. 01–{len(chapters):02d})</td>"
         f'<td class="c">{total_q}</td>'
-        f'<td class="c">—</td>'
         f'<td class="r toc-pg">{ak_lbl}</td>'
         f"</tr>"
     )
@@ -1470,7 +1466,6 @@ def build_front_matter(
         f'<tr class="toc-total">'
         f'<td colspan="2">Total · {len(chapters)} Chapters + Answer Key</td>'
         f'<td class="c">{total_q}</td>'
-        f'<td class="c">{total_sol}</td>'
         f'<td class="r">{total_pages} pp.</td>'
         f"</tr>"
     )
@@ -1506,18 +1501,14 @@ def build_front_matter(
     <tr>
       <th style="width:42pt;">Ch.</th>
       <th>Chapter Title (Syllabus Order)</th>
-      <th class="c" style="width:52pt;">Questions</th>
-      <th class="c" style="width:46pt;">Solved</th>
-      <th class="r" style="width:58pt;">Pages</th>
+      <th class="c" style="width:56pt;">Questions</th>
+      <th class="r" style="width:62pt;">Pages</th>
     </tr>
   </thead>
   <tbody>
     {"".join(toc_rows)}
   </tbody>
 </table>
-<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7pt;color:#444444;margin:-5pt 0 8pt 0;">
-  * Asterisk indicates chapters with older questions carrying official answer keys only ({total_sol} solved, {total_q - total_sol} key-only).
-</div>
 <div class="sub-heading">Year-Wise Distribution (2011–2026)</div>
 {make_yr_table(years[:8])}
 {make_yr_table(years[8:])}
@@ -1699,6 +1690,14 @@ def main() -> None:
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
 
     raw = json.load(open(args.src, encoding="utf-8"))
+    patch_dir = REPO_DIR / "patches"
+    if patch_dir.exists():
+        for pf in sorted(patch_dir.glob("*.json")):
+            patch_data = json.load(open(pf, encoding="utf-8"))
+            for r in raw:
+                if r.get("id") in patch_data:
+                    r["has_detailed_solution"] = True
+                    r["detailed_solution"] = patch_data[r["id"]]
     related_map: Dict[str, List[dict]] = json.load(open(rel_json, encoding="utf-8")) if (rel_json and rel_json.exists()) else {}
     subj_rows = [r for r in raw if r.get("subject") == subj_key]
     assert len(subj_rows) > 0, f"No questions found for subject={subj_key!r}"

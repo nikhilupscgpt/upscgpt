@@ -1,0 +1,417 @@
+{
+  "cmv0osv8n0017khdf9iacnlt8": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "National Skills Qualification Framework (NSQF)",
+          "shortNote": "A nationally integrated competency-based framework notified in December 2013 that organizes qualifications across 10 levels (Level 1 to Level 10) based on knowledge, skills, and aptitude, anchored under the Ministry of Skill Development and Entrepreneurship."
+        },
+        {
+          "term": "Recognition of Prior Learning (RPL)",
+          "shortNote": "An assessment and certification mechanism under NSQF (and PMKVY) that formally assesses and certifies competencies acquired by workers through informal, non-formal, or on-the-job experience."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "NSQF explicitly permits learners to acquire certification of competency through formal, non-formal, and informal learning pathways (via Recognition of Prior Learning), not through formal learning alone."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "A core objective of NSQF is to enable horizontal and vertical mobility between vocational/skill education, general academic education, and the job market through credit equivalence."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "NSQF Architecture & Governance",
+          "bullets": [
+            "Levels 1–10: Each level represents a progressive complexity of knowledge, professional skill, and responsibility, independent of where the learning occurred.",
+            "Alignment Mandate: All government-funded skill training and vocational courses were mandated to be NSQF-aligned, with NCVET (National Council for Vocational Education and Training, set up in 2018) serving as the overarching regulator.",
+            "NEP 2020 Integration: National Credit Framework (NCrF) builds on NSQF to seamlessly integrate academic, vocational, and experiential credits."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0osw2e001pkhdf7i7d9df3": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Vidyanjali Yojana",
+          "shortNote": "A school volunteer programme launched in June 2016 by the Ministry of Human Resource Development (now Ministry of Education) under Sarva Shiksha Abhiyan to invite community and private-sector volunteers into government schools for co-scholastic and mentoring support."
+        },
+        {
+          "term": "Vidyanjali 2.0",
+          "shortNote": "Launched in September 2021 to expand the portal beyond individual academic/co-curricular volunteering to allow CSR partners, alumni, and organizations to contribute infrastructure, equipment, and services directly to government and government-aided schools."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "Vidyanjali Yojana is a domestic school-volunteering initiative for Indian government schools; it has nothing to do with foreign universities opening campuses in India."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Its primary objective (as launched in 2016) is to strengthen the quality of education in government schools by involving volunteers from the community, retired teachers/professionals, and the private sector."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "As originally structured when the 2017 question was framed, Vidyanjali focused on non-monetary service/mentoring volunteering rather than soliciting voluntary monetary donations (infrastructure/asset contributions were later formalized under Vidyanjali 2.0 in 2021)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Evolution from Vidyanjali (2016) to Vidyanjali 2.0 (2021)",
+          "bullets": [
+            "Phase I (2016): Focused on non-monetary participation—reading to children, creative writing, public speaking, arts/crafts, and yoga in government elementary schools.",
+            "Vidyanjali 2.0 (2021): Opened an online portal connecting schools with Diaspora, corporate CSR, NGOs, and alumni for both service volunteering and asset/equipment support (smartboards, library books, lab kits) without cash transfers."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0osw4t001rkhdfd81o36xf": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Unnat Bharat Abhiyan (UBA)",
+          "shortNote": "A flagship programme of the Ministry of Education (launched 2014; UBA 2.0 in 2018) with IIT Delhi as the National Coordinating Institute, linking higher education institutions with clusters of villages to solve rural development challenges."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect",
+          "explanation": "Achieving 100% adult literacy is the mandate of programmes like Saakshar Bharat / Nav Bharat Saksharta Karyakram (ULLAS), not Unnat Bharat Abhiyan."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct",
+          "explanation": "UBA connects Higher Education Institutions (HEIs)—such as IITs, NITs, and universities—with a minimum of 5 adopted villages each to study local problems and deploy appropriate, sustainable technologies."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect",
+          "explanation": "UBA focuses on rural community application of existing and appropriate technologies rather than basic scientific R&D capacity building."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect",
+          "explanation": "UBA is a university–village knowledge and technology extension programme, not a direct welfare fund for healthcare or urban/rural vocational training."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "UBA Institutional Structure & Focus Areas",
+          "bullets": [
+            "National Coordinating Institute: IIT Delhi anchors the programme across participating technical and non-technical institutions.",
+            "Five Core Themes: Organic farming, water management, renewable energy, artisans/rural industries, and basic amenities/solid-liquid waste management.",
+            "Village Adoption Model: Participating institutions adopt a cluster of 5 villages in consultation with District Collectors to prepare Gram Panchayat Development Plans (GPDP)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyeuc2f00hxvy0ujgtjb2zs": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "UDAY (Ujwal DISCOM Assurance Yojana)",
+          "shortNote": "Launched in November 2015 by the Ministry of Power to achieve a permanent financial and operational turnaround of debt-laden state Power Distribution Companies (DISCOMs)."
+        },
+        {
+          "term": "AT&C Losses",
+          "shortNote": "Aggregate Technical and Commercial losses—measuring the gap between electricity input into the distribution network and the revenue actually realized; UDAY targeted reducing AT&C losses to 15%."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect",
+          "explanation": "Start-up support for renewable energy entrepreneurs is not the mandate of UDAY."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect",
+          "explanation": "Universal household electrification by 2018–19 was the objective of SAUBHAGYA (Pradhan Mantri Sahaj Bijli Har Ghar Yojana) and Deen Dayal Upadhyaya Gram Jyoti Yojana (DDUGJY), not UDAY."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect",
+          "explanation": "UDAY addresses DISCOM financial losses and operational efficiency rather than phasing out coal-based generation plants."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct",
+          "explanation": "UDAY was designed for the financial turnaround and operational revival of state-owned power distribution companies (DISCOMs) by restructuring their debt and cutting power-purchase and distribution losses."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Four Pillars of UDAY",
+          "bullets": [
+            "Debt Takeover: Participating state governments took over 75% of DISCOM debt as of September 30, 2015 (50% in Year 1, 25% in Year 2) by issuing non-SLR state bonds, reducing DISCOM interest burden from ~14–15% to ~8–9%.",
+            "Operational Targets: Reduction of AT&C losses to 15% and elimination of the gap between Average Cost of Supply (ACS) and Average Revenue Realized (ARR).",
+            "Follow-on Scheme: Replaced in 2021 by the Revamped Distribution Sector Scheme (RDSS) focusing on smart prepaid metering and loss-reduction infrastructure."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0p06vj0009ivkbwtdnjjjc": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Rashtriya Garima Abhiyan",
+          "shortNote": "A grassroots national campaign started in Madhya Pradesh by Jan Sahas (led by Ashif Shaikh) and expanded across India to eradicate inhuman manual scavenging and rehabilitate liberated scavengers with dignity."
+        },
+        {
+          "term": "Prohibition of Employment as Manual Scavengers Act, 2013",
+          "shortNote": "Central legislation replacing the 1993 Act that strictly bans all forms of manual scavenging, dry latrines, and hazardous manual cleaning of sewers/septic tanks without protective gear, and mandates rehabilitation."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect",
+          "explanation": "Urban homeless shelters and livelihoods fall under Deendayal Antyodaya Yojana–NULM, not Rashtriya Garima Abhiyan."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect",
+          "explanation": "Rehabilitation of women in commercial sexual exploitation is addressed under Ujjawala / Swadhar Greh schemes, not Rashtriya Garima Abhiyan."
+        },
+        {
+          "label": "c",
+          "verdict": "Correct",
+          "explanation": "Rashtriya Garima Abhiyan is a dedicated national campaign for the total eradication of manual scavenging and the socio-economic rehabilitation of manual scavengers."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect",
+          "explanation": "Bonded labour liberation is governed by the Bonded Labour System (Abolition) Act, 1976 and its Central Sector rehabilitation scheme."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Policy & Institutional Ecosystem Against Manual Scavenging",
+          "bullets": [
+            "NAMASTE Scheme (2023): National Action for Mechanised Sanitation Ecosystem (jointly by Ministry of Social Justice & Empowerment and MoHUA) replaced SRMS to ensure 100% mechanization of sewer/septic tank cleaning and PPE/safety for sanitation workers.",
+            "Constitutional Linkage: Directly advances Article 17 (abolition of untouchability), Article 21 (right to live with human dignity), and Article 23 (prohibition of forced labour)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0p07dd000livkbp8xqqytt": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Stand Up India Scheme",
+          "shortNote": "Launched in April 2016 by the Ministry of Finance to facilitate bank loans between ₹10 lakh and ₹1 crore to at least one SC/ST borrower and at least one woman borrower per bank branch for setting up a greenfield enterprise."
+        },
+        {
+          "term": "SIDBI (Small Industries Development Bank of India)",
+          "shortNote": "The apex All-India Financial Institution for MSME financing, designated as the refinancing and handholding portal (standupmitra.in) agency under Stand Up India."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Stand Up India specifically targets entrepreneurship among Scheduled Caste (SC), Scheduled Tribe (ST), and women entrepreneurs for greenfield projects in manufacturing, services, trading, or agri-allied sectors."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "The scheme provides a refinance window through SIDBI (initially ₹10,000 crore corpus) alongside a credit guarantee mechanism through NCGTC."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Key Operational Rules of Stand Up India",
+          "bullets": [
+            "Greenfield Mandate: Loans (₹10 lakh to ₹1 crore) are strictly for greenfield (first-time) enterprises by borrowers aged 18+.",
+            "Non-Individual Enterprises: At least 51% of the shareholding and controlling stake must be held by either an SC/ST or a woman entrepreneur.",
+            "Composite Loan: Covers up to 85% of project cost (reduced from 75% in 2021, with margin money cut to 15% and agri-allied activities added)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0p08a80017ivkb8z79zkc0": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "SWAYAM (Study Webs of Active–Learning for Young Aspiring Minds)",
+          "shortNote": "India's national Massive Open Online Courses (MOOCs) platform launched by the Ministry of Education to bridge the digital divide and provide free access to best-in-class teaching from Class 9 to post-graduation."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect",
+          "explanation": "Rural SHG promotion is the mandate of DAY-NRLM (Deendayal Antyodaya Yojana – National Rural Livelihoods Mission), not SWAYAM."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect",
+          "explanation": "Start-up assistance falls under Startup India / Stand Up India / MUDRA, not SWAYAM."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect",
+          "explanation": "Adolescent girls' health and nutrition are covered under SABLA / Scheme for Adolescent Girls / Poshan Abhiyaan."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct",
+          "explanation": "SWAYAM is designed to achieve the three cardinal principles of India's education policy—Access, Equity, and Quality—by offering courses free of cost to all citizens (a nominal fee applies only if a learner opts for a proctored exam certificate)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Four-Quadrant Approach & National Coordinators",
+          "bullets": [
+            "Four Quadrants: (1) Video lectures, (2) Specially prepared downloadable/printable reading material, (3) Self-assessment tests & quizzes, and (4) Online discussion forum for doubt clearing.",
+            "Academic Credit Transfer: UGC and AICTE regulations allow universities to permit up to 40% of total courses in a semester via SWAYAM credit transfer.",
+            "SWAYAM Prabha: Companion initiative broadcasting 24×7 DTH educational TV channels across the country for areas without broadband."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0p08ww001livkb9t8vgtp1": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Atal Pension Yojana (APY)",
+          "shortNote": "A government-backed guaranteed pension scheme launched in May 2015 and administered by PFRDA, targeted primarily at unorganized sector workers aged 18–40 years for fixed monthly pensions of ₹1,000 to ₹5,000 after age 60."
+        },
+        {
+          "term": "PFRDA (Pension Fund Regulatory and Development Authority)",
+          "shortNote": "Statutory regulator under the PFRDA Act, 2013 overseeing both the National Pension System (NPS) and Atal Pension Yojana."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "APY replaced the Swavalamban scheme to provide a defined, government-guaranteed minimum monthly pension (₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000) at age 60, focused on unorganized sector workers."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "There is no 'one member per family' restriction—any eligible individual aged 18–40 with a savings bank account (who is not an income-tax payer since the Oct 2022 rule update) can join independently, including both spouses."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Upon the subscriber's death, the exact same guaranteed pension amount is paid to the spouse for life, and after the death of both subscriber and spouse, the accumulated pension corpus is returned to the nominee."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Eligibility & Key Tax Update (2022)",
+          "bullets": [
+            "Age Window: Entry age 18–40 years (minimum contribution period of 20 years before pension starts at age 60).",
+            "Income-Tax Payer Exclusion (Oct 2022): Effective 1 October 2022, any citizen who is or has been an income-tax payer is not eligible to join APY as a new subscriber."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyeuc4h00hzvy0uhceit6u1": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Pradhan Mantri Jan-Dhan Yojana (PMJDY)",
+          "shortNote": "India's National Mission for Financial Inclusion launched in August 2014 to ensure universal access to basic savings bank accounts (BSBDA), RuPay debit cards, micro-insurance, pension, and direct benefit transfers."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect",
+          "explanation": "Affordable housing loans with interest subvention fall under Pradhan Mantri Awas Yojana (PMAY–CLSS), not PMJDY."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect",
+          "explanation": "Women's SHG bank-linkage and livelihood mobilization are driven by DAY-NRLM and NABARD's SHG-Bank Linkage Programme."
+        },
+        {
+          "label": "c",
+          "verdict": "Correct",
+          "explanation": "PMJDY is the flagship financial inclusion mission aimed at bringing unbanked households and individuals into the formal banking, credit, insurance, and pension net."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect",
+          "explanation": "PMJDY provides banking infrastructure and financial access rather than direct cash grants (though JAM—Jan Dhan, Aadhaar, Mobile—enables leak-proof DBT transfers)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Core Features & Benefits of PMJDY Accounts",
+          "bullets": [
+            "Zero-Balance Account & RuPay Card: No minimum balance requirement; comes with an indigenous RuPay debit card carrying ₹2 lakh accidental insurance cover (upgraded from ₹1 lakh for accounts opened after 28 Aug 2018).",
+            "Overdraft Facility: Up to ₹10,000 overdraft per eligible account (upgraded from ₹5,000 in 2018, with age limit raised to 18–65 years).",
+            "JAM Trinity Backbone: Jan Dhan accounts paired with Aadhaar and Mobile numbers eliminated ghost beneficiaries across MGNREGA, PM-KISAN, and LPG subsidies."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyeu48u00cbvy0udta8wwhu": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Inclusive Growth",
+          "shortNote": "Broad-based economic growth that creates productive employment and reduces poverty and inequality by ensuring marginalized sections, small enterprises, and lagging regions participate in and benefit from growth."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Promoting Self-Help Groups (SHGs) expands micro-credit access, women's financial autonomy, and rural self-employment, directly advancing inclusive growth."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Micro, Small and Medium Enterprises (MSMEs) are labour-intensive and geographically dispersed, generating non-farm jobs and decentralized entrepreneurship."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Implementing the Right to Education (RTE) Act, 2009 builds foundational human capital for disadvantaged children, enabling equal participation in future growth."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Eleventh & Twelfth Five-Year Plan Context",
+          "bullets": [
+            "11th Plan (2007–12) & 12th Plan (2012–17): Adopted 'Faster and More Inclusive Growth' (and 'Faster, Sustainable and More Inclusive Growth') as their central theme.",
+            "Three Pillars: Financial inclusion (SHGs/banking), labour-absorbing enterprise growth (MSMEs), and human capability building (RTE/health) together form the structural triad of inclusive development."
+          ]
+        }
+      ]
+    }
+  }
+}
