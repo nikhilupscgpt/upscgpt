@@ -1,0 +1,1809 @@
+#!/usr/bin/env python3
+"""Build a compact 2-COLUMN, continuous-flow, copy-center-optimized PDF of
+UPSC CSE Prelims Indian Economy PYQs (2011–2026) with detailed solutions.
+
+- Classic Indian print compendium style (monochrome, photocopy-safe, zero AI slop).
+- Two balanced columns per page; each next question immediately follows the previous.
+- Key Terms appear in a framed box WITH each question, BEFORE the solution.
+- Excludes: Current Affairs (inNews), Similar PYQ, DB ref tags, taxonomy tags,
+  "Detailed solution below", reelData, and visualSuggestion.
+- Output: UPSC_Economy_PYQ_Solutions_2011-2026_2Col.pdf (leaves 1-col version intact).
+"""
+
+import argparse
+import html
+import io
+import json
+import re
+import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import fitz  # PyMuPDF
+import segno
+
+REPO_DIR = Path(__file__).resolve().parent
+DEFAULT_SRC_JSON = Path("/Users/nikhilwandhe/Desktop/UPSC_CSE_PYQ_Export/upsc_cse_prelims_pyqs_all.json")
+DEFAULT_WORK_DIR = REPO_DIR / "out" / "_build"
+DEFAULT_PREVIEW_DIR = REPO_DIR / "out" / "_previews"
+DEFAULT_RELATED_JSON = REPO_DIR / "maps" / "economy_related_pyqs.json"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+A4_W, A4_H = 595.28, 841.89
+
+SUBJECT_DEFAULTS = {
+    "Economy": ("Indian Economy", "Volume I", "econ"),
+    "Indian Polity": ("Indian Polity", "Volume II", "polity"),
+    "Environment": ("Environment & Ecology", "Volume III", "env"),
+    "Geography": ("Geography", "Volume IV", "geo"),
+    "Agriculture": ("Agriculture", "Volume V", "agri"),
+    "Modern History": ("Modern History", "Volume VI", "modern"),
+    "Science & Technology": ("Science & Technology", "Volume VII", "sci"),
+    "Art & Culture": ("Art & Culture", "Volume VIII", "art"),
+    "Ancient History": ("Ancient History", "Volume IX", "ancient"),
+    "Medieval History": ("Medieval History", "Volume X", "medieval"),
+}
+
+
+def make_qr_svg(url: str, size_mm: float = 12.0, dark: str = "#102442") -> str:
+    qr = segno.make(url, error="m")
+    buf = io.BytesIO()
+    qr.save(buf, kind="svg", xmldecl=False, dark=dark, light="#ffffff", border=1, scale=3)
+    svg = buf.getvalue().decode("utf-8")
+    svg = re.sub(r'\s+class="[^"]*"', "", svg, count=1)
+    svg = re.sub(
+        r"<svg\b",
+        f'<svg style="width:{size_mm}mm;height:{size_mm}mm;display:block;"',
+        svg,
+        count=1,
+    )
+    return svg
+
+CSS = r"""
+@page {
+  size: A4;
+  margin: 12mm 8.5mm 11.5mm 8.5mm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 7.9pt;
+  line-height: 1.35;
+  color: #111111;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Cover Page (PYQ Blue Book Theme, print- & copy-center safe) --- */
+@page cover_page {
+  size: A4;
+  margin: 0;
+}
+.cover-sheet {
+  page: cover_page;
+  width: 210mm;
+  height: 296.5mm;
+  position: relative;
+  background: #ffffff;
+  color: #102442;
+  display: flex;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+.bb-spine {
+  width: 14mm;
+  background: #14325c;
+  color: #e8eef7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+.bb-spine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1.5pt;
+  background: #c8a24a;
+}
+.bb-spine-txt {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bb-main {
+  flex: 1;
+  padding: 18mm 18mm 15mm 18mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4pt solid #14325c;
+  border-bottom: 4pt solid #14325c;
+}
+.bb-inner {
+  flex: 1;
+  border: 0.9pt solid #14325c;
+  padding: 14mm 13mm 12mm 13mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.bb-inner::before {
+  content: "";
+  position: absolute;
+  inset: 3.5pt;
+  border: 0.45pt solid #8fa3be;
+  pointer-events: none;
+}
+.bb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.6pt solid #14325c;
+  padding-bottom: 5mm;
+}
+.bb-series-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2pt;
+}
+.bb-brand {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #14325c;
+}
+.bb-exam {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.4pt;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a5d78;
+}
+.bb-year-badge {
+  background: #14325c;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5pt 10pt;
+}
+.bb-hero {
+  margin: 11mm 0 7mm 0;
+  text-align: center;
+}
+.bb-kicker {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8f6f26;
+  margin-bottom: 5mm;
+}
+.bb-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #0e2444;
+  margin: 0 0 6mm 0;
+}
+.bb-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14pt;
+  font-style: italic;
+  color: #364b68;
+  margin: 0;
+}
+.bb-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8pt;
+  margin: 10mm auto 0 auto;
+  width: 62%;
+}
+.bb-orn-line {
+  flex: 1;
+  height: 0.9pt;
+  background: #14325c;
+}
+.bb-orn-diamond {
+  width: 6pt;
+  height: 6pt;
+  background: #14325c;
+  transform: rotate(45deg);
+}
+.bb-features-band {
+  margin: 6mm 0 4mm 0;
+}
+.bb-feat-hdr {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #14325c;
+  text-align: center;
+  margin-bottom: 6mm;
+}
+.bb-feat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm 8mm;
+}
+.bb-feat-card {
+  border-top: 1.8pt solid #14325c;
+  background: #f5f7fa;
+  padding: 5.5mm 5mm 5mm 5mm;
+}
+.bb-feat-num {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8f6f26;
+  margin-bottom: 2.5pt;
+}
+.bb-feat-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: #0e2444;
+  line-height: 1.24;
+  margin-bottom: 2.5pt;
+}
+.bb-feat-desc {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.5pt;
+  line-height: 1.38;
+  color: #3d506b;
+}
+.bb-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1.2pt solid #14325c;
+  border-bottom: 1.2pt solid #14325c;
+  padding: 4.5mm 0;
+  margin-top: 8mm;
+  text-align: center;
+}
+.bb-stat-val {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19pt;
+  font-weight: 700;
+  color: #0e2444;
+  line-height: 1.05;
+}
+.bb-stat-lbl {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.9pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #4a5d78;
+  margin-top: 2pt;
+}
+.bb-stat-mid {
+  border-left: 0.6pt solid #9db0c9;
+  border-right: 0.6pt solid #9db0c9;
+}
+.bb-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 4mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.2pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #14325c;
+}
+.bb-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11.5pt;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0e2444;
+  margin-bottom: 2pt;
+}
+.bb-brand-pill .gpt { color: #14325c; }
+.bb-brand-pill .star { color: #8f6f26; font-size: 10pt; margin-left: 2pt; }
+.bb-brand-pill .url {
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a5d78;
+  margin-left: 6pt;
+  padding-left: 6pt;
+  border-left: 0.7pt solid #9db0c9;
+}
+.bb-qr-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  text-align: right;
+}
+.bb-qr-txt {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.6pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #364b68;
+}
+.bb-qr-box {
+  border: 0.6pt solid #14325c;
+  padding: 1.5pt;
+  background: #ffffff;
+}
+
+/* --- Contents Page (1-column) --- */
+.toc-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 2pt solid #111111;
+  padding-bottom: 3pt;
+  margin: 0 0 8pt 0;
+}
+table.toc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.4pt;
+  margin-bottom: 8pt;
+}
+table.toc-table th {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1.2pt solid #111111;
+  padding: 3.5pt 5pt;
+  text-align: left;
+}
+table.toc-table th.r, table.toc-table td.r { text-align: right; }
+table.toc-table th.c, table.toc-table td.c { text-align: center; }
+table.toc-table td {
+  padding: 3.2pt 5pt;
+  border-bottom: 0.4pt dotted #a0a0a0;
+}
+table.toc-table tr.toc-total td {
+  font-weight: 700;
+  border-top: 1.2pt solid #111111;
+  border-bottom: 1.2pt solid #111111;
+  background: #f4f4f2;
+  padding: 4pt 5pt;
+}
+.toc-ch { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; width: 34pt; }
+.toc-pg { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; white-space: nowrap; }
+.sub-heading {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1.1pt solid #111111;
+  padding-bottom: 2pt;
+  margin: 10pt 0 5pt 0;
+}
+table.yr-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.5pt;
+  margin-bottom: 4pt;
+}
+table.yr-grid th, table.yr-grid td {
+  border: 0.5pt solid #888888;
+  padding: 2.8pt 3pt;
+  text-align: center;
+}
+table.yr-grid th { background: #f0f0ed; font-weight: 700; }
+table.yr-grid td.lbl { text-align: left; font-weight: 700; padding-left: 5pt; background: #f7f7f5; width: 52pt; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin: 1.8pt 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.2pt;
+}
+.bar-lbl { width: 165pt; text-align: right; color: #222222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { flex: 1; height: 5.8pt; background: #ecece9; border: 0.3pt solid #c0c0bc; }
+.bar-fill { height: 100%; background: #333333; }
+.bar-val { width: 20pt; font-weight: 700; }
+.legend-note {
+  margin-top: 9pt;
+  padding: 5.5pt 9pt;
+  background: #f4f4f2;
+  border-left: 2pt solid #222222;
+  font-size: 7.8pt;
+  color: #333333;
+  line-height: 1.4;
+}
+
+/* --- Chapter Opener (full-width across both columns) --- */
+.ch-opener {
+  column-span: all;
+  border-top: 2pt solid #111111;
+  border-bottom: 0.9pt solid #111111;
+  background: #f4f4f2;
+  padding: 5pt 7pt 4.5pt 8pt;
+  margin: 0 0 8pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8pt;
+}
+.ch-opener-left { flex: 1; min-width: 0; }
+.ch-opener-qr {
+  display: flex;
+  align-items: center;
+  gap: 4.5pt;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 0.5pt solid #888888;
+  padding: 2pt 3.5pt 2pt 2pt;
+}
+.ch-qr-cap {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 5.8pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #222222;
+  line-height: 1.25;
+  text-align: left;
+}
+/* --- Back Matter (Revision Tracker + Back Cover) --- */
+.rev-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 2pt solid #111111;
+  padding-bottom: 3pt;
+  margin: 0 0 6pt 0;
+}
+.rev-sub {
+  font-size: 7.8pt;
+  color: #333333;
+  margin: 0 0 8pt 0;
+}
+table.rev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.9pt;
+  margin-bottom: 10pt;
+}
+table.rev-table th {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1.2pt solid #111111;
+  padding: 3.5pt 4pt;
+  text-align: left;
+  background: #f4f4f2;
+}
+table.rev-table td {
+  padding: 4pt 4pt;
+  border-bottom: 0.4pt dotted #999999;
+}
+table.rev-table th.c, table.rev-table td.c { text-align: center; }
+.chk-sq {
+  display: inline-block;
+  width: 7.5pt;
+  height: 7.5pt;
+  border: 0.7pt solid #333333;
+  vertical-align: middle;
+}
+.notes-box {
+  border: 0.8pt solid #444444;
+  padding: 7pt 9pt;
+}
+.notes-box-hdr {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #111111;
+  margin-bottom: 4pt;
+}
+.note-line {
+  height: 15pt;
+  border-bottom: 0.4pt dashed #bbbbbb;
+}
+.back-cover {
+  page: cover_page;
+  width: 210mm;
+  height: 296.5mm;
+  background: #ffffff;
+  color: #102442;
+  display: flex;
+  overflow: hidden;
+  break-before: page;
+  page-break-before: always;
+}
+.back-main {
+  flex: 1;
+  padding: 18mm 18mm 15mm 18mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4pt solid #14325c;
+  border-bottom: 4pt solid #14325c;
+}
+.back-series-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm 7mm;
+  margin: 4mm 0;
+}
+.back-vol {
+  border-left: 2pt solid #14325c;
+  padding: 2.5mm 4mm;
+  background: #f5f7fa;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.back-vol.active {
+  border-left-color: #8f6f26;
+  background: #eef2f7;
+}
+.back-vol-num { font-size: 6.6pt; font-weight: 700; letter-spacing: 0.12em; color: #8f6f26; text-transform: uppercase; }
+.back-vol-name { font-family: Georgia, serif; font-size: 9.8pt; font-weight: 700; color: #0e2444; }
+.ch-kicker {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #444444;
+  margin-bottom: 1.5pt;
+}
+.ch-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+}
+.ch-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13.5pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+  line-height: 1.15;
+}
+.ch-meta {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.6pt;
+  color: #333333;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- 2-Column Chapter Body --- */
+.two-col {
+  column-count: 2;
+  column-gap: 5.5mm;
+  column-rule: 0.4pt solid #bcbcbc;
+  column-fill: auto;
+}
+
+/* --- Question Block (continuous flow; next starts right after previous) --- */
+.q-block {
+  margin: 0 0 6.8pt 0;
+  padding-top: 4.2pt;
+  border-top: 0.85pt solid #1a1a1a;
+}
+.q-block.first-q {
+  border-top: none;
+  padding-top: 0;
+}
+.q-head-wrap {
+  break-inside: avoid;
+  break-inside: avoid-column;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5pt;
+  margin-bottom: 3pt;
+}
+.q-id {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: #111111;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.q-year {
+  display: inline-block;
+  border: 0.6pt solid #111111;
+  padding: 0 3.2pt;
+  font-size: 7pt;
+  font-weight: 700;
+  margin-left: 3.5pt;
+  background: #f4f4f2;
+}
+.q-theme {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.55pt;
+  color: #555555;
+  font-style: italic;
+  text-align: right;
+  line-height: 1.18;
+}
+.q-stem p {
+  margin: 0 0 2.5pt 0;
+  font-weight: 600;
+  font-size: 8.15pt;
+  line-height: 1.35;
+  color: #0d0d0d;
+}
+.q-stmt {
+  margin: 1.8pt 0 1.8pt 11pt;
+  text-indent: -9.5pt;
+  font-weight: 400;
+  font-size: 7.9pt;
+  line-height: 1.33;
+  color: #111111;
+}
+table.stem-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3.5pt 0 4pt 0;
+  font-size: 6.75pt;
+  font-weight: 400;
+  table-layout: auto;
+  word-wrap: break-word;
+}
+table.stem-tbl th, table.stem-tbl td {
+  border: 0.45pt solid #666666;
+  padding: 2.3pt 2.8pt;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.26;
+}
+table.stem-tbl th {
+  background: #f0f0ed;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.15pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.options {
+  margin: 2.6pt 0 3pt 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 1.3pt;
+}
+.options.two-up {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6pt;
+}
+.opt {
+  font-size: 7.85pt;
+  line-height: 1.31;
+  padding-left: 13pt;
+  text-indent: -13pt;
+  color: #111111;
+}
+.opt-lbl {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 7.45pt;
+}
+.ans-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5pt solid #777777;
+  border-bottom: 0.5pt solid #777777;
+  background: #f4f4f2;
+  padding: 2pt 5.5pt;
+  margin: 2pt 0 3.4pt 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.6pt;
+}
+.ans-strip .ans-main { font-weight: 700; color: #111111; }
+.ans-strip .ans-note { font-size: 6.8pt; color: #555555; font-style: italic; }
+
+/* --- Framed Key Terms Box (before solution, inside column) --- */
+.q-terms-box {
+  margin: 1.2pt 0 4.5pt 0;
+  border: 0.55pt solid #777777;
+  border-left: 2pt solid #222222;
+  background: #f8f8f6;
+  padding: 3.4pt 5.5pt 3.5pt 5.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.q-terms-hdr {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+  border-bottom: 0.35pt solid #b8b8b8;
+  padding-bottom: 1.2pt;
+  margin-bottom: 2.4pt;
+}
+.q-term-item {
+  font-size: 7.35pt;
+  line-height: 1.30;
+  margin: 0 0 2.2pt 0;
+  color: #1a1a1a;
+}
+.q-term-item:last-child { margin-bottom: 0; }
+.q-term-item strong {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.15pt;
+  color: #111111;
+}
+
+/* --- Solution Sections --- */
+.sol-sec { margin: 2.9pt 0 3.5pt 0; }
+.sol-lbl {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.75pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #222222;
+  border-bottom: 0.45pt solid #aaaaaa;
+  padding-bottom: 1pt;
+  margin: 0 0 2.4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Inline Statement Analysis rows */
+.stmt-row {
+  font-size: 7.6pt;
+  line-height: 1.33;
+  padding: 1.7pt 0;
+  border-bottom: 0.3pt dotted #cfcfcf;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.stmt-row:last-child { border-bottom: none; }
+.stmt-head {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.15pt;
+  font-weight: 700;
+  margin-right: 2pt;
+}
+.stmt-head.v-ok { color: #111111; }
+.stmt-head.v-no { color: #444444; }
+
+/* Option Analysis rows */
+.opt-an-row {
+  font-size: 7.6pt;
+  line-height: 1.33;
+  padding: 1.7pt 0;
+  border-bottom: 0.3pt dotted #cfcfcf;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.opt-an-row:last-child { border-bottom: none; }
+.opt-an-row.is-ans {
+  background: #f5f5f3;
+  padding: 2.2pt 3.8pt;
+  margin: 1pt -3.8pt;
+  border-left: 1.6pt solid #111111;
+}
+.ob-head {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.2pt;
+  font-weight: 700;
+  margin-right: 2pt;
+}
+
+/* Additional Notes */
+.va-group {
+  margin: 2.4pt 0 3pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.va-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.4pt;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 1.3pt 0;
+}
+ul.va-list {
+  margin: 0 0 0 10.5pt;
+  padding: 0;
+}
+ul.va-list li {
+  font-size: 7.45pt;
+  line-height: 1.32;
+  margin: 1.3pt 0;
+  color: #1a1a1a;
+}
+
+/* Related PYQs (concept-based cross-reference) */
+.rel-pyq {
+  margin: 1.5pt 0 0 0;
+  padding: 1.6pt 0 0 0;
+  border-top: 0.45pt dotted #888888;
+  font-size: 6.95pt;
+  line-height: 1.28;
+  color: #262626;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.rel-lbl {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.1pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #111111;
+  margin-right: 3pt;
+}
+.rel-ref {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* --- Answer Key Appendix --- */
+.ak-chapter {
+  margin: 0 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.ak-ch-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.3pt;
+  font-weight: 700;
+  color: #111111;
+  background: #f0f0ed;
+  border-top: 1pt solid #111111;
+  border-bottom: 0.5pt solid #888888;
+  padding: 2.2pt 5pt;
+  margin-bottom: 2.5pt;
+}
+.ak-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-top: 0.4pt solid #a0a0a0;
+  border-left: 0.4pt solid #a0a0a0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.2pt;
+}
+.ak-cell {
+  border-right: 0.4pt solid #a0a0a0;
+  border-bottom: 0.4pt solid #a0a0a0;
+  padding: 2pt 3.5pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ak-cell .ak-q { color: #444444; font-size: 6.7pt; }
+.ak-cell .ak-a { font-weight: 700; color: #111111; }
+"""
+
+
+def esc(s: str) -> str:
+    return html.escape(str(s or ""))
+
+
+def clean_theme(topic: str, theme: Optional[str]) -> str:
+    if not theme:
+        return ""
+    t = theme.strip()
+    prefix = f"{topic} — "
+    if t.startswith(prefix):
+        t = t[len(prefix):]
+    return t.strip()
+
+
+def format_stem(raw_stem: str) -> str:
+    lines = raw_stem.replace("\r\n", "\n").split("\n")
+    out: List[str] = []
+    i = 0
+    n = len(lines)
+    stmt_re = re.compile(r"^\s*(?:([1-9]|[IVX]+)\.\s+|Statement[- ]?(I|II|1|2)\s*[:–-])(.*)$", re.I)
+
+    while i < n:
+        line = lines[i].strip()
+        if not line:
+            i += 1
+            continue
+        if "|" in line and (i + 1 < n and "|" in lines[i + 1]):
+            tbl_lines = []
+            while i < n and "|" in lines[i]:
+                tbl_lines.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            if tbl_lines:
+                out.append('<table class="stem-tbl">')
+                out.append("<thead><tr>" + "".join(f"<th>{esc(c)}</th>" for c in tbl_lines[0]) + "</tr></thead>")
+                out.append("<tbody>")
+                for row in tbl_lines[1:]:
+                    out.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>")
+                out.append("</tbody></table>")
+                continue
+        if stmt_re.match(line):
+            out.append(f'<div class="q-stmt">{esc(line)}</div>')
+            i += 1
+            continue
+        out.append(f"<p>{esc(line)}</p>")
+        i += 1
+    return "\n".join(out)
+
+
+_STMT_LINE_RE = re.compile(r"^\s*(?:([1-9]|[IVX]+)\.\s+|Statement[- ]?(I|II|III|1|2|3)\s*[:–-])", re.I)
+_COMBO_OPT_RE = re.compile(
+    r"^(only\s+(one|two|three|four|five)|\d|i{1,3}\b|iv\b|v\b|both\s|neither\s|all\s+(the\s+)?(three|four|five|two|\d)|none(\s|$)|statement[- ]?i\b)",
+    re.I,
+)
+
+
+def is_single_concept(q: dict) -> bool:
+    """True only for plain single-concept MCQs (stem followed directly by (a)-(d) options)."""
+    stem = (q.get("stem") or "").replace("\r\n", "\n")
+    lines = [ln.strip() for ln in stem.split("\n") if ln.strip()]
+    if any(_STMT_LINE_RE.match(ln) for ln in lines):
+        return False
+    if sum(1 for ln in lines if "|" in ln) >= 2:
+        return False
+    opts = q.get("options") or []
+    vals = [str(o.get("text") or "").strip() for o in opts]
+    if vals and sum(1 for v in vals if _COMBO_OPT_RE.match(v)) >= 3:
+        return False
+    return True
+
+
+def render_question(
+    q: dict,
+    ch_qnum: int,
+    related_items: Optional[List[dict]] = None,
+    is_first: bool = False,
+) -> Tuple[str, str]:
+    ans_raw = (q.get("answer") or "?").strip().upper()
+    year = q["year"]
+    theme_short = clean_theme(q.get("topic") or "", q.get("theme"))
+    has_sol = bool(q.get("has_detailed_solution") and q.get("detailed_solution"))
+
+    opts = q.get("options") or []
+    max_opt_len = max((len(str(o.get("text") or "")) for o in opts), default=0)
+    opt_cls = "options two-up" if max_opt_len <= 18 else "options"
+    opts_html = "".join(
+        f'<div class="opt"><span class="opt-lbl">({esc(str(o.get("label", "")).lower())})</span> {esc(o.get("text", ""))}</div>'
+        for o in opts
+    )
+
+    blk_cls = "q-block first-q" if is_first else "q-block"
+    parts = [
+        f'<div class="{blk_cls}">',
+        '  <div class="q-head-wrap">',
+        '    <div class="q-meta">',
+        f'      <div class="q-id">Q{ch_qnum}.<span class="q-year">{year}</span></div>',
+        f'      <div class="q-theme">{esc(theme_short)}</div>' if theme_short else '      <div></div>',
+        '    </div>',
+        f'    <div class="q-stem">{format_stem(q.get("stem") or "")}</div>',
+        f'    <div class="{opt_cls}">{opts_html}</div>',
+        '    <div class="ans-strip">',
+        f'      <span class="ans-main">Answer: ({ans_raw.lower()})</span>',
+        '      <span class="ans-note">Answer key only</span>' if not has_sol else '      <span></span>',
+        '    </div>',
+        '  </div>',
+    ]
+
+    def related_html() -> str:
+        if not related_items:
+            return ""
+        segs = [
+            f'<span class="rel-ref">Ch. {it["ch"]:02d}, Q{it["q"]} ({it["year"]})</span> — {esc(it["label"])}'
+            for it in related_items
+        ]
+        return f'  <div class="rel-pyq"><span class="rel-lbl">Similar PYQs:</span> {" &nbsp;·&nbsp; ".join(segs)}</div>'
+
+    if not has_sol:
+        rh = related_html()
+        if rh:
+            parts.append(rh)
+        parts.append('</div>')
+        return "\n".join(parts), "key_only"
+
+    an = (q["detailed_solution"].get("analysis") or {})
+    single = is_single_concept(q)
+    sb = an.get("statementBreakdown") or []
+    ob = an.get("optionBreakdown") or []
+
+    # 1. Framed Key Terms Box BEFORE the solution
+    kws = an.get("keywords") or []
+    clean_kws = [k for k in kws if str(k.get("term") or "").strip() and str(k.get("shortNote") or "").strip()]
+    if clean_kws:
+        items = "".join(
+            f'<div class="q-term-item"><strong>{esc(str(k["term"]).strip())}:</strong> {esc(str(k["shortNote"]).strip())}</div>'
+            for k in clean_kws
+        )
+        parts.append(
+            '  <div class="q-terms-box">\n'
+            '    <div class="q-terms-hdr">Key Terms</div>\n'
+            f'    {items}\n'
+            '  </div>'
+        )
+
+    # 2. Strict de-duplication:
+    #    - Single-concept MCQ (stem + (a)-(d)) -> Option Analysis ONLY.
+    #    - Multi-statement / table / assertion-reason -> Statement Analysis ONLY.
+    show_sb = (not single and bool(sb)) or (single and not ob and bool(sb))
+    show_ob = (single and bool(ob)) or (not single and not sb and bool(ob))
+    kind = "single" if single else "multi"
+
+    if show_sb:
+        parts.append('  <div class="sol-sec">')
+        parts.append('    <div class="sol-lbl">Statement Analysis</div>')
+        for item in sb:
+            sno = item.get("statementNo", "")
+            ver = str(item.get("verdict") or "").strip()
+            exp = str(item.get("explanation") or "").strip()
+            is_ok = "correct" in ver.lower() and "incorrect" not in ver.lower()
+            v_cls = "v-ok" if is_ok else "v-no"
+            parts.append(
+                f'    <div class="stmt-row">'
+                f'<span class="stmt-head {v_cls}">Stmt. {esc(sno)} ({esc(ver)}):</span> '
+                f'{esc(exp)}</div>'
+            )
+        parts.append('  </div>')
+
+    if show_ob:
+        parts.append('  <div class="sol-sec">')
+        parts.append('    <div class="sol-lbl">Option Analysis</div>')
+        for item in ob:
+            lbl = str(item.get("label") or "").strip().lower()
+            ver = str(item.get("verdict") or "").strip()
+            exp = str(item.get("explanation") or "").strip()
+            is_ans = (lbl.upper() == ans_raw)
+            row_cls = "opt-an-row is-ans" if is_ans else "opt-an-row"
+            if ver in ("Correct Statement", "Incorrect Statement"):
+                prefix = f"({esc(lbl)}) {esc(ver)} (Answer):" if is_ans else f"({esc(lbl)}) {esc(ver)}:"
+            else:
+                tag_txt = "Correct" if is_ans else "Incorrect"
+                prefix = f"({esc(lbl)}) {esc(tag_txt)}:"
+            parts.append(
+                f'    <div class="{row_cls}">'
+                f'<span class="ob-head">{prefix}</span> '
+                f'{esc(exp)}</div>'
+            )
+        parts.append('  </div>')
+
+    # 3. Value Addition (NO taxonomy tags, NO inNews)
+    va = an.get("valueAddition") or []
+    if va:
+        parts.append('  <div class="sol-sec">')
+        parts.append('    <div class="sol-lbl">Value Addition</div>')
+        for grp in va:
+            if not isinstance(grp, dict):
+                continue
+            title = str(grp.get("title") or "").strip()
+            bullets = [re.sub(r"^[•·]\s*", "", str(b).strip()) for b in (grp.get("bullets") or []) if str(b).strip()]
+            if not title and not bullets:
+                continue
+            parts.append('    <div class="va-group">')
+            if title:
+                parts.append(f'      <div class="va-title">{esc(title)}</div>')
+            if bullets:
+                parts.append('      <ul class="va-list">')
+                for b in bullets:
+                    parts.append(f'        <li>{esc(b)}</li>')
+                parts.append('      </ul>')
+            parts.append('    </div>')
+        parts.append('  </div>')
+
+    # 4. Concept-based Related PYQs (omitted for unique/one-off questions)
+    rh = related_html()
+    if rh:
+        parts.append(rh)
+
+    parts.append('</div>')
+    return "\n".join(parts), kind
+
+
+def render_html_doc(title: str, body_html: str) -> str:
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{esc(title)}</title>
+<style>{CSS}</style>
+</head>
+<body>
+{body_html}
+</body>
+</html>
+"""
+
+
+def chrome_pdf(html_path: Path, pdf_path: Path) -> None:
+    cmd = [
+        CHROME,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-pdf-header-footer",
+        f"--print-to-pdf={pdf_path}",
+        f"file://{html_path}",
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 or not pdf_path.exists():
+        raise RuntimeError(f"Chrome failed on {html_path}: {res.stderr}")
+
+
+def build_front_matter(
+    chapters: List[Tuple[int, str, List[dict]]],
+    ch_pages: Dict[int, Tuple[int, int]],
+    ak_range: Tuple[int, int],
+    total_pages: int,
+    yr_counts: Dict[int, int],
+    display_title: str = "Indian Economy",
+    volume_label: str = "Volume I",
+    slug: str = "econ",
+    qr_base_url: str = "https://www.upscgpt.in",
+) -> str:
+    total_q = sum(len(qs) for _, _, qs in chapters)
+    total_sol = sum(
+        1 for _, _, qs in chapters for q in qs
+        if q.get("has_detailed_solution") and q.get("detailed_solution")
+    )
+    cover_qr = make_qr_svg(f"{qr_base_url.rstrip('/')}/bb/{slug}", size_mm=13.5, dark="#102442")
+    title_lines = display_title.split(" ", 1)
+    title_html = "<br>".join(esc(p) for p in title_lines) if len(title_lines) == 2 else esc(display_title)
+
+    cover = f"""
+<div class="cover-sheet">
+  <div class="bb-spine">
+    <div class="bb-spine-txt">UPSCGPT &nbsp;·&nbsp; The PYQ Blue Book &nbsp;·&nbsp; {esc(display_title)} &nbsp;·&nbsp; 2011–2026</div>
+  </div>
+  <div class="bb-main">
+    <div class="bb-inner">
+      <div class="bb-top">
+        <div class="bb-series-wrap">
+          <div class="bb-brand-pill"><span>upsc</span><span class="gpt">gpt</span><span class="star">&#10022;</span><span class="url">upscgpt.in</span></div>
+          <div class="bb-brand">The PYQ Blue Book</div>
+          <div class="bb-exam">UPSC Civil Services Prelims · GS Paper I</div>
+        </div>
+        <div class="bb-year-badge">2011–2026</div>
+      </div>
+
+      <div class="bb-hero">
+        <div class="bb-kicker">Subject Series · {esc(volume_label)}</div>
+        <h1 class="bb-title">{title_html}</h1>
+        <p class="bb-subtitle">Solved Previous Year Questions</p>
+        <div class="bb-ornament">
+          <div class="bb-orn-line"></div>
+          <div class="bb-orn-diamond"></div>
+          <div class="bb-orn-line"></div>
+        </div>
+      </div>
+
+      <div class="bb-features-band">
+        <div class="bb-feat-hdr">Inside This Edition</div>
+        <div class="bb-feat-grid">
+          <div class="bb-feat-card">
+            <div class="bb-feat-num">01</div>
+            <div class="bb-feat-title">Past 15+ Years PYQs</div>
+            <div class="bb-feat-desc">Complete Prelims archive from 2011 to 2026, arranged latest year first for quick trend reading.</div>
+          </div>
+          <div class="bb-feat-card">
+            <div class="bb-feat-num">02</div>
+            <div class="bb-feat-title">Chapter-wise &amp; Topic-wise</div>
+            <div class="bb-feat-desc">{len(chapters)} syllabus-ordered chapters covering every core area, with a consolidated answer key at the back.</div>
+          </div>
+          <div class="bb-feat-card">
+            <div class="bb-feat-num">03</div>
+            <div class="bb-feat-title">Official Answers · Explanation · Value Addition</div>
+            <div class="bb-feat-desc">Key terms before every solution, clear statement or option analysis, and high-yield exam extensions.</div>
+          </div>
+          <div class="bb-feat-card">
+            <div class="bb-feat-num">04</div>
+            <div class="bb-feat-title">Similar PYQs</div>
+            <div class="bb-feat-desc">Concept-linked cross-references connecting questions that test the same idea across years.</div>
+          </div>
+        </div>
+
+        <div class="bb-stats-bar">
+          <div>
+            <div class="bb-stat-val">{total_q}</div>
+            <div class="bb-stat-lbl">Questions</div>
+          </div>
+          <div class="bb-stat-mid">
+            <div class="bb-stat-val">{len(chapters)}</div>
+            <div class="bb-stat-lbl">Chapters</div>
+          </div>
+          <div>
+            <div class="bb-stat-val">2011–26</div>
+            <div class="bb-stat-lbl">Exam Span</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bb-footer">
+        <span>upscgpt.in &nbsp;·&nbsp; GS Paper I &nbsp;·&nbsp; Blue Book Edition</span>
+        <div class="bb-qr-wrap">
+          <div class="bb-qr-txt">Scan to Practice<br>Online on UPSCGPT</div>
+          <div class="bb-qr-box">{cover_qr}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+"""
+
+    toc_rows = []
+    for ch_no, topic, qs in chapters:
+        n_sol = sum(1 for q in qs if q.get("has_detailed_solution") and q.get("detailed_solution"))
+        sp, ep = ch_pages[ch_no]
+        pg_lbl = f"{sp}" if sp == ep else f"{sp}–{ep}"
+        sol_lbl = f"{n_sol}" if n_sol == len(qs) else f"{n_sol}*"
+        toc_rows.append(
+            f"<tr>"
+            f'<td class="toc-ch">Ch. {ch_no:02d}</td>'
+            f"<td>{esc(topic)}</td>"
+            f'<td class="c">{len(qs)}</td>'
+            f'<td class="c">{sol_lbl}</td>'
+            f'<td class="r toc-pg">{pg_lbl}</td>'
+            f"</tr>"
+        )
+    ak_lbl = f"{ak_range[0]}" if ak_range[0] == ak_range[1] else f"{ak_range[0]}–{ak_range[1]}"
+    toc_rows.append(
+        f"<tr>"
+        f'<td class="toc-ch">App.</td>'
+        f"<td>Consolidated Answer Key (Ch. 01–{len(chapters):02d})</td>"
+        f'<td class="c">{total_q}</td>'
+        f'<td class="c">—</td>'
+        f'<td class="r toc-pg">{ak_lbl}</td>'
+        f"</tr>"
+    )
+    toc_rows.append(
+        f'<tr class="toc-total">'
+        f'<td colspan="2">Total · {len(chapters)} Chapters + Answer Key</td>'
+        f'<td class="c">{total_q}</td>'
+        f'<td class="c">{total_sol}</td>'
+        f'<td class="r">{total_pages} pp.</td>'
+        f"</tr>"
+    )
+
+    years = sorted(yr_counts.keys())
+
+    def make_yr_table(ylist: List[int]) -> str:
+        ths = "".join(f"<th>{y}</th>" for y in ylist)
+        tds = "".join(f"<td>{yr_counts[y]}</td>" for y in ylist)
+        return (
+            f'<table class="yr-grid">'
+            f"<tr><th style='width:52pt;'>Year</th>{ths}</tr>"
+            f"<tr><td class='lbl'>Questions</td>{tds}</tr>"
+            f"</table>"
+        )
+
+    max_ch = max(len(qs) for _, _, qs in chapters)
+    bars = []
+    for ch_no, topic, qs in sorted(chapters, key=lambda x: -len(x[2])):
+        pct = 100.0 * len(qs) / max_ch
+        bars.append(
+            f'<div class="bar-row">'
+            f'<div class="bar-lbl">{esc(topic)}</div>'
+            f'<div class="bar-track"><div class="bar-fill" style="width:{pct:.1f}%;"></div></div>'
+            f'<div class="bar-val">{len(qs)}</div>'
+            f'</div>'
+        )
+
+    toc_page = f"""
+<h2 class="toc-title">Contents</h2>
+<table class="toc-table">
+  <thead>
+    <tr>
+      <th style="width:42pt;">Ch.</th>
+      <th>Chapter Title (Syllabus Order)</th>
+      <th class="c" style="width:52pt;">Questions</th>
+      <th class="c" style="width:46pt;">Solved</th>
+      <th class="r" style="width:58pt;">Pages</th>
+    </tr>
+  </thead>
+  <tbody>
+    {"".join(toc_rows)}
+  </tbody>
+</table>
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:7pt;color:#444444;margin:-5pt 0 8pt 0;">
+  * Asterisk indicates chapters with older questions carrying official answer keys only ({total_sol} solved, {total_q - total_sol} key-only).
+</div>
+<div class="sub-heading">Year-Wise Distribution (2011–2026)</div>
+{make_yr_table(years[:8])}
+{make_yr_table(years[8:])}
+<div class="sub-heading">Chapter-Wise Weightage (Total = {total_q} Questions)</div>
+<div>{"".join(bars)}</div>
+<div class="legend-note">
+  <strong>Reading Order:</strong> Questions flow continuously across two columns from <strong>2026 down to 2011</strong> inside each chapter. After each question's options and answer key, a framed <strong>Key Terms</strong> box appears first, followed by <em>Statement Analysis</em> or <em>Option Analysis</em>, <em>Value Addition</em>, and concept-linked <em>Similar PYQs</em> where applicable. Scan any chapter QR code to practice interactively on <strong>upscgpt.in</strong>.
+</div>
+"""
+    return cover + toc_page
+
+
+def build_back_matter(
+    chapters: List[Tuple[int, str, List[dict]]],
+    display_title: str,
+    subject_key: str,
+    slug: str,
+    qr_base_url: str,
+    need_spacer_page: bool = True,
+) -> Tuple[str, int]:
+    """Build 1-page Revision Tracker (when need_spacer_page=True to keep total pages even) + Back Cover."""
+    parts = []
+    bm_count = 1
+    if need_spacer_page:
+        bm_count = 2
+        rev_rows = []
+        for ch_no, topic, qs in chapters:
+            rev_rows.append(
+                f"<tr>"
+                f'<td class="toc-ch">Ch. {ch_no:02d}</td>'
+                f"<td>{esc(topic)}</td>"
+                f'<td class="c">{len(qs)}</td>'
+                f'<td class="c"><span class="chk-sq"></span></td>'
+                f'<td class="c"><span class="chk-sq"></span></td>'
+                f'<td class="c"><span class="chk-sq"></span></td>'
+                f'<td class="c">____ / {len(qs)}</td>'
+                f"</tr>"
+            )
+        notes_lines = "".join('<div class="note-line"></div>' for _ in range(max(4, 14 - len(chapters) // 2)))
+        parts.append(f"""
+<h2 class="rev-title">Revision Tracker &amp; Mistake Log</h2>
+<p class="rev-sub">Track 3 full revisions of <strong>{esc(display_title)}</strong> and log high-yield trap areas before Prelims.</p>
+<table class="rev-table">
+  <thead>
+    <tr>
+      <th style="width:38pt;">Ch.</th>
+      <th>Chapter</th>
+      <th class="c" style="width:34pt;">Qs</th>
+      <th class="c" style="width:36pt;">Rev 1</th>
+      <th class="c" style="width:36pt;">Rev 2</th>
+      <th class="c" style="width:36pt;">Rev 3</th>
+      <th class="c" style="width:54pt;">Score</th>
+    </tr>
+  </thead>
+  <tbody>{"".join(rev_rows)}</tbody>
+</table>
+<div class="notes-box">
+  <div class="notes-box-hdr">Personal High-Yield Traps &amp; Last-Week Revision Notes</div>
+  {notes_lines}
+</div>
+""")
+
+    main_qr = make_qr_svg(f"{qr_base_url.rstrip('/')}/bb/{slug}", size_mm=21.0, dark="#102442")
+    vols = [
+        ("Vol. I", "Indian Economy", "Economy"),
+        ("Vol. II", "Indian Polity", "Indian Polity"),
+        ("Vol. III", "Environment & Ecology", "Environment"),
+        ("Vol. IV", "Geography", "Geography"),
+        ("Vol. V", "Agriculture", "Agriculture"),
+        ("Vol. VI", "Modern History", "Modern History"),
+        ("Vol. VII", "Science & Technology", "Science & Technology"),
+        ("Vol. VIII", "Art, Culture & Ancient", "Art & Culture"),
+    ]
+    vol_cards = "".join(
+        f'<div class="back-vol{" active" if s == subject_key else ""}">'
+        f'<div class="back-vol-num">{v}</div>'
+        f'<div class="back-vol-name">{n}</div>'
+        f'</div>'
+        for v, n, s in vols
+    )
+    parts.append(f"""
+<div class="back-cover">
+  <div class="back-main">
+    <div class="bb-inner">
+      <div class="bb-top">
+        <div class="bb-series-wrap">
+          <div class="bb-brand-pill"><span>upsc</span><span class="gpt">gpt</span><span class="star">&#10022;</span><span class="url">upscgpt.in</span></div>
+          <div class="bb-brand">The PYQ Blue Book Series</div>
+        </div>
+        <div class="bb-year-badge">2011–2026</div>
+      </div>
+
+      <div>
+        <div class="bb-feat-hdr" style="margin-bottom:4mm;">Complete Prelims Subject Series</div>
+        <div class="back-series-grid">{vol_cards}</div>
+      </div>
+
+      <div style="border-top:1pt solid #14325c;border-bottom:1pt solid #14325c;padding:6mm 0;display:flex;align-items:center;justify-content:space-between;gap:8mm;">
+        <div style="flex:1;">
+          <div style="font-family:Georgia,serif;font-size:13pt;font-weight:700;color:#0e2444;margin-bottom:2.5mm;">Practice Online with Mock Simulator &amp; Interactive Atlas</div>
+          <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:8pt;line-height:1.5;color:#364b68;">
+            &bull; Attempt chapter-wise drills &amp; full-length timed mocks (-0.33 marking)<br>
+            &bull; Explore 16-year trend analytics &amp; Places in News Atlas<br>
+            &bull; Build your Daily 10-Question Prelims Streak at <strong>upscgpt.in</strong>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <div class="bb-qr-box" style="display:inline-block;">{main_qr}</div>
+          <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:6.5pt;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#14325c;margin-top:2pt;">upscgpt.in/bb/{esc(slug)}</div>
+        </div>
+      </div>
+
+      <div class="bb-footer">
+        <span>upscgpt.in &nbsp;·&nbsp; Built for Serious UPSC Aspirants</span>
+        <span>nikhil@upscgpt.in</span>
+      </div>
+    </div>
+  </div>
+  <div class="bb-spine">
+    <div class="bb-spine-txt">UPSCGPT &nbsp;·&nbsp; The PYQ Blue Book &nbsp;·&nbsp; {esc(display_title)}</div>
+  </div>
+</div>
+""")
+    return "\n".join(parts), bm_count
+
+
+def build_answer_key(chapters: List[Tuple[int, str, List[dict]]]) -> str:
+    parts = [
+        '<div class="ch-opener">',
+        '  <div class="ch-kicker">Appendix</div>',
+        '  <div class="ch-title-row">',
+        '    <h1 class="ch-title">Consolidated Answer Key</h1>',
+        '    <div class="ch-meta">All 260 Questions · Chapters 01–15</div>',
+        '  </div>',
+        '</div>',
+    ]
+    for ch_no, topic, qs in chapters:
+        cells = [
+            f'<div class="ak-cell"><span class="ak-q">Q{idx} ({str(q["year"])[2:]})</span><span class="ak-a">{esc((q.get("answer") or "?").strip().upper())}</span></div>'
+            for idx, q in enumerate(qs, start=1)
+        ]
+        parts.append('<div class="ak-chapter">')
+        parts.append(f'  <div class="ak-ch-title">Ch. {ch_no:02d} · {esc(topic)} ({len(qs)} Questions)</div>')
+        parts.append(f'  <div class="ak-grid">{"".join(cells)}</div>')
+        parts.append('</div>')
+    return "\n".join(parts)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build 2-column UPSCGPT PYQ Blue Book PDF")
+    parser.add_argument("--subject", default="Economy", help="Source subject name in JSON (e.g. Economy, Indian Polity)")
+    parser.add_argument("--title", default=None, help="Display title on cover/headers")
+    parser.add_argument("--volume", default=None, help="Volume label (e.g. Volume I)")
+    parser.add_argument("--slug", default=None, help="Short QR redirect slug (e.g. econ)")
+    parser.add_argument("--src", type=Path, default=DEFAULT_SRC_JSON, help="Path to PYQ JSON export")
+    parser.add_argument("--related-map", type=Path, default=None, help="Path to curated related PYQs JSON")
+    parser.add_argument("--out", type=Path, default=None, help="Output PDF path")
+    parser.add_argument("--qr-base-url", default="https://www.upscgpt.in", help="Base URL for QR redirects")
+    parser.add_argument("--no-back-matter", action="store_true", help="Omit revision tracker & back cover")
+    args = parser.parse_args()
+
+    subj_key = args.subject
+    def_title, def_vol, def_slug = SUBJECT_DEFAULTS.get(subj_key, (subj_key, "Subject Edition", re.sub(r"[^a-z0-9]+", "-", subj_key.lower()).strip("-")))
+    display_title = args.title or def_title
+    volume_label = args.volume or def_vol
+    slug = args.slug or def_slug
+    qr_base = args.qr_base_url.rstrip("/")
+
+    rel_json = args.related_map
+    if rel_json is None and subj_key == "Economy":
+        rel_json = DEFAULT_RELATED_JSON
+
+    out_pdf = args.out or (REPO_DIR / "out" / f"UPSCGPT_{display_title.replace(' ', '_')}_PYQ_BlueBook_2011-2026.pdf")
+    work_dir = DEFAULT_WORK_DIR / slug
+    preview_dir = DEFAULT_PREVIEW_DIR / slug
+    work_dir.mkdir(parents=True, exist_ok=True)
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    out_pdf.parent.mkdir(parents=True, exist_ok=True)
+
+    raw = json.load(open(args.src, encoding="utf-8"))
+    related_map: Dict[str, List[dict]] = json.load(open(rel_json, encoding="utf-8")) if (rel_json and rel_json.exists()) else {}
+    subj_rows = [r for r in raw if r.get("subject") == subj_key]
+    assert len(subj_rows) > 0, f"No questions found for subject={subj_key!r}"
+
+    by_topic: Dict[str, List[dict]] = defaultdict(list)
+    min_order: Dict[str, int] = {}
+    for r in subj_rows:
+        t = r.get("topic") or "Miscellaneous"
+        by_topic[t].append(r)
+        so = r.get("syllabus_order") if r.get("syllabus_order") is not None else 99999
+        min_order[t] = min(min_order.get(t, 99999), so)
+
+    chapters: List[Tuple[int, str, List[dict]]] = []
+    for ch_no, topic in enumerate(sorted(by_topic.keys(), key=lambda t: (min_order[t], t)), start=1):
+        qs = sorted(by_topic[topic], key=lambda q: (-q["year"], q.get("question_no") or 0))
+        chapters.append((ch_no, topic, qs))
+
+    yr_counts = Counter(r["year"] for r in subj_rows)
+    footer_brand = f"UPSCGPT  ·  upscgpt.in  ·  {display_title} PYQs (2011–2026)"
+
+    ch_pdfs: List[Tuple[int, str, Path, int]] = []
+    ch_pages: Dict[int, Tuple[int, int]] = {}
+    cur_pg = 3
+
+    kind_counts: Counter = Counter()
+    print(f"Rendering {len(chapters)} chapters for {display_title} ({len(subj_rows)} Qs, UPSCGPT branded + QRs)...")
+    for ch_no, topic, qs in chapters:
+        n_sol = sum(1 for q in qs if q.get("has_detailed_solution") and q.get("detailed_solution"))
+        meta_str = f"{len(qs)} Questions · {n_sol} Solved" if n_sol == len(qs) else f"{len(qs)} Questions · {n_sol} Solved, {len(qs)-n_sol} Key Only"
+        yrs = sorted({q["year"] for q in qs})
+        yr_span = f"{yrs[0]}–{yrs[-1]}" if len(yrs) > 1 else str(yrs[0])
+        ch_qr = make_qr_svg(f"{qr_base}/bb/{slug}-{ch_no:02d}", size_mm=11.0, dark="#111111")
+
+        q_blocks = []
+        for idx, q in enumerate(qs, start=1):
+            code = f"C{ch_no:02d}Q{idx:02d}"
+            html_blk, knd = render_question(q, idx, related_items=related_map.get(code), is_first=(idx == 1))
+            q_blocks.append(html_blk)
+            kind_counts[knd] += 1
+        body = (
+            '<div class="two-col">\n'
+            '<div class="ch-opener">\n'
+            '  <div class="ch-opener-left">\n'
+            f'    <div class="ch-kicker">Chapter {ch_no:02d} of {len(chapters)} · {yr_span}</div>\n'
+            '    <div class="ch-title-row">\n'
+            f'      <h1 class="ch-title">{esc(topic)}</h1>\n'
+            f'      <div class="ch-meta">{esc(meta_str)}</div>\n'
+            '    </div>\n'
+            '  </div>\n'
+            '  <div class="ch-opener-qr">\n'
+            f'    {ch_qr}\n'
+            '    <div class="ch-qr-cap">Scan to<br>Practice<br>Chapter</div>\n'
+            '  </div>\n'
+            '</div>\n'
+            + "\n".join(q_blocks)
+            + "\n</div>"
+        )
+
+        html_path = work_dir / f"ch_{ch_no:02d}.html"
+        pdf_path = work_dir / f"ch_{ch_no:02d}.pdf"
+        html_path.write_text(render_html_doc(f"Ch. {ch_no:02d} — {topic}", body), encoding="utf-8")
+        chrome_pdf(html_path, pdf_path)
+
+        d = fitz.open(pdf_path)
+        np = len(d)
+        d.close()
+        ch_pages[ch_no] = (cur_pg, cur_pg + np - 1)
+        ch_pdfs.append((ch_no, topic, pdf_path, np))
+        print(f"  Ch. {ch_no:02d} {topic:<44} -> {np:>2} pp (pp. {cur_pg}–{cur_pg + np - 1})")
+        cur_pg += np
+
+    ak_html = work_dir / "answer_key.html"
+    ak_pdf = work_dir / "answer_key.pdf"
+    ak_html.write_text(render_html_doc("Consolidated Answer Key", build_answer_key(chapters)), encoding="utf-8")
+    chrome_pdf(ak_html, ak_pdf)
+    d_ak = fitz.open(ak_pdf)
+    ak_np = len(d_ak)
+    d_ak.close()
+    ak_range = (cur_pg, cur_pg + ak_np - 1)
+
+    bm_pdf = work_dir / "back_matter.pdf"
+    bm_np = 0
+    if not args.no_back_matter:
+        pages_before_bm = ak_range[1]
+        need_spacer = (pages_before_bm % 2 == 0)
+        bm_html_str, bm_np = build_back_matter(chapters, display_title, subj_key, slug, qr_base, need_spacer_page=need_spacer)
+        bm_html = work_dir / "back_matter.html"
+        bm_html.write_text(render_html_doc(f"{display_title} — Revision & Back Cover", bm_html_str), encoding="utf-8")
+        chrome_pdf(bm_html, bm_pdf)
+        d_bm = fitz.open(bm_pdf)
+        bm_np = len(d_bm)
+        d_bm.close()
+
+    total_pages = ak_range[1] + bm_np
+    print(f"  App.   Consolidated Answer Key                      -> {ak_np:>2} pp (pp. {ak_range[0]}–{ak_range[1]})")
+    if bm_np:
+        print(f"  Back   Revision Tracker + UPSCGPT Back Cover        -> {bm_np:>2} pp (pp. {ak_range[1] + 1}–{total_pages})")
+
+    fm_html = work_dir / "front_matter.html"
+    fm_pdf = work_dir / "front_matter.pdf"
+    fm_html.write_text(
+        render_html_doc(
+            f"{display_title} — UPSCGPT PYQ Blue Book (2011–2026)",
+            build_front_matter(chapters, ch_pages, ak_range, total_pages, yr_counts, display_title, volume_label, slug, qr_base),
+        ),
+        encoding="utf-8",
+    )
+    chrome_pdf(fm_html, fm_pdf)
+    d_fm = fitz.open(fm_pdf)
+    assert len(d_fm) == 2, f"Front matter spilled to {len(d_fm)} pages!"
+    d_fm.close()
+
+    # Merge
+    master = fitz.open()
+    page_section: List[Tuple[str, str]] = []
+
+    d_fm = fitz.open(fm_pdf)
+    master.insert_pdf(d_fm)
+    d_fm.close()
+    page_section.append(("", ""))
+    page_section.append(("Contents & Weightage", footer_brand))
+
+    for ch_no, topic, pdf_path, np in ch_pdfs:
+        dc = fitz.open(pdf_path)
+        master.insert_pdf(dc)
+        dc.close()
+        for _ in range(np):
+            page_section.append((f"Ch. {ch_no:02d}: {topic}", footer_brand))
+
+    d_ak = fitz.open(ak_pdf)
+    master.insert_pdf(d_ak)
+    d_ak.close()
+    for _ in range(ak_np):
+        page_section.append(("Appendix: Consolidated Answer Key", footer_brand))
+
+    if bm_np:
+        d_bm = fitz.open(bm_pdf)
+        master.insert_pdf(d_bm)
+        d_bm.close()
+        if bm_np == 2:
+            page_section.append(("Revision Tracker & Mistake Log", footer_brand))
+        page_section.append(("", ""))
+
+    # Stamp crisp vector headers & continuous page numbers
+    margin_x = 8.5 * 72.0 / 25.4
+    hdr_y = 21.0
+    hdr_line_y = 25.0
+    ftr_line_y = A4_H - 27.0
+    ftr_y = A4_H - 17.5
+    gray_txt = (0.28, 0.28, 0.28)
+    gray_rule = (0.55, 0.55, 0.55)
+    hdr_left_txt = f"{display_title.upper()}  ·  UPSC CSE PRELIMS (2011–2026)"
+
+    for i in range(1, len(master)):
+        right_hdr, left_ftr = page_section[i]
+        if not right_hdr and not left_ftr:
+            continue
+        pg = master[i]
+        w = pg.rect.width
+        pg.draw_line(fitz.Point(margin_x, hdr_line_y), fitz.Point(w - margin_x, hdr_line_y), color=gray_rule, width=0.45)
+        pg.insert_text(fitz.Point(margin_x, hdr_y), hdr_left_txt, fontsize=6.6, fontname="helv", color=gray_txt)
+        rw = fitz.get_text_length(right_hdr, fontname="helv", fontsize=6.6)
+        pg.insert_text(fitz.Point(w - margin_x - rw, hdr_y), right_hdr, fontsize=6.6, fontname="helv", color=gray_txt)
+
+        pg.draw_line(fitz.Point(margin_x, ftr_line_y), fitz.Point(w - margin_x, ftr_line_y), color=gray_rule, width=0.45)
+        pg.insert_text(fitz.Point(margin_x, ftr_y), left_ftr, fontsize=6.6, fontname="helv", color=gray_txt)
+        pnum = f"Page {i + 1} of {total_pages}"
+        pw = fitz.get_text_length(pnum, fontname="helv", fontsize=6.7)
+        pg.insert_text(fitz.Point(w - margin_x - pw, ftr_y), pnum, fontsize=6.7, fontname="helv", color=(0.1, 0.1, 0.1))
+
+    # Bookmarks + clickable TOC links
+    toc = [[1, "Cover", 1], [1, "Contents & Weightage", 2]]
+    for ch_no, topic, _, _ in ch_pdfs:
+        toc.append([1, f"Ch. {ch_no:02d}: {topic}", ch_pages[ch_no][0]])
+    toc.append([1, "Appendix: Consolidated Answer Key", ak_range[0]])
+    if bm_np == 2:
+        toc.append([1, "Revision Tracker & Mistake Log", ak_range[1] + 1])
+    if bm_np:
+        toc.append([1, "Back Cover", total_pages])
+    master.set_toc(toc)
+
+    toc_pg = master[1]
+    for ch_no, topic, _, _ in ch_pdfs:
+        hits = [r for r in toc_pg.search_for(topic) if 45 < r.y0 < 470]
+        if hits:
+            r = hits[0]
+            toc_pg.insert_link({"kind": fitz.LINK_GOTO, "from": fitz.Rect(margin_x, r.y0 - 2.5, toc_pg.rect.width - margin_x, r.y1 + 2.5), "page": ch_pages[ch_no][0] - 1})
+    ak_hits = [r for r in toc_pg.search_for("Consolidated Answer Key") if 45 < r.y0 < 490]
+    if ak_hits:
+        r = ak_hits[0]
+        toc_pg.insert_link({"kind": fitz.LINK_GOTO, "from": fitz.Rect(margin_x, r.y0 - 2.5, toc_pg.rect.width - margin_x, r.y1 + 2.5), "page": ak_range[0] - 1})
+
+    # Make Q#. [YEAR] headers clickable to /bb/q/<id> + Similar PYQs clickable inside PDF
+    q_page_lookup: Dict[Tuple[int, int], int] = {}
+    q_id_lookup: Dict[Tuple[int, int], str] = {
+        (ch_no, idx): str(q.get("id") or "")
+        for ch_no, _, qs in chapters
+        for idx, q in enumerate(qs, start=1)
+        if q.get("id")
+    }
+    q_hdr_re = re.compile(r"\bQ(\d+)\.\s*\n?\s*(20\d{2})\b")
+    linked_q_urls = 0
+    for ch_no, _, _, _ in ch_pdfs:
+        sp, ep = ch_pages[ch_no]
+        for p_idx in range(sp - 1, ep):
+            pg = master[p_idx]
+            txt = pg.get_text()
+            for m in q_hdr_re.finditer(txt):
+                qn = int(m.group(1))
+                if (ch_no, qn) not in q_page_lookup:
+                    q_page_lookup[(ch_no, qn)] = p_idx
+                qid = q_id_lookup.get((ch_no, qn))
+                if qid:
+                    for rect in pg.search_for(f"Q{qn}."):
+                        if rect.height < 13.0:
+                            pg.insert_link({
+                                "kind": fitz.LINK_URI,
+                                "from": fitz.Rect(rect.x0 - 1, rect.y0 - 1, rect.x1 + 28, rect.y1 + 1),
+                                "uri": f"{qr_base}/bb/q/{qid}",
+                            })
+                            linked_q_urls += 1
+                            break
+
+    rel_ref_re = re.compile(r"Ch\.\s*(\d+),\s*Q(\d+)\s*\(\d{4}\)")
+    linked_rel = 0
+    for p_idx in range(2, ak_range[0] - 1):
+        pg = master[p_idx]
+        hits = pg.search_for("SIMILAR PYQS:")
+        if not hits:
+            continue
+        txt = pg.get_text()
+        for m in rel_ref_re.finditer(txt):
+            tgt_ch, tgt_q = int(m.group(1)), int(m.group(2))
+            tgt_pg = q_page_lookup.get((tgt_ch, tgt_q), ch_pages.get(tgt_ch, (1, 1))[0] - 1)
+            ref_str = m.group(0)
+            for rect in pg.search_for(ref_str):
+                if rect.height < 11.5:
+                    pg.insert_link({"kind": fitz.LINK_GOTO, "from": rect, "page": tgt_pg})
+                    linked_rel += 1
+    print(f"      Inserted {linked_q_urls} clickable question URLs (/bb/q/<id>) & {linked_rel} Similar PYQ PDF links")
+
+    master.set_metadata({
+        "title": f"{display_title} — UPSCGPT PYQ Blue Book (2011–2026)",
+        "subject": f"{len(subj_rows)} Questions · UPSCGPT Print & Digital Edition",
+        "author": "UPSCGPT (upscgpt.in)",
+    })
+    master.save(out_pdf, garbage=4, deflate=True)
+    master.close()
+
+    print(f"\nDONE: {out_pdf}")
+    print(f"      {total_pages} pages ({(total_pages + 1) // 2} duplex sheets) · {out_pdf.stat().st_size:,} bytes · {len(toc)} bookmarks")
+    print(f"      Modes: single-concept (Option Analysis)={kind_counts['single']}, multi-stmt (Statement Analysis)={kind_counts['multi']}, key_only={kind_counts['key_only']}")
+
+    # Previews
+    check = fitz.open(out_pdf)
+    preview_idxs = [0, 1, ch_pages[1][0] - 1, ch_pages[min(6, len(chapters))][0] - 1, ak_range[0] - 1]
+    if bm_np:
+        preview_idxs.append(total_pages - 2 if bm_np == 2 else total_pages - 1)
+        preview_idxs.append(total_pages - 1)
+    for idx in sorted(set(i for i in preview_idxs if 0 <= i < len(check))):
+        check[idx].get_pixmap(dpi=120).save(preview_dir / f"page_{idx + 1:03d}.png")
+    check.close()
+    print(f"Rendered visual QA PNGs to {preview_dir}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,93 @@
+import { NextResponse } from 'next/server';
+import prisma from '@/lib/prisma';
+
+const APP_BASE = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'https://www.upscgpt.in';
+
+const SUBJECT_MAP = {
+  econ: 'Economy',
+  economy: 'Economy',
+  polity: 'Indian Polity',
+  env: 'Environment',
+  environment: 'Environment',
+  geo: 'Geography',
+  geography: 'Geography',
+  agri: 'Agriculture',
+  agriculture: 'Agriculture',
+  modern: 'Modern History',
+  'modern-history': 'Modern History',
+  sci: 'Science & Technology',
+  snt: 'Science & Technology',
+  art: 'Art & Culture',
+  ancient: 'Ancient History',
+  medieval: 'Medieval History',
+};
+
+// Syllabus-ordered chapter lists matching Blue Book chapter numbering (01..N)
+const SUBJECT_CHAPTERS = {
+  Economy: [
+    'Basic Economic Concepts',
+    'National Income & Growth',
+    'Inflation',
+    'Planning',
+    'Poverty, Unemployment & Human Development',
+    'Banking & RBI',
+    'Monetary Policy',
+    'Capital Markets & Financial Instruments',
+    'Fiscal Policy & Budget',
+    'Taxation & GST',
+    'Balance of Payments & Exchange Rate',
+    'International Economic Organisations & Trade',
+    'Foreign Investment',
+    'Industry & Infrastructure',
+    'Social Sector Schemes',
+  ],
+};
+
+async function resolveTopicForChapter(subject, chapterIndex1Based) {
+  const staticList = SUBJECT_CHAPTERS[subject];
+  if (staticList && staticList[chapterIndex1Based - 1]) {
+    return staticList[chapterIndex1Based - 1];
+  }
+  const rows = await prisma.questionDraft.findMany({
+    where: {
+      status: 'PUBLISHED',
+      srcSubject: subject,
+      examName: { in: ['UPSC CSE Pre', 'UPSC_CSE_PRE'] },
+    },
+    select: { srcTopic: true },
+  });
+  const topics = Array.from(new Set(rows.map((r) => r.srcTopic || 'Miscellaneous'))).sort();
+  return topics[chapterIndex1Based - 1] || null;
+}
+
+export async function GET(_req, { params }) {
+  const { code } = await params;
+  const raw = decodeURIComponent(String(code || '')).trim().toLowerCase();
+
+  // Match <subj>-<ch> (e.g. econ-06) or <subj> (e.g. econ)
+  const chMatch = raw.match(/^([a-z-]+)-(\d{1,2})$/);
+  const subjKey = chMatch ? chMatch[1] : raw;
+  const chNum = chMatch ? Number.parseInt(chMatch[2], 10) : null;
+  const subject = SUBJECT_MAP[subjKey];
+
+  if (!subject) {
+    return NextResponse.redirect(`${APP_BASE}/prelims/pyq?utm_source=bluebook&utm_medium=qr&utm_campaign=bb_fallback`, 302);
+  }
+
+  const url = new URL(`${APP_BASE}/prelims/pyq`);
+  url.searchParams.set('subject', subject);
+  url.searchParams.set('utm_source', 'bluebook');
+  url.searchParams.set('utm_medium', 'qr');
+
+  if (chNum && chNum >= 1) {
+    const topic = await resolveTopicForChapter(subject, chNum).catch(() => null);
+    if (topic) {
+      url.searchParams.set('topic', topic);
+    }
+    url.searchParams.set('utm_campaign', `bb_${subjKey}_ch${String(chNum).padStart(2, '0')}`);
+  } else {
+    url.searchParams.set('utm_campaign', `bb_${subjKey}_cover`);
+  }
+
+  return NextResponse.redirect(url.toString(), 302);
+}

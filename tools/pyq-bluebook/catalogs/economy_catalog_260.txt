@@ -1,0 +1,290 @@
+
+## Ch.01 Basic Economic Concepts (14 Qs)
+C01Q01|2026|ans=A|An e-commerce revenue model where the seller has control over pricing but doesn't keep products in stock and instead transfers customer orders and shipment [Digital Economy & E-Commerce Business Models]
+C01Q02|2026|ans=C|Which of the following statements about insurance in aviation sector is/are correct ? 1. 'Aviation Hull Insurance' covers the physical aircraft, including  [Aviation Insurance & International Carrier Liability Framework]
+C01Q03|2025|ans=B|With reference to the Government of India, consider the following information : Organization / Some of its functions / It works under I. Directorate of Enf [Economic Administration & Enforcement Bodies — Revenue Intelligence & Economic Offences]
+C01Q04|2024|ans=A|Consider the following airports : 1. Donyi Polo Airport 2. Kushinagar International Airport 3. Vijayawada International Airport In the recent past, which o [Infrastructure Investment: Greenfield vs. Brownfield Projects]
+C01Q05|2024|ans=D|The total fertility rate in an economy is defined as : [Demography & Total Fertility Rate (TFR)]
+C01Q06|2024|ans=B|With reference to the sectors of the Indian economy, consider the following pairs : Economic activity / Sector 1. Storage of agricultural produce / Seconda [Sectors of the Economy (Primary, Secondary, Tertiary)]
+C01Q07|2024|ans=B|With reference to physical capital in Indian economy, consider the following pairs : Items / Category 1. Farmer's plough / Working capital 2. Computer / Fi [Factors of Production & Physical Capital (Fixed vs. Working Capital)]
+C01Q08|2024|ans=B|With reference to the Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) Yojana, consider the following statements : 1. The entry age group for enrolment in the  [Social Security Schemes: PM-SYM Yojana]
+C01Q09|2023|ans=C|Consider the investments in the following assets: 1. Brand recognition 2. Inventory 3. Intellectual property 4. Mailing list of clients How many of the abo [Capital Formation: Tangible vs. Intangible Assets]
+C01Q10|2021|ans=A|Consider the following statements: Other things remaining unchanged market demand for a good might increase if: 1. Price of its substitute increases 2. Pri [Demand Theory & Determinants of Demand]
+C01Q11|2019|ans=B|With reference to land reforms in independent India, which one of the following statements is correct? [Land Reforms & Agricultural Restructuring]
+C01Q12|2019|ans=D|Consider the following statements: 1. Most of India's external debt is owed by governmental entities. 2. All of India's external debt is denominated in US  [Balance of Payments: Composition & Currency Profile of India's External Debt]
+C01Q13|2019|ans=D|In the context of any country, which one of the following would be considered as part of its social capital? [Forms of Capital: Social Capital vs. Human and Physical Capital]
+C01Q14|2013|ans=B|Supply of money remaining the same when there is an increase in demand for money, there will be [Monetary Economics & Keynesian Money Theory]
+
+## Ch.02 National Income & Growth (6 Qs)
+C02Q01|2018|ans=C|Consider the following statements: Human capital formation as a concept is better explained in terms of a process which enables 1. individuals of a country [Human Capital Formation vs. Physical & Financial Wealth]
+C02Q02|2018|ans=C|Increase in absolute and per capita real GNP do not connote a higher level of economic development, if [Economic Growth vs. Economic Development]
+C02Q03|2018|ans=D|Despite being a high saving economy, capital formation may not result in significant increase in output due to [Capital Accumulation & Incremental Capital-Output Ratio (ICOR)]
+C02Q04|2013|ans=C|Economic growth in country X will necessarily have to occur if [Determinants of Economic Growth & Capital Formation]
+C02Q05|2013|ans=D|The national income of a country for a given period is equal to the [Concepts & Measurement of National Income]
+C02Q06|2011|ans=B|Economic growth is usually coupled with [Price Stability & Inflation]
+
+## Ch.03 Inflation (13 Qs)
+C03Q01|2022|ans=C|With reference to the Indian economy, consider the following statements: 1. An increase in Nominal Effective Exchange Rate (NEER) indicates the appreciatio [External Sector & Exchange Rate Indices]
+C03Q02|2022|ans=B|With reference to the Indian economy, consider the following statements: 1. If the inflation is too high, Reserve Bank of India (RBI) is likely to buy gove [Monetary Policy Operations & Forex Interventions]
+C03Q03|2022|ans=A|With reference to the Indian economy, what are the advantages of Inflation-Indexed Bonds (IIBs)"? 1. Government can reduce the coupon rates on its borrowin [Debt Instruments & Inflation-Indexed Bonds (IIBs)]
+C03Q04|2022|ans=D|In India which one of the following is responsible for maintaining for prices stability by controlling inflation? [Monetary Policy Framework & Price Stability]
+C03Q05|2021|ans=D|Which one of the following is likely to be the most inflationary in its effects? [Deficit Financing & Money Supply Expansion]
+C03Q06|2021|ans=A|With reference to Indian economy, demand- pull inflation can be caused/ increased by which of the following? 1. Expansionary policies 2. Fiscal stimulus 3. [Demand-Pull vs. Cost-Push Inflation]
+C03Q07|2021|ans=D|Indian Government bond yields are influenced by which of the following? 1. Action of the United States Federal Reserve. 2. Action of the Reserve Bank of In [Financial Markets — Government Bond Yield Dynamics & Monetary Policy Spillovers]
+C03Q08|2020|ans=A|Consider the following statements 1. The weightage of food in Consumer Price Index (CPI) is higher than that in Wholesale Price Index (WPI). 2. The WPI doe [Inflation Indices — Comprehensive CPI vs. WPI Architecture]
+C03Q09|2016|ans=A|The term ‘Core Banking Solution’ is sometimes seen in the news. Which of the following statements best describes/describe this term? 1. It is a network of  [Banking Sector — Digital Infrastructure & Core Banking Solution (CBS)]
+C03Q10|2015|ans=C|With reference to inflation in India, which of the following statements is correct? [Monetary Transmission & Inflation Control Mechanisms]
+C03Q11|2013|ans=A|Consider the following statements: 1. Inflation benefits the debtors. 2. Inflation benefits the bond-holders. Which of the statements given above is/are co [Impact on Debtors, Creditors & Bond-Holders]
+C03Q12|2013|ans=D|Which one of the following is likely to be the most inflationary in its effect? [Deficit Financing & Money Creation Mechanisms]
+C03Q13|2011|ans=C|A rapid increase in the rate of inflation is sometimes attributed to the "base effect". What is "base effect"? [Base Effect & Measurement Dynamics]
+
+## Ch.04 Planning (4 Qs)
+C04Q01|2019|ans=C|Atal Innovation Mission is set up under the [Planning & Institutional Framework — NITI Aayog Flagship Initiatives]
+C04Q02|2016|ans=C|With reference to 'Financial Stability and Development Council, consider the following statements: 1. It is an organ of NITI Aayog. 2. It is headed by the  [Financial Architecture — Financial Stability and Development Council (FSDC)]
+C04Q03|2014|ans=D|The main objective of the 12th Five-Year Plan is [Planning in India — Five-Year Plans & 12th Plan Core Mandate]
+C04Q04|2014|ans=C|Which of the following are associated with 'Planning' in India? 1. The Finance Commission 2. The National Development Council 3. The Union Ministry of Rura [Planning in India — Institutional Architecture & Constitutional Bodies]
+
+## Ch.05 Poverty, Unemployment & Human Development (8 Qs)
+C05Q01|2026|ans=A|Consider the following statements about Multidimensional Poverty Index (MPI) : 1. MPI is calculated using Alkire-Foster methodology. 2. MPI calculated by N [Multidimensional Poverty Index (Global vs National MPI)]
+C05Q02|2019|ans=B|In a given year in India, official poverty lines are higher in some States than in others because [Poverty Line Estimation Methodology]
+C05Q03|2019|ans=C|Consider the following statements: As per the Industrial Employment (Standing Orders) Central (Amendment) Rules, 2018 1. if rules for fixed-term employment [Labour Reforms & Industrial Relations]
+C05Q04|2017|ans=A|Which of the following gives 'Global Gender Gap Index' ranking to the countries of the world? [International Indices & Organisations]
+C05Q05|2017|ans=D|Consider the following in respect of 'National Career Service': 1. National Career Service is an initiative of the Department of Personnel and Training, Go [Employment Schemes & Digital Initiatives]
+C05Q06|2016|ans=C|Which of the following is/are the indicator/indicators used by IFPRI to compute the Global Hunger Index Report? 1. Undernourishment 2. Child stunting 3. Ch [Food Security & Nutrition Indices]
+C05Q07|2013|ans=C|Disguised unemployment generally means number of people remain [Forms & Theories of Unemployment]
+C05Q08|2013|ans=A|To obtain full benefits of demographic dividend, what should India do? [Demographic Dividend & Human Capital Formation]
+
+## Ch.06 Banking & RBI (69 Qs)
+C06Q01|2026|ans=C|Which one of the following correctly represents the three key sub-indices of the Financial Inclusion Index (FI-Index) of the Reserve Bank of India (RBI) ? [Financial Inclusion & Institutional Metrics]
+C06Q02|2026|ans=D|Which one of the following statements about Unified Payments Interface (UPI) and Central Bank Digital Currency (Digital Rupee) is not correct ? [Payment Systems & Central Bank Digital Currency (CBDC)]
+C06Q03|2026|ans=D|With reference to different Committees in India, consider the following details : Sl. No. / Committee / Objective / Organization under which it was formed  [Financial Sector Committees & Institutional Reforms]
+C06Q04|2026|ans=A|Consider the following statements about the Non-Banking Financial Companies (NBFCs) in India : 1. NBFCs cannot accept demand deposits. 2. All the NBFCs ope [Non-Banking Financial Companies (NBFCs)]
+C06Q05|2025|ans=A|Which of the following are the sources of income for the Reserve Bank of India ? I. Buying and selling Government bonds II. Buying and selling foreign curr [Balance Sheet & Income Sources of the Reserve Bank of India]
+C06Q06|2025|ans=A|Consider the following statements in respect of RTGS and NEFT : I. In RTGS, the settlement time is instantaneous while in case of NEFT, it takes some time  [Payment & Settlement Systems (RTGS & NEFT)]
+C06Q07|2025|ans=B|Consider the following countries : I. United Arab Emirates II. France III. Germany IV. Singapore V. Bangladesh How many countries amongst the above are the [Globalisation of Digital Public Infrastructure & UPI]
+C06Q08|2024|ans=D|Consider the following statements : 1. In India, Non-Banking Financial Companies can access the Liquidity Adjustment Facility window of the Reserve Bank of [Money Market & Financial Market Instruments]
+C06Q09|2024|ans=D|With reference to the rule/rules imposed by the Reserve Bank of India while treating foreign banks, consider the following statements : 1. There is no mini [Regulation of Foreign Banks & Wholly Owned Subsidiaries (WOS)]
+C06Q10|2024|ans=C|Consider the following statements : Statement-I: Syndicated lending spreads the risk of borrower default across multiple lenders. Statement-II: The syndica [Corporate Lending & Credit Instruments]
+C06Q11|2024|ans=D|Consider the following statements in respect of the digital rupee : 1. It is a sovereign currency issued by the Reserve Bank of India (RBI) in alignment wi [Central Bank Digital Currency (Digital Rupee)]
+C06Q12|2023|ans=A|Consider the following statements: Statement-I: In the post-pandemic recent past, many Central Banks worldwide had carried out interest rate hike. Statemen [Global Monetary Policy & Inflation Dynamics]
+C06Q13|2023|ans=B|Consider the following statements with reference to India: 1. According to the Micro, Small and Development Enterprises (MSMED) Act, 2006, the 'medium ente [MSME Classification & Priority Sector Lending (PSL)]
+C06Q14|2023|ans=A|Which one of the following activities of the Reserve Bank of India is considered to be part of 'sterilization'? [Monetary Operations & Foreign Exchange Management]
+C06Q15|2023|ans=B|Consider the following statements: 1. The Self-Help Group (SHG) programme was originally initiated by the State Bank of India by providing microcredit to t [Microfinance & SHG-Bank Linkage Programme]
+C06Q16|2022|ans=D|With reference to casual workers employed in India, consider the following statements: 1. All casual workers are entitled for Employees Provident Fund Cove [Labour Laws, Financial Inclusion & Wage Payment Systems]
+C06Q17|2022|ans=B|Consider the following statements: 1. In India credit rating agencies are regulated by the Reserve Bank of India. 2. The rating agency popularly known as I [Credit Rating Agencies & Financial Regulators]
+C06Q18|2022|ans=B|With reference to the Banks Board Bureau (BBB) which of the following statements are correct? 1. The Governor of the RBI is the Chairman of BBB. 2. BBB rec [Public Sector Bank Governance & Financial Services Institutions Bureau (FSIB)]
+C06Q19|2021|ans=C|The money multiplier in an economy increases with which one of the following? [Money Multiplier & Credit Creation Mechanics]
+C06Q20|2021|ans=C|With reference to 'WaterCredit', consider the following statements: 1. It puts microfinance tools to work in the water and sanitation sector. 2. It is a gl [Microfinance & Blended Finance Initiatives]
+C06Q21|2021|ans=B|With reference to India, consider the following statements: 1. Retail investors through demat account can invest in 'Treasury Bills' and 'Government of Ind [Government Securities Market & Financial Market Infrastructure]
+C06Q22|2021|ans=C|Consider the following statements: 1. The Governor of the Reserve Bank of India (RBI) is appointed by the Central Government. 2. Certain Provisions in the  [Institutional Governance & Statutory Powers]
+C06Q23|2021|ans=B|With reference to 'Urban Cooperative Banks' in India, consider the following statements: 1. They are supervised and regulated by local boards set up by the [Urban Cooperative Banks (UCBs) & Banking Regulation (Amendment) Act, 2020]
+C06Q24|2021|ans=B|In India, the central bank's function as the 'lender of last resort' usually refers to which of the following? 1. Lending to trade and industry bodies when [Central Bank Functions & Lender of Last Resort (LOLR)]
+C06Q25|2020|ans=D|If you withdraw Rs. 1,00,000 in cash from your Demand Deposit Account at your bank, the immediate effect on aggregate money supply in the economy will be: [Monetary Aggregates & Money Supply Mechanics]
+C06Q26|2020|ans=A|If another global financial crisis happens in the near future, which of the following action/policies are most likely to give some immunity to India? 1. No [External Debt Vulnerability, Capital Account Convertibility & Global Contagion]
+C06Q27|2020|ans=B|Consider the following statements: 1. In terms of short -term credit delivery to the agriculture sector, District Central Cooperative Banks (DCCBs) deliver [Rural Credit Architecture & Cooperative Banking]
+C06Q28|2020|ans=A|What is the importance of the term "Interest Coverage Ratio' of a firm in India? 1. It helps in understanding the present risk of a firm that a bank is goi [Corporate Debt, Credit Risk Assessment & Financial Ratios]
+C06Q29|2020|ans=C|With reference to the Indian economy, consider the following statements: 1. 'Commercial Paper' is a short-term unsecured promissory note. 2. 'Certificate o [Money Market & Debt Market Instruments]
+C06Q30|2020|ans=B|If the RBI decides to adopt an expansionist monetary policy, which of the following would it not do? 1. Cut and optimize the Statutory Liquidity Ratio 2. I [Expansionist Monetary Policy & Quantitative Instruments]
+C06Q31|2019|ans=A|The Chairmen of public sector banks are selected by the
+C06Q32|2019|ans=B|The Service Area Approach was implemented under the purview of
+C06Q33|2019|ans=B|Which of the following is not included in the assets of a commercial bank in India?
+C06Q34|2019|ans=D|Which one of the following is not the most likely measure the Government/RBI takes to stop the slide of Indian rupee?
+C06Q35|2019|ans=D|What was the purpose of Inter-Creditor Agreement signed by Indian banks and financial institutions recently?
+C06Q36|2019|ans=A|Consider the following statements: The Reserve Bank of India's recent directives relating to 'Storage of Payment System Data', popularly known as data dikt
+C06Q37|2018|ans=B|With reference to the governance of public sector banking in India, consider the following statements: 1. Capital infusion into public sector banks by the 
+C06Q38|2018|ans=C|Which one of the following links all the ATMs in India?
+C06Q39|2018|ans=B|Which one of the following statements correctly describes the meaning of legal tender money?
+C06Q40|2018|ans=A|Consider the following statements: 1. Capital Adequacy Ratio (CAR) is the amount that banks have to maintain in the form of their own funds to offset any l
+C06Q41|2018|ans=C|Which one of the following best describes the term "Merchant Discount Rate" sometimes seen in news?
+C06Q42|2018|ans=C|Consider the following statements: 1. The Reserve Bank of India manages and services Government of India Securities but not any State Government Securities
+C06Q43|2017|ans=A|What is the purpose of setting up of Small Finance Banks (SFBs) in India? 1. To supply credit to small business units. 2. To supply credit to small and mar
+C06Q44|2017|ans=A|Which of the following statements is/are correct regarding the 'Monetary Policy Committee (MPC)? 1. It decides the RBI's benchmark interest rates. 2. It is
+C06Q45|2017|ans=A|Which of the following is a most likely consequence of implementing the 'Unified Payments Interface (UPI)'?
+C06Q46|2017|ans=B|Which of the following statements best describes the term 'Scheme for Sustainable Structuring of Stressed Assets (S4A)', recently seen in the news?
+C06Q47|2017|ans=C|Consider the following statements: 1. National Payments Corporation of India (NPCI) helps in promoting the financial inclusion in the country. 2. NPCI has 
+C06Q48|2016|ans=B|The establishment of 'Payment Banks' is being allowed in India to promote financial inclusion. Which of the following statements is/are correct in this con
+C06Q49|2016|ans=C|What is/are the purpose/purposes of the 'Marginal Cost of Funds based Lending Rate (MCLR)' announced by RBI? 1. These guidelines help improve the transpare
+C06Q50|2016|ans=B|With reference to 'Bitcoins', sometimes seen in the news, which of the following statements is/are correct? 1. Bitcoins are tracked by the Central Banks of
+C06Q51|2016|ans=A|Pradhan Mantri MUDRA Yojana is aimed at
+C06Q52|2015|ans=C|When the Reserve Bank of India reduces the Statutory Liquidity Ratio by 50 basis points, which of the following is likely to happen?
+C06Q53|2015|ans=C|With reference to Indian economy, consider the following: 1. Bank rate 2. Open market operations 3. Public debt 4. Public Revenue Which of the above is/are
+C06Q54|2015|ans=B|'Basel III Accord' or simply 'Basel III' often seen in the new, seeks to
+C06Q55|2014|ans=A|The terms 'Marginal Standing Facility Rate' and 'Net Demand and Time Liabilities', sometimes appearing in news, are used in relation to
+C06Q56|2014|ans=A|In the context of Indian economy, which of the following is/are the purpose/purposes of 'Statutory Reserve Requirements'? 1. To enable the Central Bank to  [Monetary Policy Instruments]
+C06Q57|2014|ans=C|What is/are the facility/facilities the beneficiaries can get from the services of Business Correspondent (Bank Saathi) in branchless areas? 1. It enables  [Financial Inclusion & Banking Outlets]
+C06Q58|2013|ans=D|Priority Sector Lending by banks in India constitutes the lending to [Priority Sector Lending (PSL)]
+C06Q59|2013|ans=C|Which of the following grants/ grant direct credit assistance to rural households? 1. Regional Rural Banks 2. National Bank for Agriculture and Rural Devel [Rural Credit Architecture & Refinancing]
+C06Q60|2013|ans=D|The Reserve Bank of India regulates the commercial banks in matters of 1. liquidity of assets 2. branch expansion 3. merger of banks 4. winding-up of banks [Regulatory Powers under Banking Regulation Act, 1949]
+C06Q61|2013|ans=D|An increase in the Bank Rate generally indicates that the [Monetary Policy Instruments & Stances]
+C06Q62|2013|ans=D|Consider the following liquid assets: 1. Demand deposits with the banks 2. Time deposits with the banks 3. Savings deposits with the banks 4. Currency The  [Money Supply Aggregates & Liquidity]
+C06Q63|2012|ans=C|Which of the following can be said to be essentially the parts of 'Inclusive Governance'? 1. Permitting the Non-Banking Financial Companies to do banking 2 [Financial Inclusion & Inclusive Governance]
+C06Q64|2012|ans=C|The basic aim of Lead Bank Scheme is that: [Rural Credit Planning & Lead Bank Scheme]
+C06Q65|2012|ans=B|The Reserve Bank of India (RBI) acts as a bankers' bank. This would imply which of the following? 1. Other bank retains their deposits with the RBI. 2. The [Central Banking Functions & Bankers' Bank]
+C06Q66|2012|ans=C|Which of the following measures would result in an increase in the money supply in the economy? 1. Purchase of govt securities from the public by the centr [Money Supply, High-Powered Money & Open Market Operations]
+C06Q67|2011|ans=A|The lowering of Bank Rate by the Reserve Bank of India leads to [Monetary Policy Instruments & Transmission]
+C06Q68|2011|ans=A|Why is the offering of "teaser loans" by commercial banks a cause of economic concern? 1. The teaser loans are considered to be an aspect of sub-prime lend [Non-Performing Assets & Credit Risk]
+C06Q69|2011|ans=D|Microfinance is the provision of financial services to people of low-income groups. This includes both the consumers and the self-employed. The service/ser [Financial Inclusion & Microfinance Architecture]
+
+## Ch.07 Monetary Policy (3 Qs)
+C07Q01|2021|ans=B|Which among the following steps is most likely to be taken at the time of an economic recession? [Monetary & Fiscal Policy — Counter-Cyclical Measures & Recession]
+C07Q02|2014|ans=C|If the interest rate is decreased in an economy, it will [Interest Rate Channel & Investment Demand]
+C07Q03|2013|ans=C|In the context of Indian economy, 'Open Market Operations' refers to [Quantitative Instruments & Open Market Operations]
+
+## Ch.08 Capital Markets & Financial Instruments (26 Qs)
+C08Q01|2026|ans=A|Which of the following statements about Real-World Assets (RWA) Tokenization are correct ? 1. Tokenization is the process of turning real world assets into [Digital Assets & FinTech]
+C08Q02|2026|ans=C|A bond whose proceeds are used only to finance or refinance a combination of both environmental and social projects is called : [Sustainable Finance & Thematic Bonds]
+C08Q03|2026|ans=B|Which of the following statements about M1xchange's role in Micro, Small & Medium Enterprises (MSMEs) financing is/are correct ? 1. M1xchange provides coll [TReDS & MSME Financing]
+C08Q04|2026|ans=C|Which of the following statements about Crowdfunding is/are correct ? 1. Crowdfunding is solicitation of funds (small amount) from multiple investors throu [Alternative Financing & Crowdfunding]
+C08Q05|2025|ans=B|With reference to investments, consider the following : I. Bonds II. Hedge Funds III. Stocks IV. Venture Capital How many of the above are treated as Alter [Alternative Investment Funds (AIFs)]
+C08Q06|2025|ans=B|Consider the following statements : I. The Reserve Bank of India mandates all the listed companies in India to submit a Business Responsibility and Sustain [ESG Framework & Corporate Disclosures]
+C08Q07|2025|ans=A|Consider the following statements : Statement I : As regards returns from an investment in a company, generally, bondholders are considered to be relativel [Debt vs Equity & Capital Structure]
+C08Q08|2025|ans=A|Consider the following statements : I. India accounts for a very large portion of all equity option contracts traded globally thus exhibiting a great boom. [Derivatives & Equity Markets]
+C08Q09|2024|ans=C|With reference to the Indian economy, "Collateral Borrowing and Lending Obligations" are the instruments of : [Money Market Instruments]
+C08Q10|2024|ans=D|In India, which of the following can trade in Corporate Bonds and Government Securities ? 1. Insurance Companies 2. Pension Funds 3. Retail Investors Selec [Debt Market & Trading Access]
+C08Q11|2024|ans=D|Consider the following : 1. Exchange-Traded Funds (ETF) 2. Motor vehicles 3. Currency swap Which of the above is/are considered financial instruments ? [Asset Classification & Derivatives]
+C08Q12|2023|ans=B|Consider the following markets: 1. Government Bond Market 2. Call Money Market 3. Treasury Bill Market 4. Stock Market How many of the above are included i [Money Market vs. Capital Market]
+C08Q13|2023|ans=A|Consider the following statements: The Stability and Growth Pact of the European Union is a treaty that 1. limits the levels of the budgetary deficit of th [International Economic Institutions & Fiscal Rules — European Union Stability and Growth Pact]
+C08Q14|2023|ans=D|In the context of finance, the term "beta" refers to: [Equity Risk & Market Volatility Metrics]
+C08Q15|2022|ans=D|Which one of the following situations best reflects "Indirect Transfers" often talked about in media recently with reference to [Fiscal Policy & Cross-Border Taxation — Indirect Transfers & Retrospective Tax]
+C08Q16|2022|ans=C|With reference to the Indian economy, consider the following statements: 1. A share of the household financial savings goes towards government borrowings.  [Capital Markets & Public Finance — Household Savings & Internal Debt]
+C08Q17|2022|ans=C|With reference to Convertible Bonds, consider the following statements: 1. As there is an option to exchange the bond for equity, Convertible Bonds pay a l [Hybrid Securities & Convertible Bonds]
+C08Q18|2021|ans=A|Consider the following: 1. Foreign currency convertible bonds. 2. Foreign institutional investment with certain conditions. 3. Global depository receipts.  [External Sector & Capital Markets — Foreign Direct Investment (FDI) Instruments]
+C08Q19|2020|ans=B|With reference to the Indian economy after the 1991 economic liberalization, consider the following statements: 1. Worker productivity (Rs. per worker at 2 [Growth, Employment & Structural Transformation — Post-1991 Rural Economy]
+C08Q20|2020|ans=D|In the context of the Indian economy, non-financial debt includes which of the following? 1. Housing loans owed by households 2. Amounts outstanding on cre [Macroeconomics & Financial Markets — Non-Financial Sector Debt]
+C08Q21|2019|ans=D|Which of the following is issued by registered foreign portfolio investors to overseas investors who want to be part of Indian stock market without registe [Offshore Derivative Instruments (Participatory Notes)]
+C08Q22|2016|ans=B|Which of the following has/have occurred in India after its liberalization of economic policies in 1991? 1. Share of agriculture in GDP increased enormousl [Macroeconomic Reforms & External Sector — Post-1991 Economic Liberalization Outcomes]
+C08Q23|2016|ans=C|With reference to 'IFC Masala Bonds', sometimes seen in the news, which of the statements given below is/are correct? 1. The International Finance Corporat [Rupee-Denominated Offshore Bonds (Masala Bonds)]
+C08Q24|2016|ans=C|What is/are the purpose/purposes of Government's 'Sovereign Gold Bond Scheme' and 'Gold Monetization Scheme'? 1. To bring the idle gold lying with Indian h [Sovereign Gold Bond (SGB) & Gold Monetization Scheme (GMS)]
+C08Q25|2015|ans=A|With reference to the Fourteenth Finance Commission, which of the following statements is/are correct? 1. It has increased the share of States in the centr [Fiscal Federalism & Public Finance — Fourteenth Finance Commission Recommendations]
+C08Q26|2014|ans=B|What does venture capital mean? [Venture Capital & Startup Financing]
+
+## Ch.09 Fiscal Policy & Budget (23 Qs)
+C09Q01|2026|ans=B|Which one of the following best describes the 'Crowding Out Effect' in the context of fiscal policy ? [Public Borrowing & Crowding Out Effect]
+C09Q02|2025|ans=A|Consider the following statements : I. Capital receipts create a liability or cause a reduction in the assets of the Government. II. Borrowings and disinve [Government Receipts Classification]
+C09Q03|2025|ans=D|Suppose the revenue expenditure is ₹ 80,000 crores and the revenue receipts of the Government are ₹ 60,000 crores. The Government budget also shows borrowi [Budget Deficit Indicators (Revenue, Fiscal & Primary Deficit)]
+C09Q04|2025|ans=A|A country's fiscal deficit stands at ₹ 50,000 crores. It is receiving ₹ 10,000 crores through non-debt creating capital receipts. The country's interest li [Gross Fiscal Deficit & Gross Primary Deficit]
+C09Q05|2025|ans=C|Which of the following statements with regard to recommendations of the 15th Finance Commission of India are correct ? I. It has recommended grants of ₹ 4, [Fiscal Federalism & Budget — Fifteenth Finance Commission Recommendations]
+C09Q06|2025|ans=D|Consider the following statements about 'PM Surya Ghar Muft Bijli Yojana' : I. It targets installation of one crore solar rooftop panels in the residential [Government Schemes & Energy Transition — PM Surya Ghar: Muft Bijli Yojana]
+C09Q07|2024|ans=A|With reference to Corporate Social Responsibility (CSR) rules in India, consider the following statements : 1. CSR rules specify that expenditures that ben [Corporate Governance & Public Policy — Corporate Social Responsibility (CSR) Rules]
+C09Q08|2023|ans=B|Consider the following: 1. Demographic performance 2. Forest and ecology 3. Governance reforms 4. Stable government 5. Tax and fiscal efforts For the horiz [Fiscal Federalism & Budget — Fifteenth Finance Commission Horizontal Devolution Criteria]
+C09Q09|2022|ans=A|With reference to the expenditure made by an organisation or a company, which of the following statements is/are correct? 1. Acquiring new technology is ca [Corporate Accounting & Public Finance — Capital Expenditure vs. Financing Sources]
+C09Q10|2020|ans=D|Along with the Budget, the Finance Minister also places other documents before the Parliament which include 'The Macro Economic Framework Statement. The af [FRBM Act, 2003 & Statutory Budget Documents]
+C09Q11|2019|ans=B|In the context of India, which ofthe following factors is/are contributor/ contributors to reducing the risk of a currency crisis? 1. The foreign currency  [External Sector & Balance of Payments — Currency Crisis & Current Account Buffers]
+C09Q12|2018|ans=C|Consider the following statements: 1. The Fiscal Responsibility and Budget Management (FRBM) Review Committee Report has recommended a debt to GDP ratio of [FRBM Review Committee (N.K. Singh Panel) & Article 293 Borrowing Powers]
+C09Q13|2017|ans=A|What is/are the most likely advantages of implementing 'Goods and Services Tax (GST)'? 1. It will replace multiple taxes collected by multiple authorities  [Fiscal Policy & Taxation — Goods and Services Tax (GST) Structural Benefits]
+C09Q14|2017|ans=D|Consider the following statements: 1. Tax revenue as a percent of GDP of India has steadily increased in the last decade. 2. Fiscal deficit as a percent of [Macroeconomic Trends (Tax-to-GDP & Fiscal Deficit-to-GDP)]
+C09Q15|2016|ans=D|Which of the following is/are included in the capital budget of the Government of India? 1. Expenditure on acquisition of assets like roads, buildings, mac [Components of the Capital Budget (Capital Receipts & Capital Expenditure)]
+C09Q16|2015|ans=A|There has been a persistent deficit budget year after year. Which of the following actions can be taken by the government to reduce the deficit? 1. Reducin [Deficit Reduction & Fiscal Consolidation Measures]
+C09Q17|2014|ans=C|With reference to Union Budget, which of the following is/are covered under Non- Plan Expenditure? 1. Defence expenditure 2. Interest payments 3. Salaries  [Plan vs. Non-Plan Expenditure Classification]
+C09Q18|2013|ans=A|In India, deficit financing is used for raising resources for [Deficit Financing & Developmental Resource Mobilization]
+C09Q19|2012|ans=A|The Multi-dimensional Poverty Index developed by Oxford Poverty and Human Development Initiative with UNDP support covers which of the following? 1. Depriv [Inclusive Growth & Social Sector Indices — Global Multidimensional Poverty Index (MPI)]
+C09Q20|2011|ans=B|Which one of the following statements appropriately describes the "fiscal stimulus"? [Counter-Cyclical Fiscal Stimulus]
+C09Q21|2011|ans=D|Why is the Government of India disinvesting its equity in the Central Public Sector Enterprises (CPSEs)? 1. The Government intends to use the revenue earne [Disinvestment Policy & National Investment Fund (NIF)]
+C09Q22|2011|ans=B|What is the difference between "vote-on- account" and "interim budget"? 1. The provision of a "vote-on-account" is used by a regular Government, while an " [Vote-on-Account vs. Interim Budget]
+C09Q23|2011|ans=D|Consider the following actions which the Government can take: 1. Devaluing the domestic currency. 2. Reduction in the export subsidy. 3. Adopting suitable  [External Sector & Balance of Payments — Current Account Deficit (CAD) & Capital Account Flows]
+
+## Ch.10 Taxation & GST (10 Qs)
+C10Q01|2023|ans=D|Consider the following statements: Statement-I: Interest income from the deposits in Infrastructure Investment Trusts (InvITs) distributed to their investo [Taxation & Capital Markets — Infrastructure Investment Trusts (InvITs) Tax & SARFAESI Status]
+C10Q02|2021|ans=D|Which one of the following effects of creation of black money in India has been main cause of worry to the Government of India? [Taxation & Public Finance — Black Money, Tax Evasion & Revenue Loss to Exchequer]
+C10Q03|2018|ans=C|If a commodity is provided free to the public by the Government, then [Microeconomics & Public Finance — Opportunity Cost of Publicly Provided Free Goods]
+C10Q04|2018|ans=D|With reference to India's decision to levy an equalization tax of 6% on online advertisement services offered by non- resident entities, which of the follo [Taxation & International Digital Tax — Equalisation Levy (6% Digital Ad Tax)]
+C10Q05|2018|ans=C|Consider the following items: 1. Cereal grains hulled 2. Chicken eggs cooked 3. Fish processed and canned advertising 4. Newspapers containing material Whi [GST Exemptions (Unprocessed Food Grains, Eggs & Printed Newspapers)]
+C10Q06|2017|ans=B|With reference to the 'Prohibition of Benami Property Transactions Act, 1988 (PBPT Act)', consider the following statements: 1. A property transaction is n [Taxation & Anti-Black Money Legislation — Prohibition of Benami Property Transactions Act, 1988 (as amended in 2016)]
+C10Q07|2016|ans=B|The term 'Base Erosion and Profit Shifting' is sometimes seen in the news in the context of [International Taxation — Base Erosion and Profit Shifting (BEPS)]
+C10Q08|2015|ans=A|A decrease in tax to GDP ratio of a country indicates which of the following? 1. Slowing economic growth rate. 2. Less equitable distribution of national S [Taxation & Fiscal Policy — Tax-to-GDP Ratio & Tax Buoyancy]
+C10Q09|2014|ans=D|The sales tax you pay while purchasing a toothpaste is a [Taxation & Fiscal Federalism — Pre-GST State Sales Tax / Value Added Tax (VAT)]
+C10Q10|2012|ans=B|Under which of the following circumstances may 'capital gains 'arise? 1. when there is an increase in the sales of a product. 2. when there is a natural in [Taxation & Capital Markets — Capital Gains & Capital Assets]
+
+## Ch.11 Balance of Payments & Exchange Rate (14 Qs)
+C11Q01|2026|ans=A|The artificially fixed rupee-sterling exchange rate prescribed by the Hilton-Young Commission (1926) was adopted by the British Government for which one of [Hilton-Young Commission (1926) & Colonial Rupee-Sterling Peg]
+C11Q02|2023|ans=C|Consider the following statements: Statement-I: Switzerland is one of the leading exporters of gold in terms of value. Statement-II: Switzerland has the se [External Sector & Balance of Payments — Global Gold Trade, Refining Hubs & Official Gold Reserves]
+C11Q03|2022|ans=A|Consider the following statements: 1. Tight monetary policy of US Federal Reserve could lead to capital flight. 2. Capital flight may increase the interest [US Fed Monetary Tightening, Capital Flight & External Commercial Borrowings (ECBs)]
+C11Q04|2021|ans=A|Consider the following statements: The effect of devaluation of a currency is that it necessarily 1. Improves the competitiveness of the domestic export in [Currency Devaluation, Export Competitiveness & Trade Balance]
+C11Q05|2020|ans=D|With reference to the international trade of India at present, which of the following statements is/are correct? 1. India's merchandise exports are less th [Structure of India's Merchandise & Services Trade]
+C11Q06|2020|ans=B|Consider the following statements: 1. The value of Indo-Sri Lanka trade has consistently increased in the last decade. 2. "Textile and textile articles" co [India's Bilateral Trade in South Asia (Sri Lanka, Bangladesh & Nepal)]
+C11Q07|2019|ans=A|Consider the following statements: 1. Purchasing Power Parity (PPP) exchange rates are calculated by comparing the prices of the same basket of goods and s [Purchasing Power Parity (PPP) & Global GDP Rankings]
+C11Q08|2016|ans=D|Recently, which one of the following currencies has been proposed to be added to the basket of IMF's SDR? [IMF Special Drawing Rights (SDR) Currency Basket]
+C11Q09|2015|ans=C|Convertibility of rupee implies [Currency Convertibility (Current Account vs. Capital Account)]
+C11Q10|2014|ans=C|With reference to Balance of Payments, which of the following constitutes/constitute the Current Account? 1. Balance of trade 2. Foreign assets 3. Balance  [Components of the Current Account vs. Capital Account & Reserves]
+C11Q11|2013|ans=A|The balance of payments of a country is a systematic record of [Definition & Scope of Balance of Payments (BoP)]
+C11Q12|2013|ans=B|Which of the following constitute Capital Account? 1. Foreign Loans 2. Foreign Direct Investment 3. Private Remittances 4. Portfolio Investment Select the  [Components of the Capital Account vs. Current Account]
+C11Q13|2013|ans=B|Which one of the following groups of items is included in India's foreign-exchange reserves? [Components of India's Foreign Exchange Reserves]
+C11Q14|2011|ans=D|A "closed economy" is an economy in which [National Income Accounting — Open vs Closed Economy]
+
+## Ch.12 International Economic Organisations & Trade (29 Qs)
+C12Q01|2025|ans=C|Consider the following statements in respect of the International Bank for Reconstruction and Development (IBRD) : I. It provides loans and guarantees to m [International Bank for Reconstruction and Development (IBRD)]
+C12Q02|2025|ans=A|Consider the following statements with regard to BRICS : I. 16th BRICS Summit was held under the Chairship of Russia in Kazan. II. Indonesia has become a f [16th BRICS Summit (Kazan) & BRICS Membership Expansion]
+C12Q03|2024|ans=A|Consider the following statements : Statement-I: If the United States of America (USA) were to default on its debt, holders of US Treasury Bonds will not b [US Treasury Bonds, Sovereign Debt & Full Faith and Credit]
+C12Q04|2023|ans=D|Consider the following statements: Statement-I: India accounts for 3.2% of global export of goods. Statement-II: Many local companies and some foreign comp [India's Share in Global Merchandise Exports & Production-Linked Incentive (PLI) Scheme]
+C12Q05|2023|ans=C|Consider the following statements about G-20: 1. The G-20 group was originally established as a platform for the Finance Ministers and Central Bank Governo [G20 Institutional Evolution & India's G20 Presidency Priorities]
+C12Q06|2023|ans=C|Consider the following statements: Statement-I: Recently, the United States of America (USA) and the European Union (EU) have launched the Trade and Techno [US-EU Trade and Technology Council (TTC)]
+C12Q07|2023|ans=C|With reference to Central Bank digital currencies, consider the following statements: 1. It is possible to make payments in a digital currency without usin [Central Bank Digital Currencies (CBDCs), Cross-Border Settlement & Programmable Money]
+C12Q08|2022|ans=A|Which of the following activities constitute real sector in the economy? 1. Farmers harvesting their crops 2. Textile mills converting raw cotton into fabr [Macroeconomic Sectors — Real Sector vs. Financial Sector Activities]
+C12Q09|2022|ans=B|"Rapid Financing Instrument and "Rapid Credit Facility" are related to the provisions of lending by which one of the following? [IMF Emergency Lending Windows (RFI & RCF)]
+C12Q10|2022|ans=C|With reference to the 'G20 Common Framework', consider the following statements: 1. It is an initiative endorsed by the G20 together with the Paris Club. 2 [G20 Common Framework for Debt Treatments]
+C12Q11|2020|ans=D|"Gold Tranche" (Reserve Tranche) refers to [IMF Quota & Reserve Tranche]
+C12Q12|2020|ans=C|With reference to Trade-Related Investment Measures (TRIMS), which of the following statements is/are correct? 1. Quantitative restrictions on imports by f [WTO TRIMs Agreement]
+C12Q13|2020|ans=A|The term 'West Texas Intermediate', sometimes found in news, refers to a grade of [Global Crude Oil Benchmarks]
+C12Q14|2019|ans=C|The Global Competitiveness Report is published by the [Global Reports & Indices]
+C12Q15|2019|ans=A|Consider the following statements: 1. Coal sector was nationalized by the Government of India under Indira Gandhi. 2. Now, coal blocks are allocated on lot [India's Coal Sector & Trade Policy]
+C12Q16|2019|ans=A|Which one of the following is not a sub-index of the World Bank's 'Ease of Doing Business Index'? [World Bank Ease of Doing Business & B-READY]
+C12Q17|2018|ans=D|India enacted the Geographical Indications of Goods (Registration and Protection) Act, 1999 in order to comply with the obligations [WTO TRIPS & Geographical Indications]
+C12Q18|2017|ans=C|With reference to the 'National Intellectual Property Rights Policy, consider the following statements: 1. It reiterates India's commitment to the Doha Dev [National IPR Policy & TRIPS]
+C12Q19|2017|ans=A|The term 'Domestic Content Requirement' is sometimes seen in the news with reference to [WTO Solar Dispute & Domestic Content Requirement]
+C12Q20|2017|ans=B|The Global Infrastructure Facility is a/an [World Bank Global Infrastructure Facility (GIF)]
+C12Q21|2017|ans=A|Consider the following statements: 1. India has ratified the Trade Facilitation Agreement (TFA) of WTO. 2. TFA is a part of WTO's Bali Ministerial Package  [WTO Trade Facilitation Agreement (TFA)]
+C12Q22|2016|ans=A|In the context of which of the following do you sometimes find the terms 'amber box, blue box and green box' in the news? [WTO Agreement on Agriculture (Subsidy Boxes)]
+C12Q23|2016|ans=C|With reference to the International Monetary and Financial Committee (IMFC), consider the following statements: 1. IMFC discusses matters of concern affect [IMF Governance & IMFC]
+C12Q24|2016|ans=D|Which of the following best describes the term 'import cover', sometimes seen in the news? [External Sector Vulnerability & Import Cover]
+C12Q25|2016|ans=B|'Global Financial Stability Report' is prepared by the [IMF Flagship Publications]
+C12Q26|2015|ans=C|The problem of international liquidity is related to the non availability of [International Liquidity & Hard Currencies]
+C12Q27|2014|ans=A|Which of the following organizations brings out the publication known as 'World Economic Outlook? [IMF World Economic Outlook]
+C12Q28|2012|ans=B|Consider the following statement: The price of any currency in international market is decided by the 1. World Bank. 2. Demand for goods/services provided  [Exchange Rate Determination]
+C12Q29|2011|ans=A|In terms of economy, the visit by foreign nationals to witness the XIX Common Wealth Games in India amounted to [Balance of Payments & Invisible Trade (Travel Services)]
+
+## Ch.13 Foreign Investment (3 Qs)
+C13Q01|2020|ans=B|With reference to Foreign Direct Investment in India, which one of the following is considered its major characteristic? [Foreign Direct Investment (FDI) Characteristics]
+C13Q02|2012|ans=D|Which of the following would include Foreign Direct Investment on India? 1. Subsidiaries of foreign companies in India 2. Majority foreign equity holding i [Foreign Direct Investment (FDI) vs. Portfolio Investment]
+C13Q03|2011|ans=B|Both Foreign Direct Investment and Foreign Institutional Investor (FLI) are related to investment in a country. Which one of the following statements best  [Foreign Direct Investment (FDI) vs. Foreign Institutional Investor (FII / FPI)]
+
+## Ch.14 Industry & Infrastructure (16 Qs)
+C14Q01|2026|ans=D|In what way(s) does the Vizhinjam International Seaport represent a structural shift in India's maritime trade and logistics policy ? 1. By functioning exc [Maritime Logistics & Vizhinjam Trans-shipment Port]
+C14Q02|2026|ans=C|Which of the following is/are the most significant implication(s) of obtaining Oeko-Tex certification for Eri Silk in the global textile industry ? 1. It a [Textile Certification & Eri Silk Exports]
+C14Q03|2026|ans=B|Consider the following statements with reference to the Sagarmala Programme of the Government of India : I. The Sagarmala Programme seeks to achieve port-l [Sagarmala Programme & Maritime Logistics]
+C14Q04|2026|ans=C|Which one of the following pairs of semiconductor plants in India and their locations is not correctly matched ? (Semiconductor Plant) : (Location) [India Semiconductor Mission (ISM) Approved Units]
+C14Q05|2026|ans=C|Which one of the following best describes the key objective of India's 'Open Network for Digital Commerce' (ONDC) initiative ? [Digital Public Infrastructure & ONDC]
+C14Q06|2023|ans=C|Consider the following infrastructure sectors: 1. Affordable housing 2. Mass rapid transport 3. Health care 4. Renewable energy On how many of the above do [UNOPS S3i Initiative & Sustainable Infrastructure Finance]
+C14Q07|2022|ans=B|With reference to foreign-owned e-commerce firms operating in India, which of the following statements is/are correct? 1. They can sell their own goods in  [FDI Policy in E-Commerce (Marketplace vs. Inventory Model)]
+C14Q08|2022|ans=C|In India, which one of the following Compiles information on industrial disputes, closures, retrenchments and lay-offs in factories employing workers? [Labour Statistics & Labour Bureau]
+C14Q09|2019|ans=A|With reference to India's Five-Year Plans, which of the following statements is/are correct? 1. From the Second Five-Year Plan, there was a determined thru [India's Five-Year Plans & Industrial Strategy]
+C14Q10|2019|ans=B|Consider the following statements: 1. Petroleum and Natural Gas Regulatory Board (PNGRB) is the first regulatory body set up by the Government of India. 2. [Petroleum and Natural Gas Regulatory Board (PNGRB)]
+C14Q11|2017|ans=A|Consider the following statements: 1. The Standard Mark of Bureau of Indian Standards (BIS) is mandatory for automotive tyres and tubes. 2. AGMARK is a qua [Product Quality Standards & Certification Marks (BIS & AGMARK)]
+C14Q12|2017|ans=D|With reference to 'National Investment and Infrastructure Fund', which of the following statements is/are correct? 1. It is an organ of NITI Aayog. 2. It h [National Investment and Infrastructure Fund (NIIF)]
+C14Q13|2016|ans=B|What is/are the purpose/purposes of 'District Mineral Foundations' in India? 1. Promoting mineral exploration activities in mineral-rich districts. 2. Prot [District Mineral Foundations (DMFs) & Mining Governance]
+C14Q14|2016|ans=A|Recently, India's first 'National Investment and Manufacturing Zone' was proposed to be set up in [National Investment and Manufacturing Zones (NIMZs)]
+C14Q15|2015|ans=B|In the 'Index of Eight Core Industries, which one of the following is given the highest weight? [Index of Eight Core Industries (ICI) Weights]
+C14Q16|2012|ans=C|In India the overall Index of Industrial Production, the Indices of Eighth Core Industries bave combined weight of 37.90%. Which of the following are among [Index of Eight Core Industries (ICI) Composition]
+
+## Ch.15 Social Sector Schemes (22 Qs)
+C15Q01|2024|ans=B|With reference to the 'Pradhan Mantri Surakshit Matritva Abhiyan', consider the following statements : 1. This scheme guarantees a minimum package of anten [Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)]
+C15Q02|2023|ans=B|Consider the following statements in relation to Janani Suraksha Yojana: 1. It is a safe motherhood intervention of the State Health Departments. 2. Its ob [Janani Suraksha Yojana (JSY) vs. Janani Shishu Suraksha Karyakram (JSSK)]
+C15Q03|2023|ans=C|Consider the following statements in the context of interventions being undertaken under Anaemia Mukt Bharat Strategy: 1. It provides prophylactic calcium  [Anaemia Mukt Bharat (AMB) Strategy]
+C15Q04|2023|ans=B|Consider the following statements: Statement-I: India's public sector health care system largely focuses on curative care with limited preventive, promotiv [Public Health Care Architecture & Federal Governance]
+C15Q05|2022|ans=B|With reference to Ayushman Bharat Digital Mission, consider the following statements: 1. Private and public hospitals must adopt it. 2. As it aims to achie [Ayushman Bharat Digital Mission (ABDM)]
+C15Q06|2019|ans=C|Which of the following statements is/are correct regarding the Maternity Benefit (Amendment) Act, 2017? 1. Pregnant women are entitled for three months pre [Maternity Benefit (Amendment) Act, 2017]
+C15Q07|2018|ans=B|Consider the following statements: 1. As per the Right to Education (RTE) Act, to be eligible for appointment as a teacher in a State, a person would be re [Right to Education (RTE) Act, 2009 & Teacher Education]
+C15Q08|2018|ans=B|With reference to the provisions made under the National Food Security Act, 2013, consider the following statements: 1. The families coming under the categ [National Food Security Act (NFSA), 2013]
+C15Q09|2018|ans=C|With reference to Pradhan Mantri Kaushal Vikas Yojana, consider the following statements: 1. It is the flagship scheme of the Ministry of Labour and Employ [Pradhan Mantri Kaushal Vikas Yojana (PMKVY)]
+C15Q10|2017|ans=A|'Recognition of Prior Learning Scheme' is sometimes mentioned in the news with reference to [Recognition of Prior Learning (RPL) Under PMKVY]
+C15Q11|2017|ans=A|Which of the following are the objectives of 'National Nutrition Mission'? 1. To create awareness relating to malnutrition among pregnant women and lactati [National Nutrition Mission (POSHAN Abhiyaan)]
+C15Q12|2017|ans=C|Who among the following can join the National Pension System (NPS)? [National Pension System (NPS) & PFRDA]
+C15Q13|2017|ans=B|With reference to 'National Skills Qualification Framework (NSQF)', which of the statements given below is/are correct? 1. Under NSQF, a learner can acquir
+C15Q14|2017|ans=A|What is the purpose of 'Vidyanjali Yojana'? 1. To enable the famous foreign educational institutions to open their campuses in India. 2. To increase the qu
+C15Q15|2017|ans=B|What is the aim of the programme 'Unnat Bharat Abhiyan'?
+C15Q16|2016|ans=D|Which one of the following is a purpose of 'UDAY", a scheme of the Government?
+C15Q17|2016|ans=C|'Rashtriya Garima Abhiyan' is a national campaign to
+C15Q18|2016|ans=C|With reference to 'Stand Up India Scheme', which of the following statements is/are correct? 1. Its purpose is to promote entrepreneurship among SC/ST and 
+C15Q19|2016|ans=D|'SWAYAM', an initiative of the Government of India, aims at
+C15Q20|2016|ans=C|Regarding 'Atal Pension Yojana', which of the following statements is/are correct? 1. It is a minimum guaranteed pension scheme mainly targeted at unorgani
+C15Q21|2015|ans=C|'Pradhan Mantri Jan-Dhan Yojana' has been launched for
+C15Q22|2011|ans=D|Which of the following can aid in furthering the Government's objective of inclusive growth? 1. Promoting Self-Help Groups 2. Promoting Micro, Small and Me

@@ -1,0 +1,3044 @@
+{
+  "C01Q01": [
+    {
+      "code": "C14Q07",
+      "ch": 14,
+      "q": 7,
+      "year": 2022,
+      "label": "FDI in e-commerce"
+    },
+    {
+      "code": "C14Q05",
+      "ch": 14,
+      "q": 5,
+      "year": 2026,
+      "label": "ONDC digital commerce"
+    }
+  ],
+  "C01Q06": [
+    {
+      "code": "C12Q08",
+      "ch": 12,
+      "q": 8,
+      "year": 2022,
+      "label": "Real vs. financial sector"
+    }
+  ],
+  "C01Q07": [
+    {
+      "code": "C01Q09",
+      "ch": 1,
+      "q": 9,
+      "year": 2023,
+      "label": "Tangible vs. intangible capital"
+    }
+  ],
+  "C01Q08": [
+    {
+      "code": "C15Q12",
+      "ch": 15,
+      "q": 12,
+      "year": 2017,
+      "label": "National Pension System"
+    },
+    {
+      "code": "C15Q20",
+      "ch": 15,
+      "q": 20,
+      "year": 2016,
+      "label": "Atal Pension Yojana"
+    }
+  ],
+  "C01Q09": [
+    {
+      "code": "C01Q07",
+      "ch": 1,
+      "q": 7,
+      "year": 2024,
+      "label": "Fixed vs. working capital"
+    }
+  ],
+  "C01Q12": [
+    {
+      "code": "C08Q23",
+      "ch": 8,
+      "q": 23,
+      "year": 2016,
+      "label": "IFC Masala Bonds"
+    }
+  ],
+  "C01Q13": [
+    {
+      "code": "C02Q01",
+      "ch": 2,
+      "q": 1,
+      "year": 2018,
+      "label": "Human capital formation"
+    },
+    {
+      "code": "C05Q08",
+      "ch": 5,
+      "q": 8,
+      "year": 2013,
+      "label": "Demographic dividend"
+    }
+  ],
+  "C01Q14": [
+    {
+      "code": "C07Q02",
+      "ch": 7,
+      "q": 2,
+      "year": 2014,
+      "label": "Interest rate cut effects"
+    },
+    {
+      "code": "C06Q61",
+      "ch": 6,
+      "q": 61,
+      "year": 2013,
+      "label": "Bank Rate hike signal"
+    }
+  ],
+  "C02Q01": [
+    {
+      "code": "C01Q13",
+      "ch": 1,
+      "q": 13,
+      "year": 2019,
+      "label": "Social capital"
+    },
+    {
+      "code": "C05Q08",
+      "ch": 5,
+      "q": 8,
+      "year": 2013,
+      "label": "Demographic dividend"
+    }
+  ],
+  "C02Q02": [
+    {
+      "code": "C02Q03",
+      "ch": 2,
+      "q": 3,
+      "year": 2018,
+      "label": "Saving, capital & ICOR"
+    },
+    {
+      "code": "C02Q04",
+      "ch": 2,
+      "q": 4,
+      "year": 2013,
+      "label": "Determinants of growth"
+    }
+  ],
+  "C02Q03": [
+    {
+      "code": "C02Q02",
+      "ch": 2,
+      "q": 2,
+      "year": 2018,
+      "label": "Growth vs. development"
+    },
+    {
+      "code": "C02Q04",
+      "ch": 2,
+      "q": 4,
+      "year": 2013,
+      "label": "Determinants of growth"
+    }
+  ],
+  "C02Q04": [
+    {
+      "code": "C02Q02",
+      "ch": 2,
+      "q": 2,
+      "year": 2018,
+      "label": "Growth vs. development"
+    },
+    {
+      "code": "C02Q03",
+      "ch": 2,
+      "q": 3,
+      "year": 2018,
+      "label": "Saving, capital & ICOR"
+    }
+  ],
+  "C02Q06": [
+    {
+      "code": "C03Q06",
+      "ch": 3,
+      "q": 6,
+      "year": 2021,
+      "label": "Demand-pull inflation"
+    }
+  ],
+  "C03Q01": [
+    {
+      "code": "C11Q04",
+      "ch": 11,
+      "q": 4,
+      "year": 2021,
+      "label": "Currency devaluation"
+    },
+    {
+      "code": "C12Q28",
+      "ch": 12,
+      "q": 28,
+      "year": 2012,
+      "label": "Exchange rate determination"
+    }
+  ],
+  "C03Q02": [
+    {
+      "code": "C06Q12",
+      "ch": 6,
+      "q": 12,
+      "year": 2023,
+      "label": "Central bank rate hikes"
+    }
+  ],
+  "C03Q03": [
+    {
+      "code": "C03Q11",
+      "ch": 3,
+      "q": 11,
+      "year": 2013,
+      "label": "Inflation: debtors vs. bonds"
+    }
+  ],
+  "C03Q04": [
+    {
+      "code": "C06Q44",
+      "ch": 6,
+      "q": 44,
+      "year": 2017,
+      "label": "Monetary Policy Committee"
+    },
+    {
+      "code": "C03Q10",
+      "ch": 3,
+      "q": 10,
+      "year": 2015,
+      "label": "Inflation control in India"
+    }
+  ],
+  "C03Q05": [
+    {
+      "code": "C03Q12",
+      "ch": 3,
+      "q": 12,
+      "year": 2013,
+      "label": "Most inflationary financing"
+    }
+  ],
+  "C03Q06": [
+    {
+      "code": "C03Q08",
+      "ch": 3,
+      "q": 8,
+      "year": 2020,
+      "label": "CPI vs. WPI structure"
+    },
+    {
+      "code": "C03Q13",
+      "ch": 3,
+      "q": 13,
+      "year": 2011,
+      "label": "Base effect in inflation"
+    }
+  ],
+  "C03Q07": [
+    {
+      "code": "C11Q03",
+      "ch": 11,
+      "q": 3,
+      "year": 2022,
+      "label": "US Fed tightening & ECBs"
+    },
+    {
+      "code": "C12Q03",
+      "ch": 12,
+      "q": 3,
+      "year": 2024,
+      "label": "US Treasury Bonds"
+    }
+  ],
+  "C03Q08": [
+    {
+      "code": "C03Q06",
+      "ch": 3,
+      "q": 6,
+      "year": 2021,
+      "label": "Demand-pull inflation"
+    },
+    {
+      "code": "C03Q13",
+      "ch": 3,
+      "q": 13,
+      "year": 2011,
+      "label": "Base effect in inflation"
+    }
+  ],
+  "C03Q09": [
+    {
+      "code": "C06Q06",
+      "ch": 6,
+      "q": 6,
+      "year": 2025,
+      "label": "RTGS vs. NEFT"
+    },
+    {
+      "code": "C06Q36",
+      "ch": 6,
+      "q": 36,
+      "year": 2019,
+      "label": "Payment data localisation"
+    }
+  ],
+  "C03Q10": [
+    {
+      "code": "C03Q04",
+      "ch": 3,
+      "q": 4,
+      "year": 2022,
+      "label": "Price stability mandate"
+    },
+    {
+      "code": "C06Q44",
+      "ch": 6,
+      "q": 44,
+      "year": 2017,
+      "label": "Monetary Policy Committee"
+    }
+  ],
+  "C03Q11": [
+    {
+      "code": "C03Q03",
+      "ch": 3,
+      "q": 3,
+      "year": 2022,
+      "label": "Inflation-Indexed Bonds"
+    }
+  ],
+  "C03Q12": [
+    {
+      "code": "C03Q05",
+      "ch": 3,
+      "q": 5,
+      "year": 2021,
+      "label": "Most inflationary financing"
+    }
+  ],
+  "C03Q13": [
+    {
+      "code": "C03Q06",
+      "ch": 3,
+      "q": 6,
+      "year": 2021,
+      "label": "Demand-pull inflation"
+    },
+    {
+      "code": "C03Q08",
+      "ch": 3,
+      "q": 8,
+      "year": 2020,
+      "label": "CPI vs. WPI structure"
+    }
+  ],
+  "C04Q01": [
+    {
+      "code": "C08Q26",
+      "ch": 8,
+      "q": 26,
+      "year": 2014,
+      "label": "Venture capital"
+    }
+  ],
+  "C04Q03": [
+    {
+      "code": "C14Q09",
+      "ch": 14,
+      "q": 9,
+      "year": 2019,
+      "label": "Five-Year Plans & industry"
+    },
+    {
+      "code": "C04Q04",
+      "ch": 4,
+      "q": 4,
+      "year": 2014,
+      "label": "Planning bodies (NDC/FC)"
+    }
+  ],
+  "C04Q04": [
+    {
+      "code": "C04Q03",
+      "ch": 4,
+      "q": 3,
+      "year": 2014,
+      "label": "12th Five-Year Plan"
+    },
+    {
+      "code": "C14Q09",
+      "ch": 14,
+      "q": 9,
+      "year": 2019,
+      "label": "Five-Year Plans & industry"
+    }
+  ],
+  "C05Q01": [
+    {
+      "code": "C09Q19",
+      "ch": 9,
+      "q": 19,
+      "year": 2012,
+      "label": "Global MPI (OPHI/UNDP)"
+    },
+    {
+      "code": "C05Q02",
+      "ch": 5,
+      "q": 2,
+      "year": 2019,
+      "label": "State poverty line differences"
+    }
+  ],
+  "C05Q02": [
+    {
+      "code": "C05Q01",
+      "ch": 5,
+      "q": 1,
+      "year": 2026,
+      "label": "Multidimensional Poverty Index"
+    },
+    {
+      "code": "C09Q19",
+      "ch": 9,
+      "q": 19,
+      "year": 2012,
+      "label": "Global MPI (OPHI/UNDP)"
+    }
+  ],
+  "C05Q03": [
+    {
+      "code": "C06Q16",
+      "ch": 6,
+      "q": 16,
+      "year": 2022,
+      "label": "Casual workers & EPF"
+    }
+  ],
+  "C05Q04": [
+    {
+      "code": "C12Q14",
+      "ch": 12,
+      "q": 14,
+      "year": 2019,
+      "label": "Global Competitiveness (WEF)"
+    }
+  ],
+  "C05Q05": [
+    {
+      "code": "C15Q09",
+      "ch": 15,
+      "q": 9,
+      "year": 2018,
+      "label": "PMKVY skilling"
+    }
+  ],
+  "C05Q06": [
+    {
+      "code": "C15Q11",
+      "ch": 15,
+      "q": 11,
+      "year": 2017,
+      "label": "National Nutrition Mission"
+    },
+    {
+      "code": "C15Q03",
+      "ch": 15,
+      "q": 3,
+      "year": 2023,
+      "label": "Anaemia Mukt Bharat"
+    }
+  ],
+  "C05Q07": [
+    {
+      "code": "C05Q08",
+      "ch": 5,
+      "q": 8,
+      "year": 2013,
+      "label": "Demographic dividend"
+    }
+  ],
+  "C05Q08": [
+    {
+      "code": "C01Q13",
+      "ch": 1,
+      "q": 13,
+      "year": 2019,
+      "label": "Social capital"
+    },
+    {
+      "code": "C02Q01",
+      "ch": 2,
+      "q": 1,
+      "year": 2018,
+      "label": "Human capital formation"
+    }
+  ],
+  "C06Q01": [
+    {
+      "code": "C15Q21",
+      "ch": 15,
+      "q": 21,
+      "year": 2015,
+      "label": "PM Jan-Dhan Yojana"
+    },
+    {
+      "code": "C06Q57",
+      "ch": 6,
+      "q": 57,
+      "year": 2014,
+      "label": "Business Correspondents"
+    }
+  ],
+  "C06Q02": [
+    {
+      "code": "C06Q11",
+      "ch": 6,
+      "q": 11,
+      "year": 2024,
+      "label": "Digital Rupee (CBDC)"
+    },
+    {
+      "code": "C12Q07",
+      "ch": 12,
+      "q": 7,
+      "year": 2023,
+      "label": "CBDCs & programmability"
+    }
+  ],
+  "C06Q03": [
+    {
+      "code": "C06Q44",
+      "ch": 6,
+      "q": 44,
+      "year": 2017,
+      "label": "Monetary Policy Committee"
+    },
+    {
+      "code": "C06Q69",
+      "ch": 6,
+      "q": 69,
+      "year": 2011,
+      "label": "Microfinance scope"
+    }
+  ],
+  "C06Q04": [
+    {
+      "code": "C06Q08",
+      "ch": 6,
+      "q": 8,
+      "year": 2024,
+      "label": "NBFC, LAF & FPI G-Secs"
+    }
+  ],
+  "C06Q05": [
+    {
+      "code": "C06Q33",
+      "ch": 6,
+      "q": 33,
+      "year": 2019,
+      "label": "Commercial bank assets"
+    }
+  ],
+  "C06Q06": [
+    {
+      "code": "C06Q36",
+      "ch": 6,
+      "q": 36,
+      "year": 2019,
+      "label": "Payment data localisation"
+    },
+    {
+      "code": "C03Q09",
+      "ch": 3,
+      "q": 9,
+      "year": 2016,
+      "label": "Core Banking Solution"
+    }
+  ],
+  "C06Q07": [
+    {
+      "code": "C06Q45",
+      "ch": 6,
+      "q": 45,
+      "year": 2017,
+      "label": "UPI implementation effects"
+    },
+    {
+      "code": "C06Q47",
+      "ch": 6,
+      "q": 47,
+      "year": 2017,
+      "label": "NPCI & financial inclusion"
+    },
+    {
+      "code": "C06Q38",
+      "ch": 6,
+      "q": 38,
+      "year": 2018,
+      "label": "ATM network (NPCI)"
+    }
+  ],
+  "C06Q08": [
+    {
+      "code": "C06Q04",
+      "ch": 6,
+      "q": 4,
+      "year": 2026,
+      "label": "NBFC regulation"
+    },
+    {
+      "code": "C08Q10",
+      "ch": 8,
+      "q": 10,
+      "year": 2024,
+      "label": "G-Sec & corporate bond trading"
+    }
+  ],
+  "C06Q11": [
+    {
+      "code": "C06Q02",
+      "ch": 6,
+      "q": 2,
+      "year": 2026,
+      "label": "UPI & CBDC (Digital Rupee)"
+    },
+    {
+      "code": "C12Q07",
+      "ch": 12,
+      "q": 7,
+      "year": 2023,
+      "label": "CBDCs & programmability"
+    }
+  ],
+  "C06Q12": [
+    {
+      "code": "C03Q02",
+      "ch": 3,
+      "q": 2,
+      "year": 2022,
+      "label": "RBI inflation & forex ops"
+    }
+  ],
+  "C06Q13": [
+    {
+      "code": "C06Q58",
+      "ch": 6,
+      "q": 58,
+      "year": 2013,
+      "label": "Priority Sector Lending"
+    },
+    {
+      "code": "C08Q03",
+      "ch": 8,
+      "q": 3,
+      "year": 2026,
+      "label": "M1xchange / TReDS"
+    }
+  ],
+  "C06Q14": [
+    {
+      "code": "C06Q66",
+      "ch": 6,
+      "q": 66,
+      "year": 2012,
+      "label": "OMO & money supply"
+    },
+    {
+      "code": "C07Q03",
+      "ch": 7,
+      "q": 3,
+      "year": 2013,
+      "label": "Open Market Operations"
+    }
+  ],
+  "C06Q15": [
+    {
+      "code": "C06Q69",
+      "ch": 6,
+      "q": 69,
+      "year": 2011,
+      "label": "Microfinance scope"
+    },
+    {
+      "code": "C15Q22",
+      "ch": 15,
+      "q": 22,
+      "year": 2011,
+      "label": "Inclusive growth levers"
+    }
+  ],
+  "C06Q17": [
+    {
+      "code": "C04Q02",
+      "ch": 4,
+      "q": 2,
+      "year": 2016,
+      "label": "FSDC & financial stability"
+    }
+  ],
+  "C06Q18": [
+    {
+      "code": "C06Q31",
+      "ch": 6,
+      "q": 31,
+      "year": 2019,
+      "label": "PSB Chairmen selection"
+    },
+    {
+      "code": "C06Q37",
+      "ch": 6,
+      "q": 37,
+      "year": 2018,
+      "label": "PSB governance & infusion"
+    }
+  ],
+  "C06Q19": [
+    {
+      "code": "C06Q25",
+      "ch": 6,
+      "q": 25,
+      "year": 2020,
+      "label": "Cash withdrawal & M3"
+    },
+    {
+      "code": "C06Q62",
+      "ch": 6,
+      "q": 62,
+      "year": 2013,
+      "label": "Liquid assets & M1–M3"
+    }
+  ],
+  "C06Q21": [
+    {
+      "code": "C08Q10",
+      "ch": 8,
+      "q": 10,
+      "year": 2024,
+      "label": "G-Sec & corporate bond trading"
+    },
+    {
+      "code": "C06Q42",
+      "ch": 6,
+      "q": 42,
+      "year": 2018,
+      "label": "RBI & Govt securities"
+    }
+  ],
+  "C06Q22": [
+    {
+      "code": "C06Q60",
+      "ch": 6,
+      "q": 60,
+      "year": 2013,
+      "label": "RBI bank regulation powers"
+    },
+    {
+      "code": "C06Q65",
+      "ch": 6,
+      "q": 65,
+      "year": 2012,
+      "label": "RBI as bankers' bank"
+    }
+  ],
+  "C06Q23": [
+    {
+      "code": "C06Q27",
+      "ch": 6,
+      "q": 27,
+      "year": 2020,
+      "label": "Cooperative rural credit"
+    },
+    {
+      "code": "C06Q59",
+      "ch": 6,
+      "q": 59,
+      "year": 2013,
+      "label": "Direct rural credit (RRB/NABARD)"
+    }
+  ],
+  "C06Q24": [
+    {
+      "code": "C06Q65",
+      "ch": 6,
+      "q": 65,
+      "year": 2012,
+      "label": "RBI as bankers' bank"
+    }
+  ],
+  "C06Q25": [
+    {
+      "code": "C06Q19",
+      "ch": 6,
+      "q": 19,
+      "year": 2021,
+      "label": "Money multiplier"
+    },
+    {
+      "code": "C06Q62",
+      "ch": 6,
+      "q": 62,
+      "year": 2013,
+      "label": "Liquid assets & M1–M3"
+    }
+  ],
+  "C06Q26": [
+    {
+      "code": "C01Q12",
+      "ch": 1,
+      "q": 12,
+      "year": 2019,
+      "label": "India's external debt profile"
+    },
+    {
+      "code": "C11Q09",
+      "ch": 11,
+      "q": 9,
+      "year": 2015,
+      "label": "Rupee convertibility"
+    }
+  ],
+  "C06Q27": [
+    {
+      "code": "C06Q23",
+      "ch": 6,
+      "q": 23,
+      "year": 2021,
+      "label": "Urban Cooperative Banks"
+    },
+    {
+      "code": "C06Q59",
+      "ch": 6,
+      "q": 59,
+      "year": 2013,
+      "label": "Direct rural credit (RRB/NABARD)"
+    }
+  ],
+  "C06Q28": [
+    {
+      "code": "C06Q68",
+      "ch": 6,
+      "q": 68,
+      "year": 2011,
+      "label": "Teaser loans & NPAs"
+    }
+  ],
+  "C06Q29": [
+    {
+      "code": "C08Q09",
+      "ch": 8,
+      "q": 9,
+      "year": 2024,
+      "label": "CBLO (money market)"
+    },
+    {
+      "code": "C08Q12",
+      "ch": 8,
+      "q": 12,
+      "year": 2023,
+      "label": "Money vs. capital markets"
+    }
+  ],
+  "C06Q30": [
+    {
+      "code": "C06Q52",
+      "ch": 6,
+      "q": 52,
+      "year": 2015,
+      "label": "SLR reduction impact"
+    },
+    {
+      "code": "C06Q56",
+      "ch": 6,
+      "q": 56,
+      "year": 2014,
+      "label": "Statutory reserve requirements"
+    },
+    {
+      "code": "C06Q53",
+      "ch": 6,
+      "q": 53,
+      "year": 2015,
+      "label": "Monetary policy tools"
+    }
+  ],
+  "C06Q31": [
+    {
+      "code": "C06Q18",
+      "ch": 6,
+      "q": 18,
+      "year": 2022,
+      "label": "Banks Board Bureau"
+    },
+    {
+      "code": "C06Q37",
+      "ch": 6,
+      "q": 37,
+      "year": 2018,
+      "label": "PSB governance & infusion"
+    }
+  ],
+  "C06Q32": [
+    {
+      "code": "C06Q64",
+      "ch": 6,
+      "q": 64,
+      "year": 2012,
+      "label": "Lead Bank Scheme"
+    }
+  ],
+  "C06Q33": [
+    {
+      "code": "C06Q05",
+      "ch": 6,
+      "q": 5,
+      "year": 2025,
+      "label": "RBI sources of income"
+    }
+  ],
+  "C06Q34": [
+    {
+      "code": "C09Q11",
+      "ch": 9,
+      "q": 11,
+      "year": 2019,
+      "label": "Currency crisis buffers"
+    },
+    {
+      "code": "C09Q23",
+      "ch": 9,
+      "q": 23,
+      "year": 2011,
+      "label": "CAD & capital flows"
+    }
+  ],
+  "C06Q35": [
+    {
+      "code": "C06Q46",
+      "ch": 6,
+      "q": 46,
+      "year": 2017,
+      "label": "S4A stressed assets"
+    }
+  ],
+  "C06Q36": [
+    {
+      "code": "C06Q06",
+      "ch": 6,
+      "q": 6,
+      "year": 2025,
+      "label": "RTGS vs. NEFT"
+    },
+    {
+      "code": "C03Q09",
+      "ch": 3,
+      "q": 9,
+      "year": 2016,
+      "label": "Core Banking Solution"
+    }
+  ],
+  "C06Q37": [
+    {
+      "code": "C06Q18",
+      "ch": 6,
+      "q": 18,
+      "year": 2022,
+      "label": "Banks Board Bureau"
+    },
+    {
+      "code": "C06Q31",
+      "ch": 6,
+      "q": 31,
+      "year": 2019,
+      "label": "PSB Chairmen selection"
+    }
+  ],
+  "C06Q38": [
+    {
+      "code": "C06Q07",
+      "ch": 6,
+      "q": 7,
+      "year": 2025,
+      "label": "UPI International (NIPL)"
+    },
+    {
+      "code": "C06Q45",
+      "ch": 6,
+      "q": 45,
+      "year": 2017,
+      "label": "UPI implementation effects"
+    },
+    {
+      "code": "C06Q47",
+      "ch": 6,
+      "q": 47,
+      "year": 2017,
+      "label": "NPCI & financial inclusion"
+    }
+  ],
+  "C06Q39": [
+    {
+      "code": "C06Q50",
+      "ch": 6,
+      "q": 50,
+      "year": 2016,
+      "label": "Bitcoins & crypto"
+    }
+  ],
+  "C06Q40": [
+    {
+      "code": "C06Q54",
+      "ch": 6,
+      "q": 54,
+      "year": 2015,
+      "label": "Basel III norms"
+    }
+  ],
+  "C06Q41": [
+    {
+      "code": "C06Q45",
+      "ch": 6,
+      "q": 45,
+      "year": 2017,
+      "label": "UPI implementation effects"
+    }
+  ],
+  "C06Q42": [
+    {
+      "code": "C06Q21",
+      "ch": 6,
+      "q": 21,
+      "year": 2021,
+      "label": "Retail G-Secs & T-Bills"
+    },
+    {
+      "code": "C08Q10",
+      "ch": 8,
+      "q": 10,
+      "year": 2024,
+      "label": "G-Sec & corporate bond trading"
+    }
+  ],
+  "C06Q43": [
+    {
+      "code": "C06Q48",
+      "ch": 6,
+      "q": 48,
+      "year": 2016,
+      "label": "Payments Banks"
+    }
+  ],
+  "C06Q44": [
+    {
+      "code": "C03Q04",
+      "ch": 3,
+      "q": 4,
+      "year": 2022,
+      "label": "Price stability mandate"
+    },
+    {
+      "code": "C03Q10",
+      "ch": 3,
+      "q": 10,
+      "year": 2015,
+      "label": "Inflation control in India"
+    }
+  ],
+  "C06Q45": [
+    {
+      "code": "C06Q07",
+      "ch": 6,
+      "q": 7,
+      "year": 2025,
+      "label": "UPI International (NIPL)"
+    },
+    {
+      "code": "C06Q38",
+      "ch": 6,
+      "q": 38,
+      "year": 2018,
+      "label": "ATM network (NPCI)"
+    },
+    {
+      "code": "C06Q41",
+      "ch": 6,
+      "q": 41,
+      "year": 2018,
+      "label": "Merchant Discount Rate"
+    }
+  ],
+  "C06Q46": [
+    {
+      "code": "C06Q35",
+      "ch": 6,
+      "q": 35,
+      "year": 2019,
+      "label": "Inter-Creditor Agreement"
+    }
+  ],
+  "C06Q47": [
+    {
+      "code": "C06Q07",
+      "ch": 6,
+      "q": 7,
+      "year": 2025,
+      "label": "UPI International (NIPL)"
+    },
+    {
+      "code": "C06Q45",
+      "ch": 6,
+      "q": 45,
+      "year": 2017,
+      "label": "UPI implementation effects"
+    },
+    {
+      "code": "C06Q38",
+      "ch": 6,
+      "q": 38,
+      "year": 2018,
+      "label": "ATM network (NPCI)"
+    }
+  ],
+  "C06Q48": [
+    {
+      "code": "C06Q43",
+      "ch": 6,
+      "q": 43,
+      "year": 2017,
+      "label": "Small Finance Banks"
+    }
+  ],
+  "C06Q49": [
+    {
+      "code": "C06Q55",
+      "ch": 6,
+      "q": 55,
+      "year": 2014,
+      "label": "MSF & NDTL"
+    }
+  ],
+  "C06Q50": [
+    {
+      "code": "C06Q39",
+      "ch": 6,
+      "q": 39,
+      "year": 2018,
+      "label": "Legal tender money"
+    }
+  ],
+  "C06Q51": [
+    {
+      "code": "C15Q18",
+      "ch": 15,
+      "q": 18,
+      "year": 2016,
+      "label": "Stand Up India"
+    }
+  ],
+  "C06Q52": [
+    {
+      "code": "C06Q30",
+      "ch": 6,
+      "q": 30,
+      "year": 2020,
+      "label": "Expansionary monetary policy"
+    },
+    {
+      "code": "C06Q56",
+      "ch": 6,
+      "q": 56,
+      "year": 2014,
+      "label": "Statutory reserve requirements"
+    },
+    {
+      "code": "C06Q53",
+      "ch": 6,
+      "q": 53,
+      "year": 2015,
+      "label": "Monetary policy tools"
+    }
+  ],
+  "C06Q53": [
+    {
+      "code": "C06Q30",
+      "ch": 6,
+      "q": 30,
+      "year": 2020,
+      "label": "Expansionary monetary policy"
+    },
+    {
+      "code": "C06Q52",
+      "ch": 6,
+      "q": 52,
+      "year": 2015,
+      "label": "SLR reduction impact"
+    },
+    {
+      "code": "C06Q56",
+      "ch": 6,
+      "q": 56,
+      "year": 2014,
+      "label": "Statutory reserve requirements"
+    }
+  ],
+  "C06Q54": [
+    {
+      "code": "C06Q40",
+      "ch": 6,
+      "q": 40,
+      "year": 2018,
+      "label": "Capital Adequacy Ratio"
+    }
+  ],
+  "C06Q55": [
+    {
+      "code": "C06Q49",
+      "ch": 6,
+      "q": 49,
+      "year": 2016,
+      "label": "MCLR lending benchmark"
+    }
+  ],
+  "C06Q56": [
+    {
+      "code": "C06Q30",
+      "ch": 6,
+      "q": 30,
+      "year": 2020,
+      "label": "Expansionary monetary policy"
+    },
+    {
+      "code": "C06Q52",
+      "ch": 6,
+      "q": 52,
+      "year": 2015,
+      "label": "SLR reduction impact"
+    },
+    {
+      "code": "C06Q53",
+      "ch": 6,
+      "q": 53,
+      "year": 2015,
+      "label": "Monetary policy tools"
+    }
+  ],
+  "C06Q57": [
+    {
+      "code": "C06Q01",
+      "ch": 6,
+      "q": 1,
+      "year": 2026,
+      "label": "RBI FI-Index"
+    },
+    {
+      "code": "C15Q21",
+      "ch": 15,
+      "q": 21,
+      "year": 2015,
+      "label": "PM Jan-Dhan Yojana"
+    }
+  ],
+  "C06Q58": [
+    {
+      "code": "C06Q13",
+      "ch": 6,
+      "q": 13,
+      "year": 2023,
+      "label": "MSME & PSL classification"
+    }
+  ],
+  "C06Q59": [
+    {
+      "code": "C06Q23",
+      "ch": 6,
+      "q": 23,
+      "year": 2021,
+      "label": "Urban Cooperative Banks"
+    },
+    {
+      "code": "C06Q27",
+      "ch": 6,
+      "q": 27,
+      "year": 2020,
+      "label": "Cooperative rural credit"
+    }
+  ],
+  "C06Q60": [
+    {
+      "code": "C06Q22",
+      "ch": 6,
+      "q": 22,
+      "year": 2021,
+      "label": "RBI Governor & Sec. 7"
+    },
+    {
+      "code": "C06Q65",
+      "ch": 6,
+      "q": 65,
+      "year": 2012,
+      "label": "RBI as bankers' bank"
+    }
+  ],
+  "C06Q61": [
+    {
+      "code": "C06Q67",
+      "ch": 6,
+      "q": 67,
+      "year": 2011,
+      "label": "Bank Rate cut impact"
+    },
+    {
+      "code": "C07Q02",
+      "ch": 7,
+      "q": 2,
+      "year": 2014,
+      "label": "Interest rate cut effects"
+    }
+  ],
+  "C06Q62": [
+    {
+      "code": "C06Q19",
+      "ch": 6,
+      "q": 19,
+      "year": 2021,
+      "label": "Money multiplier"
+    },
+    {
+      "code": "C06Q25",
+      "ch": 6,
+      "q": 25,
+      "year": 2020,
+      "label": "Cash withdrawal & M3"
+    }
+  ],
+  "C06Q64": [
+    {
+      "code": "C06Q32",
+      "ch": 6,
+      "q": 32,
+      "year": 2019,
+      "label": "Service Area Approach"
+    }
+  ],
+  "C06Q65": [
+    {
+      "code": "C06Q22",
+      "ch": 6,
+      "q": 22,
+      "year": 2021,
+      "label": "RBI Governor & Sec. 7"
+    },
+    {
+      "code": "C06Q60",
+      "ch": 6,
+      "q": 60,
+      "year": 2013,
+      "label": "RBI bank regulation powers"
+    },
+    {
+      "code": "C06Q24",
+      "ch": 6,
+      "q": 24,
+      "year": 2021,
+      "label": "Lender of last resort"
+    }
+  ],
+  "C06Q66": [
+    {
+      "code": "C07Q03",
+      "ch": 7,
+      "q": 3,
+      "year": 2013,
+      "label": "Open Market Operations"
+    },
+    {
+      "code": "C06Q14",
+      "ch": 6,
+      "q": 14,
+      "year": 2023,
+      "label": "RBI sterilization"
+    }
+  ],
+  "C06Q67": [
+    {
+      "code": "C06Q61",
+      "ch": 6,
+      "q": 61,
+      "year": 2013,
+      "label": "Bank Rate hike signal"
+    },
+    {
+      "code": "C07Q02",
+      "ch": 7,
+      "q": 2,
+      "year": 2014,
+      "label": "Interest rate cut effects"
+    }
+  ],
+  "C06Q68": [
+    {
+      "code": "C06Q28",
+      "ch": 6,
+      "q": 28,
+      "year": 2020,
+      "label": "Interest Coverage Ratio"
+    }
+  ],
+  "C06Q69": [
+    {
+      "code": "C06Q15",
+      "ch": 6,
+      "q": 15,
+      "year": 2023,
+      "label": "SHG–Bank Linkage"
+    },
+    {
+      "code": "C15Q22",
+      "ch": 15,
+      "q": 22,
+      "year": 2011,
+      "label": "Inclusive growth levers"
+    }
+  ],
+  "C07Q01": [
+    {
+      "code": "C09Q20",
+      "ch": 9,
+      "q": 20,
+      "year": 2011,
+      "label": "Fiscal stimulus"
+    }
+  ],
+  "C07Q02": [
+    {
+      "code": "C06Q61",
+      "ch": 6,
+      "q": 61,
+      "year": 2013,
+      "label": "Bank Rate hike signal"
+    },
+    {
+      "code": "C06Q67",
+      "ch": 6,
+      "q": 67,
+      "year": 2011,
+      "label": "Bank Rate cut impact"
+    }
+  ],
+  "C07Q03": [
+    {
+      "code": "C06Q66",
+      "ch": 6,
+      "q": 66,
+      "year": 2012,
+      "label": "OMO & money supply"
+    },
+    {
+      "code": "C06Q14",
+      "ch": 6,
+      "q": 14,
+      "year": 2023,
+      "label": "RBI sterilization"
+    }
+  ],
+  "C08Q02": [
+    {
+      "code": "C08Q23",
+      "ch": 8,
+      "q": 23,
+      "year": 2016,
+      "label": "IFC Masala Bonds"
+    },
+    {
+      "code": "C08Q24",
+      "ch": 8,
+      "q": 24,
+      "year": 2016,
+      "label": "Sovereign Gold Bond / GMS"
+    }
+  ],
+  "C08Q03": [
+    {
+      "code": "C06Q13",
+      "ch": 6,
+      "q": 13,
+      "year": 2023,
+      "label": "MSME & PSL classification"
+    }
+  ],
+  "C08Q05": [
+    {
+      "code": "C08Q26",
+      "ch": 8,
+      "q": 26,
+      "year": 2014,
+      "label": "Venture capital"
+    }
+  ],
+  "C08Q07": [
+    {
+      "code": "C08Q17",
+      "ch": 8,
+      "q": 17,
+      "year": 2022,
+      "label": "Convertible bonds"
+    }
+  ],
+  "C08Q08": [
+    {
+      "code": "C08Q11",
+      "ch": 8,
+      "q": 11,
+      "year": 2024,
+      "label": "Financial instruments (ETF/swap)"
+    }
+  ],
+  "C08Q09": [
+    {
+      "code": "C08Q12",
+      "ch": 8,
+      "q": 12,
+      "year": 2023,
+      "label": "Money vs. capital markets"
+    },
+    {
+      "code": "C06Q29",
+      "ch": 6,
+      "q": 29,
+      "year": 2020,
+      "label": "CP, CD & Call Money"
+    }
+  ],
+  "C08Q10": [
+    {
+      "code": "C06Q21",
+      "ch": 6,
+      "q": 21,
+      "year": 2021,
+      "label": "Retail G-Secs & T-Bills"
+    },
+    {
+      "code": "C06Q42",
+      "ch": 6,
+      "q": 42,
+      "year": 2018,
+      "label": "RBI & Govt securities"
+    }
+  ],
+  "C08Q11": [
+    {
+      "code": "C08Q08",
+      "ch": 8,
+      "q": 8,
+      "year": 2025,
+      "label": "Equity options market"
+    }
+  ],
+  "C08Q12": [
+    {
+      "code": "C08Q09",
+      "ch": 8,
+      "q": 9,
+      "year": 2024,
+      "label": "CBLO (money market)"
+    },
+    {
+      "code": "C06Q29",
+      "ch": 6,
+      "q": 29,
+      "year": 2020,
+      "label": "CP, CD & Call Money"
+    }
+  ],
+  "C08Q13": [
+    {
+      "code": "C09Q10",
+      "ch": 9,
+      "q": 10,
+      "year": 2020,
+      "label": "FRBM statutory statements"
+    },
+    {
+      "code": "C09Q12",
+      "ch": 9,
+      "q": 12,
+      "year": 2018,
+      "label": "FRBM Review (N.K. Singh)"
+    }
+  ],
+  "C08Q15": [
+    {
+      "code": "C10Q04",
+      "ch": 10,
+      "q": 4,
+      "year": 2018,
+      "label": "Equalisation Levy (6%)"
+    },
+    {
+      "code": "C10Q07",
+      "ch": 10,
+      "q": 7,
+      "year": 2016,
+      "label": "BEPS (OECD)"
+    }
+  ],
+  "C08Q16": [
+    {
+      "code": "C09Q01",
+      "ch": 9,
+      "q": 1,
+      "year": 2026,
+      "label": "Crowding out effect"
+    }
+  ],
+  "C08Q17": [
+    {
+      "code": "C08Q07",
+      "ch": 8,
+      "q": 7,
+      "year": 2025,
+      "label": "Bondholders vs. equity risk"
+    }
+  ],
+  "C08Q18": [
+    {
+      "code": "C08Q21",
+      "ch": 8,
+      "q": 21,
+      "year": 2019,
+      "label": "Participatory Notes (FPI)"
+    }
+  ],
+  "C08Q19": [
+    {
+      "code": "C08Q22",
+      "ch": 8,
+      "q": 22,
+      "year": 2016,
+      "label": "Post-1991 liberalization"
+    }
+  ],
+  "C08Q20": [
+    {
+      "code": "C01Q12",
+      "ch": 1,
+      "q": 12,
+      "year": 2019,
+      "label": "India's external debt profile"
+    }
+  ],
+  "C08Q21": [
+    {
+      "code": "C08Q18",
+      "ch": 8,
+      "q": 18,
+      "year": 2021,
+      "label": "FDI instruments (FCCB/GDR)"
+    }
+  ],
+  "C08Q22": [
+    {
+      "code": "C08Q19",
+      "ch": 8,
+      "q": 19,
+      "year": 2020,
+      "label": "Post-1991 rural productivity"
+    }
+  ],
+  "C08Q23": [
+    {
+      "code": "C01Q12",
+      "ch": 1,
+      "q": 12,
+      "year": 2019,
+      "label": "India's external debt profile"
+    }
+  ],
+  "C08Q24": [
+    {
+      "code": "C08Q10",
+      "ch": 8,
+      "q": 10,
+      "year": 2024,
+      "label": "G-Sec & corporate bond trading"
+    }
+  ],
+  "C08Q25": [
+    {
+      "code": "C09Q05",
+      "ch": 9,
+      "q": 5,
+      "year": 2025,
+      "label": "15th Finance Commission"
+    },
+    {
+      "code": "C09Q08",
+      "ch": 9,
+      "q": 8,
+      "year": 2023,
+      "label": "15th FC devolution criteria"
+    }
+  ],
+  "C08Q26": [
+    {
+      "code": "C08Q05",
+      "ch": 8,
+      "q": 5,
+      "year": 2025,
+      "label": "Alternative Investment Funds"
+    }
+  ],
+  "C09Q01": [
+    {
+      "code": "C08Q16",
+      "ch": 8,
+      "q": 16,
+      "year": 2022,
+      "label": "Household savings & G-Secs"
+    }
+  ],
+  "C09Q02": [
+    {
+      "code": "C09Q03",
+      "ch": 9,
+      "q": 3,
+      "year": 2025,
+      "label": "Revenue & fiscal deficit"
+    },
+    {
+      "code": "C09Q04",
+      "ch": 9,
+      "q": 4,
+      "year": 2025,
+      "label": "Fiscal & primary deficit"
+    },
+    {
+      "code": "C09Q15",
+      "ch": 9,
+      "q": 15,
+      "year": 2016,
+      "label": "Capital budget items"
+    }
+  ],
+  "C09Q03": [
+    {
+      "code": "C09Q02",
+      "ch": 9,
+      "q": 2,
+      "year": 2025,
+      "label": "Capital receipts"
+    },
+    {
+      "code": "C09Q04",
+      "ch": 9,
+      "q": 4,
+      "year": 2025,
+      "label": "Fiscal & primary deficit"
+    },
+    {
+      "code": "C09Q15",
+      "ch": 9,
+      "q": 15,
+      "year": 2016,
+      "label": "Capital budget items"
+    }
+  ],
+  "C09Q04": [
+    {
+      "code": "C09Q02",
+      "ch": 9,
+      "q": 2,
+      "year": 2025,
+      "label": "Capital receipts"
+    },
+    {
+      "code": "C09Q03",
+      "ch": 9,
+      "q": 3,
+      "year": 2025,
+      "label": "Revenue & fiscal deficit"
+    },
+    {
+      "code": "C09Q15",
+      "ch": 9,
+      "q": 15,
+      "year": 2016,
+      "label": "Capital budget items"
+    }
+  ],
+  "C09Q05": [
+    {
+      "code": "C08Q25",
+      "ch": 8,
+      "q": 25,
+      "year": 2015,
+      "label": "14th Finance Commission"
+    },
+    {
+      "code": "C09Q08",
+      "ch": 9,
+      "q": 8,
+      "year": 2023,
+      "label": "15th FC devolution criteria"
+    }
+  ],
+  "C09Q08": [
+    {
+      "code": "C08Q25",
+      "ch": 8,
+      "q": 25,
+      "year": 2015,
+      "label": "14th Finance Commission"
+    },
+    {
+      "code": "C09Q05",
+      "ch": 9,
+      "q": 5,
+      "year": 2025,
+      "label": "15th Finance Commission"
+    }
+  ],
+  "C09Q09": [
+    {
+      "code": "C09Q15",
+      "ch": 9,
+      "q": 15,
+      "year": 2016,
+      "label": "Capital budget items"
+    }
+  ],
+  "C09Q10": [
+    {
+      "code": "C09Q12",
+      "ch": 9,
+      "q": 12,
+      "year": 2018,
+      "label": "FRBM Review (N.K. Singh)"
+    },
+    {
+      "code": "C08Q13",
+      "ch": 8,
+      "q": 13,
+      "year": 2023,
+      "label": "EU Stability & Growth Pact"
+    }
+  ],
+  "C09Q11": [
+    {
+      "code": "C06Q34",
+      "ch": 6,
+      "q": 34,
+      "year": 2019,
+      "label": "Defending rupee slide"
+    },
+    {
+      "code": "C09Q23",
+      "ch": 9,
+      "q": 23,
+      "year": 2011,
+      "label": "CAD & capital flows"
+    }
+  ],
+  "C09Q12": [
+    {
+      "code": "C09Q10",
+      "ch": 9,
+      "q": 10,
+      "year": 2020,
+      "label": "FRBM statutory statements"
+    },
+    {
+      "code": "C08Q13",
+      "ch": 8,
+      "q": 13,
+      "year": 2023,
+      "label": "EU Stability & Growth Pact"
+    }
+  ],
+  "C09Q13": [
+    {
+      "code": "C10Q05",
+      "ch": 10,
+      "q": 5,
+      "year": 2018,
+      "label": "GST exemptions"
+    },
+    {
+      "code": "C10Q09",
+      "ch": 10,
+      "q": 9,
+      "year": 2014,
+      "label": "Sales tax / VAT"
+    }
+  ],
+  "C09Q14": [
+    {
+      "code": "C10Q08",
+      "ch": 10,
+      "q": 8,
+      "year": 2015,
+      "label": "Tax-to-GDP ratio drop"
+    }
+  ],
+  "C09Q15": [
+    {
+      "code": "C09Q02",
+      "ch": 9,
+      "q": 2,
+      "year": 2025,
+      "label": "Capital receipts"
+    },
+    {
+      "code": "C09Q03",
+      "ch": 9,
+      "q": 3,
+      "year": 2025,
+      "label": "Revenue & fiscal deficit"
+    },
+    {
+      "code": "C09Q04",
+      "ch": 9,
+      "q": 4,
+      "year": 2025,
+      "label": "Fiscal & primary deficit"
+    }
+  ],
+  "C09Q16": [
+    {
+      "code": "C09Q18",
+      "ch": 9,
+      "q": 18,
+      "year": 2013,
+      "label": "Deficit financing"
+    },
+    {
+      "code": "C09Q21",
+      "ch": 9,
+      "q": 21,
+      "year": 2011,
+      "label": "CPSE disinvestment"
+    }
+  ],
+  "C09Q17": [
+    {
+      "code": "C09Q03",
+      "ch": 9,
+      "q": 3,
+      "year": 2025,
+      "label": "Revenue & fiscal deficit"
+    }
+  ],
+  "C09Q18": [
+    {
+      "code": "C09Q16",
+      "ch": 9,
+      "q": 16,
+      "year": 2015,
+      "label": "Deficit reduction measures"
+    },
+    {
+      "code": "C09Q21",
+      "ch": 9,
+      "q": 21,
+      "year": 2011,
+      "label": "CPSE disinvestment"
+    }
+  ],
+  "C09Q19": [
+    {
+      "code": "C05Q01",
+      "ch": 5,
+      "q": 1,
+      "year": 2026,
+      "label": "Multidimensional Poverty Index"
+    },
+    {
+      "code": "C05Q02",
+      "ch": 5,
+      "q": 2,
+      "year": 2019,
+      "label": "State poverty line differences"
+    }
+  ],
+  "C09Q20": [
+    {
+      "code": "C07Q01",
+      "ch": 7,
+      "q": 1,
+      "year": 2021,
+      "label": "Recession policy steps"
+    }
+  ],
+  "C09Q21": [
+    {
+      "code": "C09Q16",
+      "ch": 9,
+      "q": 16,
+      "year": 2015,
+      "label": "Deficit reduction measures"
+    },
+    {
+      "code": "C09Q18",
+      "ch": 9,
+      "q": 18,
+      "year": 2013,
+      "label": "Deficit financing"
+    }
+  ],
+  "C09Q22": [
+    {
+      "code": "C09Q10",
+      "ch": 9,
+      "q": 10,
+      "year": 2020,
+      "label": "FRBM statutory statements"
+    }
+  ],
+  "C09Q23": [
+    {
+      "code": "C06Q34",
+      "ch": 6,
+      "q": 34,
+      "year": 2019,
+      "label": "Defending rupee slide"
+    },
+    {
+      "code": "C09Q11",
+      "ch": 9,
+      "q": 11,
+      "year": 2019,
+      "label": "Currency crisis buffers"
+    }
+  ],
+  "C10Q01": [
+    {
+      "code": "C10Q10",
+      "ch": 10,
+      "q": 10,
+      "year": 2012,
+      "label": "Capital gains"
+    }
+  ],
+  "C10Q02": [
+    {
+      "code": "C10Q06",
+      "ch": 10,
+      "q": 6,
+      "year": 2017,
+      "label": "Benami Property Act"
+    }
+  ],
+  "C10Q04": [
+    {
+      "code": "C10Q07",
+      "ch": 10,
+      "q": 7,
+      "year": 2016,
+      "label": "BEPS (OECD)"
+    },
+    {
+      "code": "C08Q15",
+      "ch": 8,
+      "q": 15,
+      "year": 2022,
+      "label": "Indirect transfers tax"
+    }
+  ],
+  "C10Q05": [
+    {
+      "code": "C09Q13",
+      "ch": 9,
+      "q": 13,
+      "year": 2017,
+      "label": "GST structural advantages"
+    },
+    {
+      "code": "C10Q09",
+      "ch": 10,
+      "q": 9,
+      "year": 2014,
+      "label": "Sales tax / VAT"
+    }
+  ],
+  "C10Q06": [
+    {
+      "code": "C10Q02",
+      "ch": 10,
+      "q": 2,
+      "year": 2021,
+      "label": "Black money impact"
+    }
+  ],
+  "C10Q07": [
+    {
+      "code": "C10Q04",
+      "ch": 10,
+      "q": 4,
+      "year": 2018,
+      "label": "Equalisation Levy (6%)"
+    },
+    {
+      "code": "C08Q15",
+      "ch": 8,
+      "q": 15,
+      "year": 2022,
+      "label": "Indirect transfers tax"
+    }
+  ],
+  "C10Q08": [
+    {
+      "code": "C09Q14",
+      "ch": 9,
+      "q": 14,
+      "year": 2017,
+      "label": "Tax-to-GDP & deficit trends"
+    }
+  ],
+  "C10Q09": [
+    {
+      "code": "C09Q13",
+      "ch": 9,
+      "q": 13,
+      "year": 2017,
+      "label": "GST structural advantages"
+    },
+    {
+      "code": "C10Q05",
+      "ch": 10,
+      "q": 5,
+      "year": 2018,
+      "label": "GST exemptions"
+    }
+  ],
+  "C11Q03": [
+    {
+      "code": "C03Q07",
+      "ch": 3,
+      "q": 7,
+      "year": 2021,
+      "label": "G-Sec yields & US Fed"
+    },
+    {
+      "code": "C12Q03",
+      "ch": 12,
+      "q": 3,
+      "year": 2024,
+      "label": "US Treasury Bonds"
+    }
+  ],
+  "C11Q04": [
+    {
+      "code": "C03Q01",
+      "ch": 3,
+      "q": 1,
+      "year": 2022,
+      "label": "NEER & REER indices"
+    },
+    {
+      "code": "C12Q28",
+      "ch": 12,
+      "q": 28,
+      "year": 2012,
+      "label": "Exchange rate determination"
+    }
+  ],
+  "C11Q05": [
+    {
+      "code": "C12Q04",
+      "ch": 12,
+      "q": 4,
+      "year": 2023,
+      "label": "Global exports & PLI"
+    }
+  ],
+  "C11Q07": [
+    {
+      "code": "C03Q01",
+      "ch": 3,
+      "q": 1,
+      "year": 2022,
+      "label": "NEER & REER indices"
+    }
+  ],
+  "C11Q08": [
+    {
+      "code": "C12Q09",
+      "ch": 12,
+      "q": 9,
+      "year": 2022,
+      "label": "IMF RFI & RCF"
+    },
+    {
+      "code": "C12Q11",
+      "ch": 12,
+      "q": 11,
+      "year": 2020,
+      "label": "IMF Gold / Reserve Tranche"
+    }
+  ],
+  "C11Q09": [
+    {
+      "code": "C11Q10",
+      "ch": 11,
+      "q": 10,
+      "year": 2014,
+      "label": "BoP Current Account"
+    },
+    {
+      "code": "C11Q12",
+      "ch": 11,
+      "q": 12,
+      "year": 2013,
+      "label": "BoP Capital Account"
+    }
+  ],
+  "C11Q10": [
+    {
+      "code": "C11Q09",
+      "ch": 11,
+      "q": 9,
+      "year": 2015,
+      "label": "Rupee convertibility"
+    },
+    {
+      "code": "C11Q12",
+      "ch": 11,
+      "q": 12,
+      "year": 2013,
+      "label": "BoP Capital Account"
+    }
+  ],
+  "C11Q11": [
+    {
+      "code": "C12Q29",
+      "ch": 12,
+      "q": 29,
+      "year": 2011,
+      "label": "BoP invisible trade (travel)"
+    }
+  ],
+  "C11Q12": [
+    {
+      "code": "C11Q09",
+      "ch": 11,
+      "q": 9,
+      "year": 2015,
+      "label": "Rupee convertibility"
+    },
+    {
+      "code": "C11Q10",
+      "ch": 11,
+      "q": 10,
+      "year": 2014,
+      "label": "BoP Current Account"
+    }
+  ],
+  "C11Q13": [
+    {
+      "code": "C12Q24",
+      "ch": 12,
+      "q": 24,
+      "year": 2016,
+      "label": "Import cover"
+    },
+    {
+      "code": "C12Q26",
+      "ch": 12,
+      "q": 26,
+      "year": 2015,
+      "label": "International liquidity"
+    }
+  ],
+  "C12Q01": [
+    {
+      "code": "C12Q20",
+      "ch": 12,
+      "q": 20,
+      "year": 2017,
+      "label": "Global Infrastructure Facility"
+    },
+    {
+      "code": "C12Q16",
+      "ch": 12,
+      "q": 16,
+      "year": 2019,
+      "label": "Ease of Doing Business"
+    }
+  ],
+  "C12Q03": [
+    {
+      "code": "C03Q07",
+      "ch": 3,
+      "q": 7,
+      "year": 2021,
+      "label": "G-Sec yields & US Fed"
+    },
+    {
+      "code": "C11Q03",
+      "ch": 11,
+      "q": 3,
+      "year": 2022,
+      "label": "US Fed tightening & ECBs"
+    }
+  ],
+  "C12Q04": [
+    {
+      "code": "C11Q05",
+      "ch": 11,
+      "q": 5,
+      "year": 2020,
+      "label": "India's trade structure"
+    }
+  ],
+  "C12Q05": [
+    {
+      "code": "C12Q10",
+      "ch": 12,
+      "q": 10,
+      "year": 2022,
+      "label": "G20 Common Framework"
+    }
+  ],
+  "C12Q07": [
+    {
+      "code": "C06Q02",
+      "ch": 6,
+      "q": 2,
+      "year": 2026,
+      "label": "UPI & CBDC (Digital Rupee)"
+    },
+    {
+      "code": "C06Q11",
+      "ch": 6,
+      "q": 11,
+      "year": 2024,
+      "label": "Digital Rupee (CBDC)"
+    }
+  ],
+  "C12Q08": [
+    {
+      "code": "C01Q06",
+      "ch": 1,
+      "q": 6,
+      "year": 2024,
+      "label": "Economy sectors classification"
+    }
+  ],
+  "C12Q09": [
+    {
+      "code": "C12Q11",
+      "ch": 12,
+      "q": 11,
+      "year": 2020,
+      "label": "IMF Gold / Reserve Tranche"
+    },
+    {
+      "code": "C11Q08",
+      "ch": 11,
+      "q": 8,
+      "year": 2016,
+      "label": "IMF SDR currency basket"
+    }
+  ],
+  "C12Q10": [
+    {
+      "code": "C12Q05",
+      "ch": 12,
+      "q": 5,
+      "year": 2023,
+      "label": "G20 evolution & mandate"
+    }
+  ],
+  "C12Q11": [
+    {
+      "code": "C12Q09",
+      "ch": 12,
+      "q": 9,
+      "year": 2022,
+      "label": "IMF RFI & RCF"
+    },
+    {
+      "code": "C11Q08",
+      "ch": 11,
+      "q": 8,
+      "year": 2016,
+      "label": "IMF SDR currency basket"
+    }
+  ],
+  "C12Q12": [
+    {
+      "code": "C12Q19",
+      "ch": 12,
+      "q": 19,
+      "year": 2017,
+      "label": "WTO DCR (solar dispute)"
+    },
+    {
+      "code": "C12Q21",
+      "ch": 12,
+      "q": 21,
+      "year": 2017,
+      "label": "WTO Trade Facilitation"
+    },
+    {
+      "code": "C12Q22",
+      "ch": 12,
+      "q": 22,
+      "year": 2016,
+      "label": "WTO Agriculture Boxes"
+    }
+  ],
+  "C12Q14": [
+    {
+      "code": "C05Q04",
+      "ch": 5,
+      "q": 4,
+      "year": 2017,
+      "label": "Global Gender Gap Index (WEF)"
+    }
+  ],
+  "C12Q16": [
+    {
+      "code": "C12Q01",
+      "ch": 12,
+      "q": 1,
+      "year": 2025,
+      "label": "IBRD (World Bank)"
+    },
+    {
+      "code": "C12Q20",
+      "ch": 12,
+      "q": 20,
+      "year": 2017,
+      "label": "Global Infrastructure Facility"
+    }
+  ],
+  "C12Q17": [
+    {
+      "code": "C12Q18",
+      "ch": 12,
+      "q": 18,
+      "year": 2017,
+      "label": "IPR Policy & TRIPS"
+    }
+  ],
+  "C12Q18": [
+    {
+      "code": "C12Q17",
+      "ch": 12,
+      "q": 17,
+      "year": 2018,
+      "label": "GI Act & TRIPS"
+    }
+  ],
+  "C12Q19": [
+    {
+      "code": "C12Q12",
+      "ch": 12,
+      "q": 12,
+      "year": 2020,
+      "label": "WTO TRIMs"
+    },
+    {
+      "code": "C12Q21",
+      "ch": 12,
+      "q": 21,
+      "year": 2017,
+      "label": "WTO Trade Facilitation"
+    },
+    {
+      "code": "C12Q22",
+      "ch": 12,
+      "q": 22,
+      "year": 2016,
+      "label": "WTO Agriculture Boxes"
+    }
+  ],
+  "C12Q20": [
+    {
+      "code": "C12Q01",
+      "ch": 12,
+      "q": 1,
+      "year": 2025,
+      "label": "IBRD (World Bank)"
+    },
+    {
+      "code": "C12Q16",
+      "ch": 12,
+      "q": 16,
+      "year": 2019,
+      "label": "Ease of Doing Business"
+    }
+  ],
+  "C12Q21": [
+    {
+      "code": "C12Q12",
+      "ch": 12,
+      "q": 12,
+      "year": 2020,
+      "label": "WTO TRIMs"
+    },
+    {
+      "code": "C12Q19",
+      "ch": 12,
+      "q": 19,
+      "year": 2017,
+      "label": "WTO DCR (solar dispute)"
+    },
+    {
+      "code": "C12Q22",
+      "ch": 12,
+      "q": 22,
+      "year": 2016,
+      "label": "WTO Agriculture Boxes"
+    }
+  ],
+  "C12Q22": [
+    {
+      "code": "C12Q12",
+      "ch": 12,
+      "q": 12,
+      "year": 2020,
+      "label": "WTO TRIMs"
+    },
+    {
+      "code": "C12Q19",
+      "ch": 12,
+      "q": 19,
+      "year": 2017,
+      "label": "WTO DCR (solar dispute)"
+    },
+    {
+      "code": "C12Q21",
+      "ch": 12,
+      "q": 21,
+      "year": 2017,
+      "label": "WTO Trade Facilitation"
+    }
+  ],
+  "C12Q23": [
+    {
+      "code": "C12Q25",
+      "ch": 12,
+      "q": 25,
+      "year": 2016,
+      "label": "Global Financial Stability (IMF)"
+    },
+    {
+      "code": "C12Q27",
+      "ch": 12,
+      "q": 27,
+      "year": 2014,
+      "label": "World Economic Outlook (IMF)"
+    }
+  ],
+  "C12Q24": [
+    {
+      "code": "C11Q13",
+      "ch": 11,
+      "q": 13,
+      "year": 2013,
+      "label": "Forex reserves components"
+    },
+    {
+      "code": "C12Q26",
+      "ch": 12,
+      "q": 26,
+      "year": 2015,
+      "label": "International liquidity"
+    }
+  ],
+  "C12Q25": [
+    {
+      "code": "C12Q27",
+      "ch": 12,
+      "q": 27,
+      "year": 2014,
+      "label": "World Economic Outlook (IMF)"
+    },
+    {
+      "code": "C12Q23",
+      "ch": 12,
+      "q": 23,
+      "year": 2016,
+      "label": "IMF governance & IMFC"
+    }
+  ],
+  "C12Q26": [
+    {
+      "code": "C11Q13",
+      "ch": 11,
+      "q": 13,
+      "year": 2013,
+      "label": "Forex reserves components"
+    },
+    {
+      "code": "C12Q24",
+      "ch": 12,
+      "q": 24,
+      "year": 2016,
+      "label": "Import cover"
+    }
+  ],
+  "C12Q27": [
+    {
+      "code": "C12Q25",
+      "ch": 12,
+      "q": 25,
+      "year": 2016,
+      "label": "Global Financial Stability (IMF)"
+    },
+    {
+      "code": "C12Q23",
+      "ch": 12,
+      "q": 23,
+      "year": 2016,
+      "label": "IMF governance & IMFC"
+    }
+  ],
+  "C12Q28": [
+    {
+      "code": "C03Q01",
+      "ch": 3,
+      "q": 1,
+      "year": 2022,
+      "label": "NEER & REER indices"
+    },
+    {
+      "code": "C11Q04",
+      "ch": 11,
+      "q": 4,
+      "year": 2021,
+      "label": "Currency devaluation"
+    }
+  ],
+  "C12Q29": [
+    {
+      "code": "C11Q11",
+      "ch": 11,
+      "q": 11,
+      "year": 2013,
+      "label": "BoP definition"
+    }
+  ],
+  "C13Q01": [
+    {
+      "code": "C13Q02",
+      "ch": 13,
+      "q": 2,
+      "year": 2012,
+      "label": "FDI components"
+    },
+    {
+      "code": "C13Q03",
+      "ch": 13,
+      "q": 3,
+      "year": 2011,
+      "label": "FDI vs. FII/FPI"
+    }
+  ],
+  "C13Q02": [
+    {
+      "code": "C13Q01",
+      "ch": 13,
+      "q": 1,
+      "year": 2020,
+      "label": "FDI characteristics"
+    },
+    {
+      "code": "C13Q03",
+      "ch": 13,
+      "q": 3,
+      "year": 2011,
+      "label": "FDI vs. FII/FPI"
+    }
+  ],
+  "C13Q03": [
+    {
+      "code": "C13Q01",
+      "ch": 13,
+      "q": 1,
+      "year": 2020,
+      "label": "FDI characteristics"
+    },
+    {
+      "code": "C13Q02",
+      "ch": 13,
+      "q": 2,
+      "year": 2012,
+      "label": "FDI components"
+    }
+  ],
+  "C14Q01": [
+    {
+      "code": "C14Q03",
+      "ch": 14,
+      "q": 3,
+      "year": 2026,
+      "label": "Sagarmala Programme"
+    }
+  ],
+  "C14Q03": [
+    {
+      "code": "C14Q01",
+      "ch": 14,
+      "q": 1,
+      "year": 2026,
+      "label": "Vizhinjam trans-shipment port"
+    }
+  ],
+  "C14Q05": [
+    {
+      "code": "C01Q01",
+      "ch": 1,
+      "q": 1,
+      "year": 2026,
+      "label": "Dropshipping e-commerce"
+    },
+    {
+      "code": "C14Q07",
+      "ch": 14,
+      "q": 7,
+      "year": 2022,
+      "label": "FDI in e-commerce"
+    }
+  ],
+  "C14Q07": [
+    {
+      "code": "C01Q01",
+      "ch": 1,
+      "q": 1,
+      "year": 2026,
+      "label": "Dropshipping e-commerce"
+    },
+    {
+      "code": "C14Q05",
+      "ch": 14,
+      "q": 5,
+      "year": 2026,
+      "label": "ONDC digital commerce"
+    }
+  ],
+  "C14Q09": [
+    {
+      "code": "C04Q03",
+      "ch": 4,
+      "q": 3,
+      "year": 2014,
+      "label": "12th Five-Year Plan"
+    },
+    {
+      "code": "C04Q04",
+      "ch": 4,
+      "q": 4,
+      "year": 2014,
+      "label": "Planning bodies (NDC/FC)"
+    }
+  ],
+  "C14Q12": [
+    {
+      "code": "C12Q20",
+      "ch": 12,
+      "q": 20,
+      "year": 2017,
+      "label": "Global Infrastructure Facility"
+    }
+  ],
+  "C14Q15": [
+    {
+      "code": "C14Q16",
+      "ch": 14,
+      "q": 16,
+      "year": 2012,
+      "label": "Core Industries composition"
+    }
+  ],
+  "C14Q16": [
+    {
+      "code": "C14Q15",
+      "ch": 14,
+      "q": 15,
+      "year": 2015,
+      "label": "Core Industries weights"
+    }
+  ],
+  "C15Q01": [
+    {
+      "code": "C15Q02",
+      "ch": 15,
+      "q": 2,
+      "year": 2023,
+      "label": "Janani Suraksha Yojana"
+    },
+    {
+      "code": "C15Q06",
+      "ch": 15,
+      "q": 6,
+      "year": 2019,
+      "label": "Maternity Benefit Act 2017"
+    }
+  ],
+  "C15Q02": [
+    {
+      "code": "C15Q01",
+      "ch": 15,
+      "q": 1,
+      "year": 2024,
+      "label": "PM Surakshit Matritva Abhiyan"
+    },
+    {
+      "code": "C15Q06",
+      "ch": 15,
+      "q": 6,
+      "year": 2019,
+      "label": "Maternity Benefit Act 2017"
+    }
+  ],
+  "C15Q03": [
+    {
+      "code": "C05Q06",
+      "ch": 5,
+      "q": 6,
+      "year": 2016,
+      "label": "Global Hunger Index"
+    },
+    {
+      "code": "C15Q11",
+      "ch": 15,
+      "q": 11,
+      "year": 2017,
+      "label": "National Nutrition Mission"
+    }
+  ],
+  "C15Q05": [
+    {
+      "code": "C06Q07",
+      "ch": 6,
+      "q": 7,
+      "year": 2025,
+      "label": "UPI International (NIPL)"
+    }
+  ],
+  "C15Q06": [
+    {
+      "code": "C15Q01",
+      "ch": 15,
+      "q": 1,
+      "year": 2024,
+      "label": "PM Surakshit Matritva Abhiyan"
+    },
+    {
+      "code": "C15Q02",
+      "ch": 15,
+      "q": 2,
+      "year": 2023,
+      "label": "Janani Suraksha Yojana"
+    }
+  ],
+  "C15Q07": [
+    {
+      "code": "C15Q14",
+      "ch": 15,
+      "q": 14,
+      "year": 2017,
+      "label": "Vidyanjali Yojana"
+    },
+    {
+      "code": "C15Q19",
+      "ch": 15,
+      "q": 19,
+      "year": 2016,
+      "label": "SWAYAM platform"
+    }
+  ],
+  "C15Q09": [
+    {
+      "code": "C15Q10",
+      "ch": 15,
+      "q": 10,
+      "year": 2017,
+      "label": "Recognition of Prior Learning"
+    },
+    {
+      "code": "C15Q13",
+      "ch": 15,
+      "q": 13,
+      "year": 2017,
+      "label": "NSQF qualification framework"
+    }
+  ],
+  "C15Q10": [
+    {
+      "code": "C15Q09",
+      "ch": 15,
+      "q": 9,
+      "year": 2018,
+      "label": "PMKVY skilling"
+    },
+    {
+      "code": "C15Q13",
+      "ch": 15,
+      "q": 13,
+      "year": 2017,
+      "label": "NSQF qualification framework"
+    }
+  ],
+  "C15Q11": [
+    {
+      "code": "C05Q06",
+      "ch": 5,
+      "q": 6,
+      "year": 2016,
+      "label": "Global Hunger Index"
+    },
+    {
+      "code": "C15Q03",
+      "ch": 15,
+      "q": 3,
+      "year": 2023,
+      "label": "Anaemia Mukt Bharat"
+    }
+  ],
+  "C15Q12": [
+    {
+      "code": "C15Q20",
+      "ch": 15,
+      "q": 20,
+      "year": 2016,
+      "label": "Atal Pension Yojana"
+    },
+    {
+      "code": "C01Q08",
+      "ch": 1,
+      "q": 8,
+      "year": 2024,
+      "label": "PM-SYM pension scheme"
+    }
+  ],
+  "C15Q13": [
+    {
+      "code": "C15Q09",
+      "ch": 15,
+      "q": 9,
+      "year": 2018,
+      "label": "PMKVY skilling"
+    },
+    {
+      "code": "C15Q10",
+      "ch": 15,
+      "q": 10,
+      "year": 2017,
+      "label": "Recognition of Prior Learning"
+    }
+  ],
+  "C15Q14": [
+    {
+      "code": "C15Q07",
+      "ch": 15,
+      "q": 7,
+      "year": 2018,
+      "label": "RTE Act 2009"
+    },
+    {
+      "code": "C15Q19",
+      "ch": 15,
+      "q": 19,
+      "year": 2016,
+      "label": "SWAYAM platform"
+    }
+  ],
+  "C15Q15": [
+    {
+      "code": "C15Q14",
+      "ch": 15,
+      "q": 14,
+      "year": 2017,
+      "label": "Vidyanjali Yojana"
+    }
+  ],
+  "C15Q18": [
+    {
+      "code": "C06Q51",
+      "ch": 6,
+      "q": 51,
+      "year": 2016,
+      "label": "PM MUDRA Yojana"
+    }
+  ],
+  "C15Q19": [
+    {
+      "code": "C15Q07",
+      "ch": 15,
+      "q": 7,
+      "year": 2018,
+      "label": "RTE Act 2009"
+    },
+    {
+      "code": "C15Q14",
+      "ch": 15,
+      "q": 14,
+      "year": 2017,
+      "label": "Vidyanjali Yojana"
+    }
+  ],
+  "C15Q20": [
+    {
+      "code": "C15Q12",
+      "ch": 15,
+      "q": 12,
+      "year": 2017,
+      "label": "National Pension System"
+    },
+    {
+      "code": "C01Q08",
+      "ch": 1,
+      "q": 8,
+      "year": 2024,
+      "label": "PM-SYM pension scheme"
+    }
+  ],
+  "C15Q21": [
+    {
+      "code": "C06Q01",
+      "ch": 6,
+      "q": 1,
+      "year": 2026,
+      "label": "RBI FI-Index"
+    },
+    {
+      "code": "C06Q57",
+      "ch": 6,
+      "q": 57,
+      "year": 2014,
+      "label": "Business Correspondents"
+    }
+  ],
+  "C15Q22": [
+    {
+      "code": "C06Q15",
+      "ch": 6,
+      "q": 15,
+      "year": 2023,
+      "label": "SHG–Bank Linkage"
+    },
+    {
+      "code": "C06Q69",
+      "ch": 6,
+      "q": 69,
+      "year": 2011,
+      "label": "Microfinance scope"
+    }
+  ]
+}
