@@ -1702,6 +1702,7 @@ def main() -> None:
         w = pg.rect.width
         h = pg.rect.height
         if not args.no_watermark and i >= 1:
+            pg.wrap_contents()
             wm_txt = "UPSCGPT  ·  upscgpt.in"
             wm_fs = 44.0
             wm_font = fitz.Font("hebo")
@@ -1709,7 +1710,7 @@ def main() -> None:
             cx, cy = w / 2.0, h / 2.0
             tw = fitz.TextWriter(pg.rect)
             tw.append(fitz.Point(cx - wm_w / 2.0, cy + wm_fs * 0.3), wm_txt, font=wm_font, fontsize=wm_fs)
-            tw.write_text(pg, color=(0.08, 0.18, 0.35), opacity=0.065, morph=(fitz.Point(cx, cy), fitz.Matrix(38)), overlay=True)
+            tw.write_text(pg, color=(0.08, 0.18, 0.35), opacity=0.07, morph=(fitz.Point(cx, cy), fitz.Matrix(-40)), overlay=True)
         pg.draw_line(fitz.Point(margin_x, hdr_line_y), fitz.Point(w - margin_x, hdr_line_y), color=gray_rule, width=0.45)
         pg.insert_text(fitz.Point(margin_x, hdr_y), hdr_left_txt, fontsize=6.6, fontname="helv", color=gray_txt)
         rw = fitz.get_text_length(right_hdr, fontname="helv", fontsize=6.6)
