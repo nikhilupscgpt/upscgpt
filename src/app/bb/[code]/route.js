@@ -44,6 +44,7 @@ const SUBJECT_CHAPTERS = {
   'Indian Polity': [
     'Schedules of the Constitution',
     'Political Theory & Concepts',
+    'Citizenship',
     'Fundamental Rights',
     'Directive Principles of State Policy',
     'Constitutional Amendments',
