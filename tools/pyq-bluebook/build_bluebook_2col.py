@@ -349,28 +349,43 @@ body {
   page: cover_page;
   width: 210mm;
   height: 296.5mm;
-  background: linear-gradient(155deg, #1a56c4 0%, #12439e 52%, #0c3178 100%);
+  background: #f6f5f0;
   color: #ffffff;
-  padding: 22mm 22mm 18mm 22mm;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  overflow: hidden;
   break-after: page;
   page-break-after: always;
 }
-.blue-cover-frame {
-  flex: 1;
+.blue-cover-upper {
+  flex: 0 0 198mm;
+  background: linear-gradient(160deg, #13449c 0%, #0d3680 65%, #0a2b66 100%);
+  padding: 18mm 20mm 16mm 20mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  overflow: hidden;
+  border-bottom: 2.8pt solid #d4a843;
+}
+.blue-motif {
+  position: absolute;
+  right: 14mm;
+  bottom: 0;
+  width: 76mm;
+  height: 132mm;
+  pointer-events: none;
+  z-index: 1;
 }
 .blue-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1pt solid rgba(255, 255, 255, 0.35);
+  border-bottom: 0.7pt solid rgba(255, 255, 255, 0.28);
   padding-bottom: 5mm;
+  position: relative;
+  z-index: 2;
 }
 .blue-logo-sc {
   font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -390,37 +405,44 @@ body {
 }
 .blue-series {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 7.8pt;
+  font-size: 7.6pt;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.88);
   margin-top: 4pt;
 }
 .blue-badge {
-  border: 1.1pt solid #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  border: 0.9pt solid rgba(212, 168, 67, 0.75);
+  background: rgba(255, 255, 255, 0.05);
   color: #ffffff;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 8.8pt;
+  font-size: 9.8pt;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  padding: 5pt 11pt;
+  padding: 6pt 14pt;
   text-align: center;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 .blue-hero {
-  text-align: center;
-  margin: 12mm 0;
+  text-align: left;
+  margin: auto 0;
+  padding-bottom: 6mm;
+  position: relative;
+  z-index: 2;
 }
 .blue-kicker {
+  display: inline-block;
+  background: #f6f5f0;
+  color: #0e3a87;
+  border-left: 4pt solid #d4a843;
+  padding: 5pt 13pt;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16pt;
+  font-size: 16.5pt;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff;
   margin-bottom: 7mm;
 }
 .blue-title {
@@ -430,31 +452,23 @@ body {
   line-height: 1.05;
   letter-spacing: -0.015em;
   color: #ffffff;
-  margin: 0 0 7mm 0;
+  margin: 0 0 6mm 0;
 }
 .blue-sub {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 14.5pt;
+  font-size: 14pt;
   font-style: italic;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
 }
-.blue-orn {
+.blue-cover-lower {
+  flex: 1;
+  background: #f6f5f0;
+  color: #102442;
+  padding: 12mm 20mm 14mm 20mm;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8pt;
-  margin: 10mm auto 0 auto;
-  width: 58%;
-}
-.blue-orn-line { flex: 1; height: 0.8pt; background: rgba(230, 198, 119, 0.8); }
-.blue-orn-diamond { width: 6pt; height: 6pt; background: #e6c677; transform: rotate(45deg); }
-.blue-highlights {
-  border-top: 0.8pt solid rgba(255, 255, 255, 0.28);
-  border-bottom: 0.8pt solid rgba(255, 255, 255, 0.28);
-  padding: 7mm 4mm;
-  margin: 0 auto;
-  width: 82%;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .blue-feat-list {
   list-style: none;
@@ -462,35 +476,39 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 3.2mm;
+  gap: 3.1mm;
 }
 .blue-feat-list li {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 10.2pt;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.015em;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.95);
+  color: #102442;
   display: flex;
   align-items: center;
   gap: 8pt;
 }
 .blue-feat-list li::before {
-  content: "\2726";
-  font-size: 8.5pt;
-  color: rgba(255, 255, 255, 0.82);
+  content: "";
+  width: 3.6pt;
+  height: 3.6pt;
+  background: #103f91;
+  display: inline-block;
   flex-shrink: 0;
 }
 .blue-footer {
+  border-top: 0.8pt solid rgba(212, 168, 67, 0.6);
+  padding-top: 4.5mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 7.6pt;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
+  color: #102442;
 }
 .bb-qr-wrap {
   display: flex;
@@ -1353,36 +1371,45 @@ def build_front_matter(
 
     blue_outer_cover = f"""
 <div class="blue-cover">
-  <div class="blue-cover-frame">
+  <div class="blue-cover-upper">
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="48" y1="20" x2="48" y2="380" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="115" y1="20" x2="115" y2="380" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="182" y1="20" x2="182" y2="380" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <rect x="28" y="300" width="26" height="80" fill="rgba(7,22,54,0.36)"/>
+      <rect x="95" y="215" width="26" height="165" fill="rgba(7,22,54,0.40)"/>
+      <rect x="162" y="105" width="26" height="275" fill="rgba(7,22,54,0.44)"/>
+    </svg>
+
     <div class="blue-top">
       <div>
         <div class="blue-logo-sc">upsc<span class="gpt">gpt</span><span class="star">&#10022;</span></div>
         <div class="blue-series">The PYQ Blue Book &nbsp;·&nbsp; UPSC Prelims GS-I</div>
       </div>
-      <div class="blue-badge" style="font-size:10.5pt;padding:6pt 13pt;">2011–2026 PYQs<br><span style="font-size:7.2pt;font-weight:600;letter-spacing:0.14em;opacity:0.9;">GS Paper I</span></div>
+      <div class="blue-badge">2011–2026 PYQs<br><span style="font-size:7pt;font-weight:600;letter-spacing:0.14em;opacity:0.88;">GS Paper I</span></div>
     </div>
 
     <div class="blue-hero">
       <div class="blue-kicker">UPSC Prelims 2027</div>
       <h1 class="blue-title">{title_html}</h1>
       <p class="blue-sub">Solved Previous Year Questions (2011–2026)</p>
-      <div class="blue-orn">
-        <div class="blue-orn-line" style="background:rgba(255,255,255,0.65);"></div>
-        <div class="blue-orn-diamond" style="background:#ffffff;"></div>
-        <div class="blue-orn-line" style="background:rgba(255,255,255,0.65);"></div>
-      </div>
     </div>
+  </div>
 
-    <div class="blue-highlights">
-      <ul class="blue-feat-list">
-        <li>Past 15+ Years Solved PYQs (2011–2026)</li>
-        <li>Chapter-Wise &amp; Topic-Wise Syllabus Order</li>
-        <li>Official UPSC Answer Keys</li>
-        <li>Key Terms Before Every Solution</li>
-        <li>Statement &amp; Option Analysis + Value Addition</li>
-        <li>Concept-Linked Similar PYQs</li>
-      </ul>
-    </div>
+  <div class="blue-cover-lower">
+    <ul class="blue-feat-list">
+      <li>Past 15+ Years Solved PYQs (2011–2026)</li>
+      <li>Chapter-Wise &amp; Topic-Wise Syllabus Order</li>
+      <li>Official UPSC Answer Keys</li>
+      <li>Key Terms Before Every Solution</li>
+      <li>Statement &amp; Option Analysis + Value Addition</li>
+      <li>Concept-Linked Similar PYQs</li>
+    </ul>
 
     <div class="blue-footer">
       <span>upscgpt.in</span>
