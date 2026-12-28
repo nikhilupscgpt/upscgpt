@@ -1328,6 +1328,25 @@ _COMBO_OPT_RE = re.compile(
 )
 
 
+def clean_solution_prose(txt: str, strip_prefix: str = "") -> str:
+    """Trim redundant verdict echoes, trap clichés, and LLM em-dash fingerprints."""
+    s = str(txt or "").strip()
+    if not s:
+        return ""
+    s = re.sub(r"\bcommon\s+exam\s+traps?\s*[:\-–—]?\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*(?:Notice the trap|Common trap|Exam trap)\s*[:\-–—]\s*", "", s, flags=re.I)
+    if strip_prefix == "stmt":
+        s = re.sub(r"^\s*Statement\s+\d+\s+is\s+(?:true|false|correct|incorrect)\s*[:.,;—–-]?\s*", "", s, flags=re.I)
+    elif strip_prefix == "opt":
+        s = re.sub(r"^\s*(?:Option\s*\([a-d]\)|This\s+option)\s+is\s+(?:true|false|correct|incorrect)\s*[:.,;—–-]?\s*", "", s, flags=re.I)
+    s = re.sub(r"\s+—\s+", ", ", s)
+    s = re.sub(r"([A-Za-z0-9)])—([A-Za-z0-9(])", r"\1, \2", s)
+    s = s.strip()
+    if s and s[0].islower():
+        s = s[0].upper() + s[1:]
+    return s
+
+
 def is_single_concept(q: dict) -> bool:
     """True only for plain single-concept MCQs (stem followed directly by (a)-(d) options)."""
     stem = (q.get("stem") or "").replace("\r\n", "\n")
@@ -1400,12 +1419,12 @@ def render_question(
     sb = an.get("statementBreakdown") or []
     ob = an.get("optionBreakdown") or []
 
-    # 1. Framed Key Terms Box BEFORE the solution
+    # 1. Framed Key Terms Box BEFORE the solution (cap at 3 concise terms)
     kws = an.get("keywords") or []
-    clean_kws = [k for k in kws if str(k.get("term") or "").strip() and str(k.get("shortNote") or "").strip()]
+    clean_kws = [k for k in kws if str(k.get("term") or "").strip() and str(k.get("shortNote") or "").strip()][:3]
     if clean_kws:
         items = "".join(
-            f'<div class="q-term-item"><strong>{esc(str(k["term"]).strip())}:</strong> {esc(str(k["shortNote"]).strip())}</div>'
+            f'<div class="q-term-item"><strong>{esc(str(k["term"]).strip())}:</strong> {esc(clean_solution_prose(str(k["shortNote"])))}</div>'
             for k in clean_kws
         )
         parts.append(
@@ -1428,7 +1447,7 @@ def render_question(
         for item in sb:
             sno = item.get("statementNo", "")
             ver = str(item.get("verdict") or "").strip()
-            exp = str(item.get("explanation") or "").strip()
+            exp = clean_solution_prose(str(item.get("explanation") or ""), strip_prefix="stmt")
             is_ok = "correct" in ver.lower() and "incorrect" not in ver.lower()
             v_cls = "v-ok" if is_ok else "v-no"
             parts.append(
@@ -1444,7 +1463,7 @@ def render_question(
         for item in ob:
             lbl = str(item.get("label") or "").strip().lower()
             ver = str(item.get("verdict") or "").strip()
-            exp = str(item.get("explanation") or "").strip()
+            exp = clean_solution_prose(str(item.get("explanation") or ""), strip_prefix="opt")
             is_ans = (lbl.upper() == ans_raw)
             row_cls = "opt-an-row is-ans" if is_ans else "opt-an-row"
             if ver in ("Correct Statement", "Incorrect Statement"):
@@ -1467,9 +1486,9 @@ def render_question(
         for grp in va:
             if not isinstance(grp, dict):
                 continue
-            title = re.sub(r"\bcommon\s+exam\s+traps?\s*[:\-–—]?\s*", "", str(grp.get("title") or ""), flags=re.I).strip()
+            title = clean_solution_prose(str(grp.get("title") or ""))
             bullets = [
-                re.sub(r"\bcommon\s+exam\s+traps?\s*[:\-–—]?\s*", "", re.sub(r"^[•·]\s*", "", str(b).strip()), flags=re.I).strip()
+                clean_solution_prose(re.sub(r"^[•·]\s*", "", str(b).strip()))
                 for b in (grp.get("bullets") or [])
                 if str(b).strip()
             ]
