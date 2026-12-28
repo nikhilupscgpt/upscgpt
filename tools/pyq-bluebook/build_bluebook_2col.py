@@ -510,6 +510,135 @@ body {
   text-transform: uppercase;
   color: #102442;
 }
+.bw-cover {
+  page: cover_page;
+  width: 210mm;
+  height: 296.5mm;
+  background: #ffffff;
+  color: #111111;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+.bw-cover-upper {
+  flex: 0 0 198mm;
+  background: #ffffff;
+  color: #111111;
+  padding: 18mm 20mm 16mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2.2pt solid #111111;
+}
+.bw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.7pt solid #cccccc;
+  padding-bottom: 5mm;
+  position: relative;
+  z-index: 2;
+}
+.bw-logo-sc {
+  font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17pt;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: #111111;
+  line-height: 1;
+}
+.bw-logo-sc .gpt { font-weight: 800; color: #111111; }
+.bw-logo-sc .star {
+  color: #111111;
+  font-size: 13pt;
+  margin-left: 2pt;
+  vertical-align: 1pt;
+}
+.bw-series {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.6pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #444444;
+  margin-top: 4pt;
+}
+.bw-badge {
+  border: 0.9pt solid #111111;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.8pt;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 6pt 14pt;
+  text-align: center;
+  line-height: 1.35;
+}
+.bw-kicker {
+  display: inline-block;
+  background: #f0f0f0;
+  color: #111111;
+  border-left: 4pt solid #111111;
+  padding: 5pt 13pt;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16.5pt;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 7mm;
+}
+.bw-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #111111;
+  margin: 0 0 6mm 0;
+}
+.bw-sub {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14pt;
+  font-style: italic;
+  color: #333333;
+  margin: 0;
+}
+.bw-cover-lower {
+  flex: 1;
+  background: #ffffff;
+  color: #111111;
+  padding: 12mm 20mm 14mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bw-cover-lower .blue-feat-list li {
+  color: #111111;
+}
+.bw-cover-lower .blue-feat-list li::before {
+  background: #111111;
+}
+.bw-footer {
+  border-top: 0.8pt solid #999999;
+  padding-top: 4mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111111;
+}
 .bb-qr-wrap {
   display: flex;
   align-items: center;
@@ -720,40 +849,61 @@ table.rev-table th.c, table.rev-table td.c { text-align: center; }
   page: cover_page;
   width: 210mm;
   height: 296.5mm;
-  background: #ffffff;
-  color: #102442;
+  background: #f6f5f0;
+  color: #ffffff;
+  padding: 0;
   display: flex;
+  flex-direction: column;
   overflow: hidden;
   break-before: page;
   page-break-before: always;
 }
-.back-main {
-  flex: 1;
-  padding: 18mm 18mm 15mm 18mm;
+.back-cover-upper {
+  flex: 0 0 198mm;
+  background: linear-gradient(160deg, #13449c 0%, #0d3680 65%, #0a2b66 100%);
+  padding: 18mm 20mm 16mm 20mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-top: 4pt solid #14325c;
-  border-bottom: 4pt solid #14325c;
+  position: relative;
+  border-bottom: 2.8pt solid #d4a843;
+}
+.back-series-hdr {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d4a843;
+  margin-bottom: 5mm;
 }
 .back-series-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3.5mm 7mm;
-  margin: 4mm 0;
+  gap: 4mm 7mm;
 }
 .back-vol {
-  border-left: 2pt solid #14325c;
-  padding: 2.5mm 4mm;
-  background: #f5f7fa;
+  border-left: 2.5pt solid rgba(255, 255, 255, 0.35);
+  padding: 4mm 5mm;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.94);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .back-vol.active {
-  border-left-color: #8f6f26;
-  background: #eef2f7;
+  border-left: 4pt solid #d4a843;
+  background: #f6f5f0;
+  color: #0e3a87;
 }
-.back-vol-num { font-size: 6.6pt; font-weight: 700; letter-spacing: 0.12em; color: #8f6f26; text-transform: uppercase; }
-.back-vol-name { font-family: Georgia, serif; font-size: 9.8pt; font-weight: 700; color: #0e2444; }
+.back-vol-name { font-family: Georgia, serif; font-size: 11pt; font-weight: 700; color: inherit; }
+.back-cover-lower {
+  flex: 1;
+  background: #f6f5f0;
+  color: #102442;
+  padding: 12mm 20mm 14mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 .ch-kicker {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 7pt;
@@ -1365,7 +1515,7 @@ def build_front_matter(
         1 for _, _, qs in chapters for q in qs
         if q.get("has_detailed_solution") and q.get("detailed_solution")
     )
-    cover_qr = make_qr_svg(f"{qr_base_url.rstrip('/')}/bb/{slug}", size_mm=13.5, dark="#102442")
+    cover_qr = make_qr_svg(f"{qr_base_url.rstrip('/')}/bb/{slug}", size_mm=13.5, dark="#111111")
     title_lines = display_title.split(" ", 1)
     title_html = "<br>".join(esc(p) for p in title_lines) if len(title_lines) == 2 else esc(display_title)
 
@@ -1420,64 +1570,52 @@ def build_front_matter(
 """
 
     inside_cover = f"""
-<div class="cover-sheet">
-  <div class="bb-spine">
-    <div class="bb-spine-txt">UPSCGPT &nbsp;·&nbsp; The PYQ Blue Book &nbsp;·&nbsp; {esc(display_title)} &nbsp;·&nbsp; 2011–2026</div>
+<div class="bw-cover">
+  <div class="bw-cover-upper">
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="48" y1="20" x2="48" y2="380" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="115" y1="20" x2="115" y2="380" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="182" y1="20" x2="182" y2="380" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <rect x="28" y="300" width="26" height="80" fill="rgba(0,0,0,0.045)"/>
+      <rect x="95" y="215" width="26" height="165" fill="rgba(0,0,0,0.055)"/>
+      <rect x="162" y="105" width="26" height="275" fill="rgba(0,0,0,0.065)"/>
+    </svg>
+
+    <div class="bw-top">
+      <div>
+        <div class="bw-logo-sc">upsc<span class="gpt">gpt</span><span class="star">&#10022;</span></div>
+        <div class="bw-series">The PYQ Blue Book &nbsp;·&nbsp; UPSC Prelims GS-I</div>
+      </div>
+      <div class="bw-badge">2011–2026 PYQs<br><span style="font-size:7pt;font-weight:600;letter-spacing:0.14em;color:#444444;">GS Paper I</span></div>
+    </div>
+
+    <div class="blue-hero">
+      <div class="bw-kicker">UPSC Prelims 2027</div>
+      <h1 class="bw-title">{title_html}</h1>
+      <p class="bw-sub">Solved Previous Year Questions (2011–2026)</p>
+    </div>
   </div>
-  <div class="bb-main">
-    <div class="bb-inner">
-      <div class="bb-top">
-        <div class="bb-series-wrap">
-          <div class="bb-brand-pill"><span>upsc</span><span class="gpt">gpt</span><span class="star">&#10022;</span><span class="url">upscgpt.in</span></div>
-          <div class="bb-brand">The PYQ Blue Book</div>
-          <div class="bb-exam">Target Prelims 2027 · UPSC Civil Services GS Paper I</div>
-        </div>
-        <div class="bb-year-badge">PRELIMS 2027</div>
-      </div>
 
-      <div class="bb-hero">
-        <div class="bb-kicker">Subject Series · UPSC Prelims GS Paper I</div>
-        <h1 class="bb-title">{title_html}</h1>
-        <p class="bb-subtitle">Solved Previous Year Questions</p>
-        <div class="bb-ornament">
-          <div class="bb-orn-line"></div>
-          <div class="bb-orn-diamond"></div>
-          <div class="bb-orn-line"></div>
-        </div>
-      </div>
+  <div class="bw-cover-lower">
+    <ul class="blue-feat-list">
+      <li>Past 15+ Years Solved PYQs (2011–2026)</li>
+      <li>Chapter-Wise &amp; Topic-Wise Syllabus Order</li>
+      <li>Official UPSC Answer Keys</li>
+      <li>Key Terms Before Every Solution</li>
+      <li>Statement &amp; Option Analysis + Value Addition</li>
+      <li>Concept-Linked Similar PYQs</li>
+    </ul>
 
-      <div class="bb-features-band">
-        <div class="bb-feat-hdr">Inside This Edition</div>
-        <div class="bb-feat-grid">
-          <div class="bb-feat-card">
-            <div class="bb-feat-num">01</div>
-            <div class="bb-feat-title">Past 15+ Years PYQs</div>
-            <div class="bb-feat-desc">Complete Prelims archive from 2011 to 2026, arranged latest year first for quick trend reading.</div>
-          </div>
-          <div class="bb-feat-card">
-            <div class="bb-feat-num">02</div>
-            <div class="bb-feat-title">Chapter-wise &amp; Topic-wise</div>
-            <div class="bb-feat-desc">{len(chapters)} syllabus-ordered chapters covering every core area, with a consolidated answer key at the back.</div>
-          </div>
-          <div class="bb-feat-card">
-            <div class="bb-feat-num">03</div>
-            <div class="bb-feat-title">Official Answers · Explanation · Value Addition</div>
-            <div class="bb-feat-desc">Key terms before every solution, clear statement or option analysis, and high-yield exam extensions.</div>
-          </div>
-          <div class="bb-feat-card">
-            <div class="bb-feat-num">04</div>
-            <div class="bb-feat-title">Similar PYQs</div>
-            <div class="bb-feat-desc">Concept-linked cross-references connecting questions that test the same idea across years.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bb-footer">
-        <span>upscgpt.in &nbsp;·&nbsp; +91 7709495797<br><span style="font-size:6.4pt;color:#4a5d78;">GS Paper I · Inside Title Page</span></span>
-        <div class="bb-qr-wrap">
-          <div class="bb-qr-txt">Scan to Practice<br>Online on UPSCGPT</div>
-          <div class="bb-qr-box">{cover_qr}</div>
-        </div>
+    <div class="bw-footer">
+      <span>upscgpt.in &nbsp;·&nbsp; +91 7709495797</span>
+      <div class="bb-qr-wrap">
+        <div class="bb-qr-txt" style="color:#333333;">Scan to Practice<br>Online on UPSCGPT</div>
+        <div class="bb-qr-box" style="border-color:#111111;">{cover_qr}</div>
       </div>
     </div>
   </div>
@@ -1633,44 +1771,41 @@ def build_back_matter(
     )
     parts.append(f"""
 <div class="back-cover">
-  <div class="back-main">
-    <div class="bb-inner">
-      <div class="bb-top">
-        <div class="bb-series-wrap">
-          <div class="bb-brand-pill"><span>upsc</span><span class="gpt">gpt</span><span class="star">&#10022;</span><span class="url">upscgpt.in</span></div>
-          <div class="bb-brand">The PYQ Blue Book Series</div>
-        </div>
-        <div class="bb-year-badge">2011–2026</div>
-      </div>
-
+  <div class="back-cover-upper">
+    <div class="blue-top">
       <div>
-        <div class="bb-feat-hdr" style="margin-bottom:4mm;">Complete Prelims Subject Series</div>
-        <div class="back-series-grid">{vol_cards}</div>
+        <div class="blue-logo-sc">upsc<span class="gpt">gpt</span><span class="star">&#10022;</span></div>
+        <div class="blue-series">The PYQ Blue Book Series &nbsp;·&nbsp; UPSC Prelims GS-I</div>
       </div>
+      <div class="blue-badge">2011–2026 PYQs<br><span style="font-size:7pt;font-weight:600;letter-spacing:0.14em;opacity:0.88;">UPSC Prelims</span></div>
+    </div>
 
-      <div style="border-top:1pt solid #14325c;border-bottom:1pt solid #14325c;padding:6mm 0;display:flex;align-items:center;justify-content:space-between;gap:8mm;">
-        <div style="flex:1;">
-          <div style="font-family:Georgia,serif;font-size:13pt;font-weight:700;color:#0e2444;margin-bottom:2.5mm;">Practice Online with Mock Simulator &amp; Interactive Atlas</div>
-          <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:8pt;line-height:1.5;color:#364b68;">
-            &bull; Attempt chapter-wise drills &amp; full-length timed mocks (-0.33 marking)<br>
-            &bull; Explore 16-year trend analytics &amp; Places in News Atlas<br>
-            &bull; Build your Daily 10-Question Prelims Streak at <strong>upscgpt.in</strong>
-          </div>
-        </div>
-        <div style="text-align:center;">
-          <div class="bb-qr-box" style="display:inline-block;">{main_qr}</div>
-          <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:6.5pt;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#14325c;margin-top:2pt;">upscgpt.in/bb/{esc(slug)}</div>
-        </div>
-      </div>
-
-      <div class="bb-footer">
-        <span>upscgpt.in &nbsp;·&nbsp; Built for Serious UPSC Aspirants</span>
-        <span>+91 7709495797 &nbsp;·&nbsp; nikhil@upscgpt.in</span>
-      </div>
+    <div style="margin:auto 0;">
+      <div class="back-series-hdr">Complete Prelims Subject Series</div>
+      <div class="back-series-grid">{vol_cards}</div>
     </div>
   </div>
-  <div class="bb-spine">
-    <div class="bb-spine-txt">UPSCGPT &nbsp;·&nbsp; The PYQ Blue Book &nbsp;·&nbsp; {esc(display_title)}</div>
+
+  <div class="back-cover-lower">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8mm;">
+      <div style="flex:1;">
+        <div style="font-family:Georgia,serif;font-size:13.5pt;font-weight:700;color:#0e2444;margin-bottom:3mm;">Practice Online with Mock Simulator &amp; Interactive Atlas</div>
+        <ul class="blue-feat-list" style="gap:2.2mm;">
+          <li style="font-size:9pt;">Attempt chapter-wise drills &amp; full-length timed mocks (-0.33 marking)</li>
+          <li style="font-size:9pt;">Explore 16-year trend analytics &amp; Places in News Atlas</li>
+          <li style="font-size:9pt;">Build your Daily 10-Question Prelims Streak at <strong>upscgpt.in</strong></li>
+        </ul>
+      </div>
+      <div style="text-align:center;">
+        <div class="bb-qr-box" style="display:inline-block;background:#ffffff;">{main_qr}</div>
+        <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:6.5pt;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#14325c;margin-top:3pt;">upscgpt.in/bb/{esc(slug)}</div>
+      </div>
+    </div>
+
+    <div class="blue-footer">
+      <span>upscgpt.in &nbsp;·&nbsp; Built for Serious UPSC Aspirants</span>
+      <span>+91 7709495797 &nbsp;·&nbsp; nikhil@upscgpt.in</span>
+    </div>
   </div>
 </div>
 """)
