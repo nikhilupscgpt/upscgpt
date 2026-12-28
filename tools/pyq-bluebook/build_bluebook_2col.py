@@ -605,22 +605,23 @@ body {
 }
 .bw-kicker {
   display: inline-block;
-  background: #f0f0f0;
+  background: #ffffff;
   color: #111111;
-  border-left: 4pt solid #111111;
-  padding: 5pt 13pt;
+  border: 1.4pt solid #111111;
+  border-left: 5.5pt solid #111111;
+  padding: 5pt 14pt;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 16.5pt;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   margin-bottom: 7mm;
 }
 .bw-title {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 52pt;
+  font-size: 56pt;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.015em;
   color: #111111;
   margin: 0 0 6mm 0;
@@ -1589,22 +1590,51 @@ def build_front_matter(
 </div>
 """
 
+    if slug == "polity":
+        bw_motif_svg = """
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="#e2e2e2" stroke-width="0.8"/>
+      <path d="M52 175 A58 55 0 0 1 168 175" fill="none" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="110" y1="102" x2="110" y2="120" stroke="#b8b8b8" stroke-width="1.3"/>
+      <circle cx="110" cy="99" r="3" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <rect x="38" y="175" width="144" height="12" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <rect x="30" y="187" width="160" height="8" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <line x1="48" y1="195" x2="48" y2="355" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="58" y1="195" x2="58" y2="355" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="86" y1="195" x2="86" y2="355" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="96" y1="195" x2="96" y2="355" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="124" y1="195" x2="124" y2="355" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="134" y1="195" x2="134" y2="355" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="162" y1="195" x2="162" y2="355" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="172" y1="195" x2="172" y2="355" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="24" y1="355" x2="196" y2="355" stroke="#b8b8b8" stroke-width="1.4"/>
+      <line x1="16" y1="365" x2="204" y2="365" stroke="#b8b8b8" stroke-width="1.2"/>
+    </svg>"""
+    else:
+        bw_motif_svg = """
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="48" y1="20" x2="48" y2="380" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="115" y1="20" x2="115" y2="380" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="182" y1="20" x2="182" y2="380" stroke="#e2e2e2" stroke-width="0.8"/>
+      <rect x="28" y="300" width="26" height="80" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <rect x="95" y="215" width="26" height="165" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <rect x="162" y="105" width="26" height="275" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <polyline points="41,280 108,195 175,85" fill="none" stroke="#999999" stroke-width="1.3" stroke-dasharray="4,3"/>
+    </svg>"""
+
     inside_cover = f"""
 <div class="bw-cover">
   <div class="bw-cover-upper">
-    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="0" y1="60" x2="220" y2="60" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="0" y1="125" x2="220" y2="125" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="0" y1="190" x2="220" y2="190" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="0" y1="255" x2="220" y2="255" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="0" y1="320" x2="220" y2="320" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="48" y1="20" x2="48" y2="380" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="115" y1="20" x2="115" y2="380" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <line x1="182" y1="20" x2="182" y2="380" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
-      <rect x="28" y="300" width="26" height="80" fill="rgba(0,0,0,0.045)"/>
-      <rect x="95" y="215" width="26" height="165" fill="rgba(0,0,0,0.055)"/>
-      <rect x="162" y="105" width="26" height="275" fill="rgba(0,0,0,0.065)"/>
-    </svg>
+    {bw_motif_svg}
 
     <div class="bw-top">
       <div>
