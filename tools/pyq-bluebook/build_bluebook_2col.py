@@ -344,6 +344,138 @@ body {
   padding-left: 6pt;
   border-left: 0.7pt solid #9db0c9;
 }
+/* --- Full-Bleed Deep Blue Outer Cover (Page 1) --- */
+.blue-cover {
+  page: cover_page;
+  width: 210mm;
+  height: 296.5mm;
+  background: #14325c;
+  color: #ffffff;
+  padding: 18mm 20mm 16mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  break-after: page;
+  page-break-after: always;
+}
+.blue-cover-frame {
+  flex: 1;
+  border: 1pt solid rgba(255, 255, 255, 0.35);
+  padding: 15mm 14mm 13mm 14mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.blue-cover-frame::before {
+  content: "";
+  position: absolute;
+  inset: 4pt;
+  border: 0.45pt solid rgba(200, 162, 74, 0.65);
+  pointer-events: none;
+}
+.blue-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1pt solid rgba(255, 255, 255, 0.28);
+  padding-bottom: 5mm;
+}
+.blue-logo-sc {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13.5pt;
+  font-weight: 800;
+  font-variant: small-caps;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.blue-logo-sc .star {
+  color: #e6c677;
+  font-size: 11pt;
+  margin-left: 2pt;
+}
+.blue-series {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.8pt;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 3pt;
+}
+.blue-badge {
+  border: 1pt solid #e6c677;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 5pt 11pt;
+}
+.blue-hero {
+  text-align: center;
+  margin: 12mm 0;
+}
+.blue-kicker {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e6c677;
+  margin-bottom: 6mm;
+}
+.blue-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin: 0 0 7mm 0;
+}
+.blue-sub {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14.5pt;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+.blue-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8pt;
+  margin: 10mm auto 0 auto;
+  width: 58%;
+}
+.blue-orn-line { flex: 1; height: 0.8pt; background: rgba(230, 198, 119, 0.8); }
+.blue-orn-diamond { width: 6pt; height: 6pt; background: #e6c677; transform: rotate(45deg); }
+.blue-highlights {
+  border-top: 0.8pt solid rgba(255, 255, 255, 0.25);
+  border-bottom: 0.8pt solid rgba(255, 255, 255, 0.25);
+  padding: 5.5mm 0;
+  text-align: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+}
+.blue-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.6pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
 .bb-qr-wrap {
   display: flex;
   align-items: center;
@@ -1203,7 +1335,42 @@ def build_front_matter(
     title_lines = display_title.split(" ", 1)
     title_html = "<br>".join(esc(p) for p in title_lines) if len(title_lines) == 2 else esc(display_title)
 
-    cover = f"""
+    blue_outer_cover = f"""
+<div class="blue-cover">
+  <div class="blue-cover-frame">
+    <div class="blue-top">
+      <div>
+        <div class="blue-logo-sc">upscgpt<span class="star">&#10022;</span></div>
+        <div class="blue-series">The PYQ Blue Book &nbsp;·&nbsp; UPSC Prelims GS-I</div>
+      </div>
+      <div class="blue-badge">2011–2026</div>
+    </div>
+
+    <div class="blue-hero">
+      <div class="blue-kicker">Subject Series · {esc(volume_label)}</div>
+      <h1 class="blue-title">{title_html}</h1>
+      <p class="blue-sub">Solved Previous Year Questions</p>
+      <div class="blue-orn">
+        <div class="blue-orn-line"></div>
+        <div class="blue-orn-diamond"></div>
+        <div class="blue-orn-line"></div>
+      </div>
+    </div>
+
+    <div class="blue-highlights">
+      Past 15+ Years PYQs &nbsp;&middot;&nbsp; Chapter-Wise &amp; Topic-Wise<br>
+      Official Answers &nbsp;&middot;&nbsp; Key Terms &nbsp;&middot;&nbsp; Value Addition &nbsp;&middot;&nbsp; Similar PYQs
+    </div>
+
+    <div class="blue-footer">
+      <span>upscgpt.in</span>
+      <span>+91 7709495797</span>
+    </div>
+  </div>
+</div>
+"""
+
+    inside_cover = f"""
 <div class="cover-sheet">
   <div class="bb-spine">
     <div class="bb-spine-txt">UPSCGPT &nbsp;·&nbsp; The PYQ Blue Book &nbsp;·&nbsp; {esc(display_title)} &nbsp;·&nbsp; 2011–2026</div>
@@ -1254,25 +1421,10 @@ def build_front_matter(
             <div class="bb-feat-desc">Concept-linked cross-references connecting questions that test the same idea across years.</div>
           </div>
         </div>
-
-        <div class="bb-stats-bar">
-          <div>
-            <div class="bb-stat-val">{total_q}</div>
-            <div class="bb-stat-lbl">Questions</div>
-          </div>
-          <div class="bb-stat-mid">
-            <div class="bb-stat-val">{len(chapters)}</div>
-            <div class="bb-stat-lbl">Chapters</div>
-          </div>
-          <div>
-            <div class="bb-stat-val">2011–26</div>
-            <div class="bb-stat-lbl">Exam Span</div>
-          </div>
-        </div>
       </div>
 
       <div class="bb-footer">
-        <span>upscgpt.in &nbsp;·&nbsp; GS Paper I &nbsp;·&nbsp; Blue Book Edition</span>
+        <span>upscgpt.in &nbsp;·&nbsp; +91 7709495797<br><span style="font-size:6.4pt;color:#4a5d78;">GS Paper I · Inside Title Page</span></span>
         <div class="bb-qr-wrap">
           <div class="bb-qr-txt">Scan to Practice<br>Online on UPSCGPT</div>
           <div class="bb-qr-box">{cover_qr}</div>
@@ -1369,7 +1521,7 @@ def build_front_matter(
   <strong>Reading Order:</strong> Questions flow continuously across two columns from <strong>2026 down to 2011</strong> inside each chapter. After each question's options and answer key, a framed <strong>Key Terms</strong> box appears first, followed by <em>Statement Analysis</em> or <em>Option Analysis</em>, <em>Value Addition</em>, and concept-linked <em>Similar PYQs</em> where applicable. Scan any chapter QR code to practice interactively on <strong>upscgpt.in</strong>.
 </div>
 """
-    return cover + toc_page
+    return blue_outer_cover + inside_cover + toc_page
 
 
 def build_back_matter(
@@ -1474,7 +1626,7 @@ def build_back_matter(
 
       <div class="bb-footer">
         <span>upscgpt.in &nbsp;·&nbsp; Built for Serious UPSC Aspirants</span>
-        <span>nikhil@upscgpt.in</span>
+        <span>+91 7709495797 &nbsp;·&nbsp; nikhil@upscgpt.in</span>
       </div>
     </div>
   </div>
@@ -1563,7 +1715,7 @@ def main() -> None:
 
     ch_pdfs: List[Tuple[int, str, Path, int]] = []
     ch_pages: Dict[int, Tuple[int, int]] = {}
-    cur_pg = 3
+    cur_pg = 4
 
     kind_counts: Counter = Counter()
     print(f"Rendering {len(chapters)} chapters for {display_title} ({len(subj_rows)} Qs, UPSCGPT branded + QRs)...")
@@ -1650,7 +1802,7 @@ def main() -> None:
     )
     chrome_pdf(fm_html, fm_pdf)
     d_fm = fitz.open(fm_pdf)
-    assert len(d_fm) == 2, f"Front matter spilled to {len(d_fm)} pages!"
+    assert len(d_fm) == 3, f"Front matter spilled to {len(d_fm)} pages!"
     d_fm.close()
 
     # Merge
@@ -1660,6 +1812,7 @@ def main() -> None:
     d_fm = fitz.open(fm_pdf)
     master.insert_pdf(d_fm)
     d_fm.close()
+    page_section.append(("", ""))
     page_section.append(("", ""))
     page_section.append(("Contents & Weightage", footer_brand))
 
@@ -1723,7 +1876,7 @@ def main() -> None:
         pg.insert_text(fitz.Point(w - margin_x - pw, ftr_y), pnum, fontsize=6.7, fontname="helv", color=(0.1, 0.1, 0.1))
 
     # Bookmarks + clickable TOC links
-    toc = [[1, "Cover", 1], [1, "Contents & Weightage", 2]]
+    toc = [[1, "Cover", 1], [1, "Inside Title Page", 2], [1, "Contents & Weightage", 3]]
     for ch_no, topic, _, _ in ch_pdfs:
         toc.append([1, f"Ch. {ch_no:02d}: {topic}", ch_pages[ch_no][0]])
     toc.append([1, "Appendix: Consolidated Answer Key", ak_range[0]])
@@ -1733,7 +1886,7 @@ def main() -> None:
         toc.append([1, "Back Cover", total_pages])
     master.set_toc(toc)
 
-    toc_pg = master[1]
+    toc_pg = master[2]
     for ch_no, topic, _, _ in ch_pdfs:
         hits = [r for r in toc_pg.search_for(topic) if 45 < r.y0 < 470]
         if hits:
@@ -1777,7 +1930,7 @@ def main() -> None:
 
     rel_ref_re = re.compile(r"Ch\.\s*(\d+),\s*Q(\d+)\s*\(\d{4}\)")
     linked_rel = 0
-    for p_idx in range(2, ak_range[0] - 1):
+    for p_idx in range(3, ak_range[0] - 1):
         pg = master[p_idx]
         hits = pg.search_for("SIMILAR PYQS:")
         if not hits:
@@ -1807,7 +1960,7 @@ def main() -> None:
 
     # Previews
     check = fitz.open(out_pdf)
-    preview_idxs = [0, 1, ch_pages[1][0] - 1, ch_pages[min(6, len(chapters))][0] - 1, ak_range[0] - 1]
+    preview_idxs = [0, 1, 2, ch_pages[1][0] - 1, ch_pages[min(6, len(chapters))][0] - 1, ak_range[0] - 1]
     if bm_np:
         preview_idxs.append(total_pages - 2 if bm_np == 2 else total_pages - 1)
         preview_idxs.append(total_pages - 1)
