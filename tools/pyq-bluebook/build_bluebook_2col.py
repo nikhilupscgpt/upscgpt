@@ -27,7 +27,30 @@ REPO_DIR = Path(__file__).resolve().parent
 DEFAULT_SRC_JSON = Path("/Users/nikhilwandhe/Desktop/UPSC_CSE_PYQ_Export/upsc_cse_prelims_pyqs_all.json")
 DEFAULT_WORK_DIR = REPO_DIR / "out" / "_build"
 DEFAULT_PREVIEW_DIR = REPO_DIR / "out" / "_previews"
-DEFAULT_RELATED_JSON = REPO_DIR / "maps" / "economy_related_pyqs.json"
+DEFAULT_RELATED_MAPS = {
+    "Economy": REPO_DIR / "maps" / "economy_related_pyqs.json",
+    "Indian Polity": REPO_DIR / "maps" / "polity_related_pyqs.json",
+}
+
+SUBJECT_TOPIC_GROUPS = {
+    "Indian Polity": [
+        ("Historical Background, Constituent Assembly & Schedules", ["Historical Background", "Constituent Assembly", "Schedules of the Constitution"]),
+        ("Political Theory, Preamble & Citizenship", ["Political Theory & Concepts", "Preamble", "Citizenship"]),
+        ("Fundamental Rights", ["Fundamental Rights"]),
+        ("Directive Principles & Fundamental Duties", ["Directive Principles of State Policy", "Fundamental Duties"]),
+        ("Constitutional Amendments & Federal Structure", ["Constitutional Amendments", "Federal System", "Centre-State Relations", "Inter-State Relations"]),
+        ("Local Self-Government & Scheduled Areas", ["Panchayati Raj", "Scheduled & Tribal Areas"]),
+        ("Union Executive", ["President", "Prime Minister & Council of Ministers", "Union Executive & Ministries", "Attorney General & Solicitor General"]),
+        ("State Executive & Emergency Provisions", ["Governor", "Emergency Provisions"]),
+        ("Parliament & State Legislature", ["Parliamentary System", "Parliament", "Parliamentary Committees", "Budget & Financial Procedure", "State Legislature"]),
+        ("Judiciary & Judicial Review", ["Supreme Court", "High Courts", "Subordinate Courts", "Judicial Review & Landmark Judgements"]),
+        ("Constitutional Bodies", ["Comptroller and Auditor General", "Finance Commission", "National Commissions (SC/ST/BC/Women/Minorities)"]),
+        ("Statutory & Non-Constitutional Bodies", ["Statutory & Non-Constitutional Bodies"]),
+        ("Elections, Political Parties & National Symbols", ["Elections & Representation", "Elections & Political Parties", "National Symbols & Awards"]),
+        ("Miscellaneous Governance & Polity", ["Miscellaneous"]),
+        ("International Organisations & Relations", ["International Organisations & Relations", "International Organisations & Groupings", "Country Profiles"]),
+    ],
+}
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 A4_W, A4_H = 595.28, 841.89
@@ -1348,7 +1371,7 @@ def render_question(
         f'    <div class="q-stem">{format_stem(q.get("stem") or "")}</div>',
         f'    <div class="{opt_cls}">{opts_html}</div>',
         '    <div class="ans-strip">',
-        f'      <span class="ans-main">Answer: ({ans_raw.lower()})</span>',
+        f'      <span class="ans-main">Answer: {"Question Dropped (UPSC Official Key)" if ans_raw.upper() == "DROPPED" else f"({ans_raw.lower()})"}</span>',
         '      <span class="ans-note">Answer key only</span>' if not has_sol else '      <span></span>',
         '    </div>',
         '  </div>',
@@ -1358,7 +1381,7 @@ def render_question(
         if not related_items:
             return ""
         segs = [
-            f'<span class="rel-ref">Ch. {it["ch"]:02d}, Q{it["q"]} ({it["year"]})</span> — {esc(it["label"])}'
+            f'<span class="rel-ref">Ch. {it["ch"]:02d}, Q{it["q"]} ({it["year"]})</span>' + (f' — {esc(it["label"])}' if it.get("label") else '')
             for it in related_items
         ]
         return f'  <div class="rel-pyq"><span class="rel-lbl">Similar PYQs:</span> {" &nbsp;·&nbsp; ".join(segs)}</div>'
@@ -1854,9 +1877,7 @@ def main() -> None:
     slug = args.slug or def_slug
     qr_base = args.qr_base_url.rstrip("/")
 
-    rel_json = args.related_map
-    if rel_json is None and subj_key == "Economy":
-        rel_json = DEFAULT_RELATED_JSON
+    rel_json = args.related_map or DEFAULT_RELATED_MAPS.get(subj_key)
 
     out_pdf = args.out or (REPO_DIR / "out" / f"UPSCGPT_{display_title.replace(' ', '_')}_PYQ_BlueBook_2011-2026.pdf")
     work_dir = DEFAULT_WORK_DIR / slug
@@ -1872,24 +1893,37 @@ def main() -> None:
             patch_data = json.load(open(pf, encoding="utf-8"))
             for r in raw:
                 if r.get("id") in patch_data:
+                    pdata = patch_data[r["id"]]
                     r["has_detailed_solution"] = True
-                    r["detailed_solution"] = patch_data[r["id"]]
+                    r["detailed_solution"] = pdata
+                    if not (r.get("answer") or "").strip() and isinstance(pdata, dict) and pdata.get("answer"):
+                        r["answer"] = pdata["answer"]
     related_map: Dict[str, List[dict]] = json.load(open(rel_json, encoding="utf-8")) if (rel_json and rel_json.exists()) else {}
     subj_rows = [r for r in raw if r.get("subject") == subj_key]
     assert len(subj_rows) > 0, f"No questions found for subject={subj_key!r}"
 
-    by_topic: Dict[str, List[dict]] = defaultdict(list)
-    min_order: Dict[str, int] = {}
-    for r in subj_rows:
-        t = r.get("topic") or "Miscellaneous"
-        by_topic[t].append(r)
-        so = r.get("syllabus_order") if r.get("syllabus_order") is not None else 99999
-        min_order[t] = min(min_order.get(t, 99999), so)
-
     chapters: List[Tuple[int, str, List[dict]]] = []
-    for ch_no, topic in enumerate(sorted(by_topic.keys(), key=lambda t: (min_order[t], t)), start=1):
-        qs = sorted(by_topic[topic], key=lambda q: (-q["year"], q.get("question_no") or 0))
-        chapters.append((ch_no, topic, qs))
+    if subj_key in SUBJECT_TOPIC_GROUPS:
+        topic_to_ch = {t: ch_name for ch_name, tlist in SUBJECT_TOPIC_GROUPS[subj_key] for t in tlist}
+        by_ch: Dict[str, List[dict]] = defaultdict(list)
+        for r in subj_rows:
+            t = r.get("topic") or "Miscellaneous"
+            by_ch[topic_to_ch.get(t, "Miscellaneous Governance & Polity")].append(r)
+        for ch_no, (ch_name, _) in enumerate(SUBJECT_TOPIC_GROUPS[subj_key], start=1):
+            qs = sorted(by_ch.get(ch_name, []), key=lambda q: (-q["year"], q.get("question_no") or 0))
+            if qs:
+                chapters.append((ch_no, ch_name, qs))
+    else:
+        by_topic: Dict[str, List[dict]] = defaultdict(list)
+        min_order: Dict[str, int] = {}
+        for r in subj_rows:
+            t = r.get("topic") or "Miscellaneous"
+            by_topic[t].append(r)
+            so = r.get("syllabus_order") if r.get("syllabus_order") is not None else 99999
+            min_order[t] = min(min_order.get(t, 99999), so)
+        for ch_no, topic in enumerate(sorted(by_topic.keys(), key=lambda t: (min_order[t], t)), start=1):
+            qs = sorted(by_topic[topic], key=lambda q: (-q["year"], q.get("question_no") or 0))
+            chapters.append((ch_no, topic, qs))
 
     yr_counts = Counter(r["year"] for r in subj_rows)
     footer_brand = f"upscgpt  ·  upscgpt.in  ·  {display_title} PYQs (2011–2026)"

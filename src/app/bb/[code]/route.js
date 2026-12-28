@@ -41,6 +41,23 @@ const SUBJECT_CHAPTERS = {
     'Industry & Infrastructure',
     'Social Sector Schemes',
   ],
+  'Indian Polity': [
+    'Schedules of the Constitution',
+    'Political Theory & Concepts',
+    'Fundamental Rights',
+    'Directive Principles of State Policy',
+    'Constitutional Amendments',
+    'Scheduled & Tribal Areas',
+    'President',
+    'Governor',
+    'Parliament',
+    'Supreme Court',
+    'Comptroller and Auditor General',
+    'Statutory & Non-Constitutional Bodies',
+    'Elections & Representation',
+    'Miscellaneous',
+    'International Organisations & Relations',
+  ],
 };
 
 async function resolveTopicForChapter(subject, chapterIndex1Based) {
