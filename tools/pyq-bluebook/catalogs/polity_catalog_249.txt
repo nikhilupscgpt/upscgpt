@@ -1,29 +1,29 @@
-=== Ch. 01: Historical Background, Constituent Assembly & Schedules (11 Qs) ===
-C01Q01 | 2026 | cmuzo43hq0031clxrc3krtsa5 | Historical Background | Consider the following statements with reference to the Constitution of India : 1. There is no Article in the Constitution of India that specifies that the Constitution of India wi
-C01Q02 | 2024 | cmuyg4qzg003d5c2gtwn2v1dk | Constituent Assembly | Who was the Provisional President of the Constituent Assembly before Dr. Rajendra Prasad took over ? (a) C. Rajagopalachari (b) Dr. B.R. Ambedkar (c) T.T. Krishnamachari (d) Dr. Sa
-C01Q03 | 2024 | cmuyg4s9500435c2gva59ek8j | Schedules of the Constitution | Which of the following statements are correct about the Constitution of India ? 1. Powers of the Municipalities are given in Part IX A of the Constitution. 2. Emergency provisions 
-C01Q04 | 2023 | cmuwt3vzl0003vyvnad37iz59 | Constituent Assembly | Consider the following statements in respect of the Constitution Day: Statement-I: The Constitution Day is celebrated on 26th November every year to promote constitutional values a
-C01Q05 | 2021 | cmuwt3w930009vyvn7k0vm9bi | Constituent Assembly | What was the exact constitutional status of India on 26" January, 1950
-C01Q06 | 2019 | cmuwt3wyj000lvyvnm4629pjr | Schedules of the Constitution | The Ninth Schedule was introduced in the Constitution of India during the prime ministership of:
-C01Q07 | 2018 | cmuwt3x3h000pvyvnznw12e6e | Schedules of the Constitution | Consider the following statements: 1. The Parliament of India can place a particular law in the Ninth Schedule of the Constitution of India. 2. The validity of a law placed in the 
-C01Q08 | 2015 | cmuwt3xi9000zvyvnyr7bu0vy | Schedules of the Constitution | The provisions of the fifth and Sixth Schedule in the Constitution of India are made to-
-C01Q09 | 2014 | cmuwt3xkw0011vyvnxbr1jfk6 | Schedules of the Constitution | Which one of the following Schedules of the Constitution of India contains provisions regarding anti-defection?
-C01Q10 | 2013 | cmuwt3xng0013vyvnfxiswcbp | Schedules of the Constitution | The Government enacted, the Panchayat Extension to Scheduled Areas (PESA) Act in 1996. Which one of the following is not identified as its objective?
-C01Q11 | 2012 | cmuwt3xx30019vyvnfxrc845v | Schedules of the Constitution | Which of the following provisions of the Constitution of India have a bearing on Education? 1. Directive Principles of State Policy. 2. Rural and Urban Local Bodies. 3. Fifth Sched
+=== Ch. 01: Political Theory & Preamble (12 Qs) ===
+C01Q01 | 2023 | cmuwt3vw40001vyvn8i02x6yx | Political Theory & Concepts | Which one of the following statements best reflects the Chief purpose of the 'Constitution' of a country?
+C01Q02 | 2021 | cmuwt40f2002nvyvnk6zf0kyk | Political Theory & Concepts | Which one of the following best defines the term 'State'?
+C01Q03 | 2021 | cmuwt3w200005vyvnycqn5cao | Political Theory & Concepts | Which one of the following factors constitutes the best safeguard of liberty in a liberal democracy?
+C01Q04 | 2021 | cmuwt3wbk000bvyvnn4g1cpy1 | Political Theory & Concepts | Constitutional government means
+C01Q05 | 2020 | cmuwt3wge000fvyvnaca0mu30 | Preamble | Other than the Fundamental Rights, which of the following parts of the Constitution of India reflect/reflects the principles and provisions of the Universal Declaration of Human Ri
+C01Q06 | 2020 | cmuwt3wld000hvyvntbwkndtm | Political Theory & Concepts | In the context of India, which one of the following is the characteristic appropriate for bureaucracy?
+C01Q07 | 2020 | cmuwt3wnq000jvyvnnakua427 | Political Theory & Concepts | A constitutional government by definition is a
+C01Q08 | 2020 | cmuwt47km007hvyvnnywcuxfb | Political Theory & Concepts | One common agreement between Gandhism and Marxism is:
+C01Q09 | 2017 | cmuwt3x60000rvyvn4ihutous | Political Theory & Concepts | Democracy's superior virtue lies in the fact that it calls into activity
+C01Q10 | 2017 | cmuwt3x8a000tvyvn9rs3xhib | Preamble | The mind of the makers of the Constitution of India is reflected in which of the following?
+C01Q11 | 2017 | cmuwt3xda000vvyvnq2z22o5e | Preamble | Which one of the following objectives is not embodied in the Preamble to the Constitution of India?
+C01Q12 | 2013 | cmuwt3xsc0015vyvnzc57y9qa | Preamble | 'Economic Justice' as one of the objectives of the Indian Constitutional has been provided in
 
-=== Ch. 02: Political Theory & Preamble (12 Qs) ===
-C02Q01 | 2023 | cmuwt3vw40001vyvn8i02x6yx | Political Theory & Concepts | Which one of the following statements best reflects the Chief purpose of the 'Constitution' of a country?
-C02Q02 | 2021 | cmuwt40f2002nvyvnk6zf0kyk | Political Theory & Concepts | Which one of the following best defines the term 'State'?
-C02Q03 | 2021 | cmuwt3w200005vyvnycqn5cao | Political Theory & Concepts | Which one of the following factors constitutes the best safeguard of liberty in a liberal democracy?
-C02Q04 | 2021 | cmuwt3wbk000bvyvnn4g1cpy1 | Political Theory & Concepts | Constitutional government means
-C02Q05 | 2020 | cmuwt3wge000fvyvnaca0mu30 | Preamble | Other than the Fundamental Rights, which of the following parts of the Constitution of India reflect/reflects the principles and provisions of the Universal Declaration of Human Ri
-C02Q06 | 2020 | cmuwt3wld000hvyvntbwkndtm | Political Theory & Concepts | In the context of India, which one of the following is the characteristic appropriate for bureaucracy?
-C02Q07 | 2020 | cmuwt3wnq000jvyvnnakua427 | Political Theory & Concepts | A constitutional government by definition is a
-C02Q08 | 2020 | cmuwt47km007hvyvnnywcuxfb | Political Theory & Concepts | One common agreement between Gandhism and Marxism is:
-C02Q09 | 2017 | cmuwt3x60000rvyvn4ihutous | Political Theory & Concepts | Democracy's superior virtue lies in the fact that it calls into activity
-C02Q10 | 2017 | cmuwt3x8a000tvyvn9rs3xhib | Preamble | The mind of the makers of the Constitution of India is reflected in which of the following?
-C02Q11 | 2017 | cmuwt3xda000vvyvnq2z22o5e | Preamble | Which one of the following objectives is not embodied in the Preamble to the Constitution of India?
-C02Q12 | 2013 | cmuwt3xsc0015vyvnzc57y9qa | Preamble | 'Economic Justice' as one of the objectives of the Indian Constitutional has been provided in
+=== Ch. 02: Historical Background, Constituent Assembly & Schedules (11 Qs) ===
+C02Q01 | 2026 | cmuzo43hq0031clxrc3krtsa5 | Historical Background | Consider the following statements with reference to the Constitution of India : 1. There is no Article in the Constitution of India that specifies that the Constitution of India wi
+C02Q02 | 2024 | cmuyg4qzg003d5c2gtwn2v1dk | Constituent Assembly | Who was the Provisional President of the Constituent Assembly before Dr. Rajendra Prasad took over ? (a) C. Rajagopalachari (b) Dr. B.R. Ambedkar (c) T.T. Krishnamachari (d) Dr. Sa
+C02Q03 | 2024 | cmuyg4s9500435c2gva59ek8j | Schedules of the Constitution | Which of the following statements are correct about the Constitution of India ? 1. Powers of the Municipalities are given in Part IX A of the Constitution. 2. Emergency provisions 
+C02Q04 | 2023 | cmuwt3vzl0003vyvnad37iz59 | Constituent Assembly | Consider the following statements in respect of the Constitution Day: Statement-I: The Constitution Day is celebrated on 26th November every year to promote constitutional values a
+C02Q05 | 2021 | cmuwt3w930009vyvn7k0vm9bi | Constituent Assembly | What was the exact constitutional status of India on 26" January, 1950
+C02Q06 | 2019 | cmuwt3wyj000lvyvnm4629pjr | Schedules of the Constitution | The Ninth Schedule was introduced in the Constitution of India during the prime ministership of:
+C02Q07 | 2018 | cmuwt3x3h000pvyvnznw12e6e | Schedules of the Constitution | Consider the following statements: 1. The Parliament of India can place a particular law in the Ninth Schedule of the Constitution of India. 2. The validity of a law placed in the 
+C02Q08 | 2015 | cmuwt3xi9000zvyvnyr7bu0vy | Schedules of the Constitution | The provisions of the fifth and Sixth Schedule in the Constitution of India are made to-
+C02Q09 | 2014 | cmuwt3xkw0011vyvnxbr1jfk6 | Schedules of the Constitution | Which one of the following Schedules of the Constitution of India contains provisions regarding anti-defection?
+C02Q10 | 2013 | cmuwt3xng0013vyvnfxiswcbp | Schedules of the Constitution | The Government enacted, the Panchayat Extension to Scheduled Areas (PESA) Act in 1996. Which one of the following is not identified as its objective?
+C02Q11 | 2012 | cmuwt3xx30019vyvnfxrc845v | Schedules of the Constitution | Which of the following provisions of the Constitution of India have a bearing on Education? 1. Directive Principles of State Policy. 2. Rural and Urban Local Bodies. 3. Fifth Sched
 
 === Ch. 03: Citizenship (1 Qs) ===
 C03Q01 | 2021 | cmuwt3w6o0007vyvn2k27f8bq | Citizenship | With reference to India, consider the following statements: 1. There is only one citizenship and one domicile. 2. A Citizen by birth only can become the Head of State. 3. A foreign

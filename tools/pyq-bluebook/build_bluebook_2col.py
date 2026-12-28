@@ -34,8 +34,8 @@ DEFAULT_RELATED_MAPS = {
 
 SUBJECT_TOPIC_GROUPS = {
     "Indian Polity": [
-        ("Historical Background, Constituent Assembly & Schedules", ["Historical Background", "Constituent Assembly", "Schedules of the Constitution"]),
         ("Political Theory & Preamble", ["Political Theory & Concepts", "Preamble"]),
+        ("Historical Background, Constituent Assembly & Schedules", ["Historical Background", "Constituent Assembly", "Schedules of the Constitution"]),
         ("Citizenship", ["Citizenship"]),
         ("Fundamental Rights", ["Fundamental Rights"]),
         ("Directive Principles & Fundamental Duties", ["Directive Principles of State Policy", "Fundamental Duties"]),

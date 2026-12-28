@@ -42,8 +42,8 @@ const SUBJECT_CHAPTERS = {
     'Social Sector Schemes',
   ],
   'Indian Polity': [
-    'Schedules of the Constitution',
     'Political Theory & Concepts',
+    'Schedules of the Constitution',
     'Citizenship',
     'Fundamental Rights',
     'Directive Principles of State Policy',
