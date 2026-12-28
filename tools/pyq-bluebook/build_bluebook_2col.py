@@ -349,7 +349,7 @@ body {
   page: cover_page;
   width: 210mm;
   height: 296.5mm;
-  background: #14325c;
+  background: linear-gradient(155deg, #1a56c4 0%, #12439e 52%, #0c3178 100%);
   color: #ffffff;
   padding: 18mm 20mm 16mm 20mm;
   display: flex;
@@ -360,7 +360,7 @@ body {
 }
 .blue-cover-frame {
   flex: 1;
-  border: 1pt solid rgba(255, 255, 255, 0.35);
+  border: 1.1pt solid rgba(255, 255, 255, 0.48);
   padding: 15mm 14mm 13mm 14mm;
   display: flex;
   flex-direction: column;
@@ -371,47 +371,53 @@ body {
   content: "";
   position: absolute;
   inset: 4pt;
-  border: 0.45pt solid rgba(200, 162, 74, 0.65);
+  border: 0.5pt solid rgba(255, 255, 255, 0.25);
   pointer-events: none;
 }
 .blue-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1pt solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1pt solid rgba(255, 255, 255, 0.35);
   padding-bottom: 5mm;
 }
 .blue-logo-sc {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 13.5pt;
-  font-weight: 800;
+  font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17pt;
+  font-weight: 700;
   font-variant: small-caps;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.04em;
   color: #ffffff;
-  text-transform: uppercase;
+  line-height: 1;
 }
+.blue-logo-sc .gpt { font-weight: 800; color: #ffffff; }
 .blue-logo-sc .star {
-  color: #e6c677;
-  font-size: 11pt;
+  color: #ffffff;
+  font-size: 13pt;
   margin-left: 2pt;
+  vertical-align: 1pt;
 }
 .blue-series {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 7.8pt;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
-  margin-top: 3pt;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 4pt;
 }
 .blue-badge {
-  border: 1pt solid #e6c677;
+  border: 1.1pt solid #ffffff;
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 9.5pt;
+  font-size: 8.8pt;
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
   padding: 5pt 11pt;
+  text-align: center;
+  line-height: 1.3;
 }
 .blue-hero {
   text-align: center;
@@ -1340,20 +1346,20 @@ def build_front_matter(
   <div class="blue-cover-frame">
     <div class="blue-top">
       <div>
-        <div class="blue-logo-sc">upscgpt<span class="star">&#10022;</span></div>
+        <div class="blue-logo-sc">upsc<span class="gpt">gpt</span><span class="star">&#10022;</span></div>
         <div class="blue-series">The PYQ Blue Book &nbsp;·&nbsp; UPSC Prelims GS-I</div>
       </div>
-      <div class="blue-badge">2011–2026</div>
+      <div class="blue-badge">Target Prelims 2027<br><span style="font-size:7.2pt;font-weight:600;letter-spacing:0.14em;opacity:0.9;">2011–2026 PYQs</span></div>
     </div>
 
     <div class="blue-hero">
-      <div class="blue-kicker">Subject Series · {esc(volume_label)}</div>
+      <div class="blue-kicker" style="color:#ffffff;opacity:0.92;">Target Prelims 2027 &nbsp;·&nbsp; {esc(volume_label)}</div>
       <h1 class="blue-title">{title_html}</h1>
-      <p class="blue-sub">Solved Previous Year Questions</p>
+      <p class="blue-sub">Solved Previous Year Questions (2011–2026)</p>
       <div class="blue-orn">
-        <div class="blue-orn-line"></div>
-        <div class="blue-orn-diamond"></div>
-        <div class="blue-orn-line"></div>
+        <div class="blue-orn-line" style="background:rgba(255,255,255,0.65);"></div>
+        <div class="blue-orn-diamond" style="background:#ffffff;"></div>
+        <div class="blue-orn-line" style="background:rgba(255,255,255,0.65);"></div>
       </div>
     </div>
 
@@ -1381,9 +1387,9 @@ def build_front_matter(
         <div class="bb-series-wrap">
           <div class="bb-brand-pill"><span>upsc</span><span class="gpt">gpt</span><span class="star">&#10022;</span><span class="url">upscgpt.in</span></div>
           <div class="bb-brand">The PYQ Blue Book</div>
-          <div class="bb-exam">UPSC Civil Services Prelims · GS Paper I</div>
+          <div class="bb-exam">Target Prelims 2027 · UPSC Civil Services GS Paper I</div>
         </div>
-        <div class="bb-year-badge">2011–2026</div>
+        <div class="bb-year-badge">PRELIMS 2027</div>
       </div>
 
       <div class="bb-hero">
