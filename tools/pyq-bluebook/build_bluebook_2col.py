@@ -1614,7 +1614,7 @@ def build_front_matter(
     <div class="bw-footer">
       <span>upscgpt.in &nbsp;·&nbsp; +91 7709495797</span>
       <div class="bb-qr-wrap">
-        <div class="bb-qr-txt" style="color:#333333;">Scan to Practice<br>Online on UPSCGPT</div>
+        <div class="bb-qr-txt" style="color:#333333;">Scan to Practice<br>Online on <span style="font-variant:small-caps;text-transform:none;font-size:7.6pt;">upscgpt</span></div>
         <div class="bb-qr-box" style="border-color:#111111;">{cover_qr}</div>
       </div>
     </div>
@@ -2047,13 +2047,18 @@ def main() -> None:
         h = pg.rect.height
         if not args.no_watermark and i >= 1:
             pg.wrap_contents()
-            wm_txt = "UPSCGPT  ·  upscgpt.in"
+            wm_brand = "UPSCGPT"
+            wm_rest = "  ·  upscgpt.in"
+            wm_fs_brand = 35.0
             wm_fs = 44.0
             wm_font = fitz.Font("hebo")
-            wm_w = wm_font.text_length(wm_txt, fontsize=wm_fs)
+            w_b = wm_font.text_length(wm_brand, fontsize=wm_fs_brand)
+            w_r = wm_font.text_length(wm_rest, fontsize=wm_fs)
+            wm_w = w_b + w_r
             cx, cy = w / 2.0, h / 2.0
             tw = fitz.TextWriter(pg.rect)
-            tw.append(fitz.Point(cx - wm_w / 2.0, cy + wm_fs * 0.3), wm_txt, font=wm_font, fontsize=wm_fs)
+            tw.append(fitz.Point(cx - wm_w / 2.0, cy + wm_fs * 0.3), wm_brand, font=wm_font, fontsize=wm_fs_brand)
+            tw.append(fitz.Point(cx - wm_w / 2.0 + w_b, cy + wm_fs * 0.3), wm_rest, font=wm_font, fontsize=wm_fs)
             tw.write_text(pg, color=(0.08, 0.18, 0.35), opacity=0.07, morph=(fitz.Point(cx, cy), fitz.Matrix(-40)), overlay=True)
         pg.draw_line(fitz.Point(margin_x, hdr_line_y), fitz.Point(w - margin_x, hdr_line_y), color=gray_rule, width=0.45)
         pg.insert_text(fitz.Point(margin_x, hdr_y), hdr_left_txt, fontsize=6.6, fontname="helv", color=gray_txt)
@@ -2061,7 +2066,14 @@ def main() -> None:
         pg.insert_text(fitz.Point(w - margin_x - rw, hdr_y), right_hdr, fontsize=6.6, fontname="helv", color=gray_txt)
 
         pg.draw_line(fitz.Point(margin_x, ftr_line_y), fitz.Point(w - margin_x, ftr_line_y), color=gray_rule, width=0.45)
-        pg.insert_text(fitz.Point(margin_x, ftr_y), left_ftr, fontsize=6.6, fontname="helv", color=gray_txt)
+        if left_ftr.startswith("UPSCGPT"):
+            b_txt = "UPSCGPT"
+            b_rest = left_ftr[len(b_txt):]
+            bw = fitz.get_text_length(b_txt, fontname="helv", fontsize=5.4)
+            pg.insert_text(fitz.Point(margin_x, ftr_y), b_txt, fontsize=5.4, fontname="helv", color=gray_txt)
+            pg.insert_text(fitz.Point(margin_x + bw, ftr_y), b_rest, fontsize=6.6, fontname="helv", color=gray_txt)
+        else:
+            pg.insert_text(fitz.Point(margin_x, ftr_y), left_ftr, fontsize=6.6, fontname="helv", color=gray_txt)
         pnum = f"Page {i + 1} of {total_pages}"
         pw = fitz.get_text_length(pnum, fontname="helv", fontsize=6.7)
         pg.insert_text(fitz.Point(w - margin_x - pw, ftr_y), pnum, fontsize=6.7, fontname="helv", color=(0.1, 0.1, 0.1))
