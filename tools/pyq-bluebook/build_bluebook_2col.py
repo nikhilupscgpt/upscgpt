@@ -1348,6 +1348,9 @@ def clean_solution_prose(txt: str, strip_prefix: str = "") -> str:
         return ""
     s = re.sub(r"\bcommon\s+exam\s+traps?\s*[:\-–—]?\s*", "", s, flags=re.I)
     s = re.sub(r"^\s*(?:Notice the trap|Common trap|Exam trap)\s*[:\-–—]\s*", "", s, flags=re.I)
+    s = re.sub(r"\s*\[\s*This is additional information[^\]]*\]", "", s, flags=re.I)
+    s = re.sub(r"\s*\(\s*Source\s*:\s*[^)]+\)", "", s, flags=re.I)
+    s = re.sub(r"\s+([.,;:])", r"\1", s)
     if strip_prefix == "stmt":
         s = re.sub(r"^\s*Statement\s+\d+\s+is\s+(?:true|false|correct|incorrect)\s*[:.,;—–-]?\s*", "", s, flags=re.I)
     elif strip_prefix == "opt":
