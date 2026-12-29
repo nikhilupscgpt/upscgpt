@@ -1,0 +1,1135 @@
+{
+  "cmuyf2f1d005714ijgne5l213": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Ceylon Frogmouth (Batrachostomus moniliger)",
+          "shortNote": "A nocturnal bird species found in the Western Ghats of India and Sri Lanka, known for its cryptic bark-like plumage and wide gape."
+        },
+        {
+          "term": "Coppersmith Barbet & Himalayan Passerines",
+          "shortNote": "The Coppersmith barbet is a widespread resident bird of India, while the Grey-chinned minivet and White-throated redstart are passerine birds inhabiting Himalayan and northeastern hill forests."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Correct Statement",
+          "explanation": "All four named species (Ceylon frogmouth, Coppersmith barbet, Grey-chinned minivet, and White-throated redstart) are bird species found in India."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "None of these species are primates; Indian primates include macaques, langurs, gibbons, and lorises."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "None of these species are reptiles; they are all avian species."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "None of these species are amphibians; frogs, toads, and caecilians belong to Amphibia."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Habitats & Conservation Context",
+          "bullets": [
+            "Ceylon frogmouth: Resident in evergreen and moist deciduous forests of the Western Ghats (such as Thattekad and Silent Valley) and Sri Lanka.",
+            "Coppersmith barbet (Psilopogon haemacephalus): Named for its repetitive metallic 'tuk-tuk' call resembling a coppersmith hammering metal.",
+            "Grey-chinned minivet and White-throated redstart: Altitudinal migrants in the Himalayas and Northeast India."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0nhi40000nwsfsyym0qzzy": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Cauvery River Basin",
+          "shortNote": "An interstate river basin spanning Karnataka, Tamil Nadu, Kerala, and Puducherry, with major tributaries including the Kabini, Bhavani, Noyyal, Amaravati, and Hemavati."
+        },
+        {
+          "term": "Nilgiri Biosphere Reserve Landscape",
+          "shortNote": "A contiguous tri-junction conservation landscape across Karnataka, Kerala, and Tamil Nadu that encompasses Nagarhole, Bandipur, Mudumalai, Wayanad, and Sathyamangalam."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Nagarhole National Park (Karnataka) lies in the Cauvery basin and is drained by the Kabini and Lakshmana Tirtha rivers, both tributaries of the Cauvery."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "Papikonda National Park is situated in the Eastern Ghats of Andhra Pradesh along the Godavari river basin, not the Cauvery basin."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Sathyamangalam Tiger Reserve (Erode district, Tamil Nadu) is drained by the Bhavani and Moyar rivers, which are tributaries of the Cauvery."
+        },
+        {
+          "statementNo": 4,
+          "verdict": "Correct",
+          "explanation": "Wayanad Wildlife Sanctuary (Kerala) is drained by tributaries of the Kabini river, placing it within the Cauvery drainage basin."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "River-Protected Area Mapping",
+          "bullets": [
+            "Cauvery Basin Protected Areas: Nagarhole, Bandipur, Wayanad, Mudumalai, Sathyamangalam, Biligiriranga Swamy Temple (BRT), and Cauvery Wildlife Sanctuary.",
+            "Godavari Basin Protected Areas: Papikonda National Park (Andhra Pradesh), Kawal Tiger Reserve (Telangana), Indravati National Park (Chhattisgarh), and Tadoba-Andhari (Maharashtra)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0nhieq000vwsfshp8clizq": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Desert National Park",
+          "shortNote": "A 3,162 sq km protected area in western Rajasthan representing the Thar Desert ecosystem, notified in 1981 and spanning Jaisalmer and Barmer districts."
+        },
+        {
+          "term": "Great Indian Bustard (Ardeotis nigriceps)",
+          "shortNote": "A Critically Endangered (IUCN) and Schedule I (Wildlife Protection Act, 1972) grassland bird whose largest surviving wild population inhabits Desert National Park."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Desert National Park is spread across two districts of Rajasthan: Jaisalmer and Barmer."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "There is significant human habitation inside the boundary of Desert National Park, with dozens of villages and traditional pastoralist settlements."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "It is the primary natural habitat and flagship stronghold of the Great Indian Bustard in India."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Key Facts on Desert National Park & GIB",
+          "bullets": [
+            "Fossil Park: Akal Wood Fossil Park, showcasing 180-million-year-old Jurassic-era tree fossils, lies within Desert National Park.",
+            "Other Fauna: Chinkara, desert fox, Indian wolf, spiny-tailed lizard, and migratory birds like MacQueen's bustard.",
+            "Conservation Status: Great Indian Bustard is listed on Appendix I of CITES and CMS, and is part of Project Great Indian Bustard."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2ju2008n14ijq3gni3wx": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Agasthyamala Biosphere Reserve",
+          "shortNote": "Established in 2001 at the southern end of the Western Ghats across Kerala and Tamil Nadu, and added to UNESCO's World Network of Biosphere Reserves in 2016."
+        },
+        {
+          "term": "Kani Tribe",
+          "shortNote": "An indigenous forest-dwelling community native to the Agasthyamala hills, noted for traditional ethnobotanical knowledge such as the use of Arogyapacha (Trichopus zeylanicus)."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Correct Statement",
+          "explanation": "Neyyar, Peppara, and Shendurney Wildlife Sanctuaries (in Kerala) along with Kalakad Mundanthurai Tiger Reserve (in Tamil Nadu) constitute the protected areas within Agasthyamala Biosphere Reserve."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Mudumalai, Sathyamangalam, Wayanad Wildlife Sanctuaries, and Silent Valley National Park are part of the Nilgiri Biosphere Reserve, not Agasthyamala."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Kaundinya, Gundla Brahmeswaram, and Papikonda are in Andhra Pradesh, while Mukurthi National Park is in the Nilgiri Biosphere Reserve of Tamil Nadu."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Kawal (Telangana), Sri Venkateswara (Andhra Pradesh), and Nagarjunasagar-Srisailam Tiger Reserve (Andhra Pradesh and Telangana) are located in the Eastern Ghats and Deccan region."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Western Ghats Biosphere Reserves Comparison",
+          "bullets": [
+            "Agasthyamala BR (Kerala/Tamil Nadu): Neyyar, Peppara, Shendurney WLS + Kalakad Mundanthurai TR.",
+            "Nilgiri BR (Karnataka/Kerala/Tamil Nadu): Bandipur, Nagarhole, Mudumalai, Mukurthi, Silent Valley, Wayanad, and Sathyamangalam."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2jw3008p14ijyc29yhdy": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Valley of Flowers National Park",
+          "shortNote": "A UNESCO World Heritage Site in Chamoli district, Uttarakhand (Garhwal Himalayas), situated at altitudes between roughly 3,350 m and 6,700 m completely within the temperate alpine zone."
+        },
+        {
+          "term": "Altitudinal Zonation in Himalayas",
+          "shortNote": "Eastern Himalayan parks like Namdapha and Neora Valley span wide elevation ranges from tropical/subtropical foothills to higher ridges, unlike high-altitude Western Himalayan alpine parks."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Manas National Park (Assam) lies in the Eastern Himalayan foothills and Brahmaputra alluvial floodplains with tropical and subtropical habitats."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Namdapha National Park (Arunachal Pradesh) spans from around 200 m to over 4,500 m, encompassing tropical wet evergreen, subtropical, temperate, and alpine zones."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Neora Valley National Park (Kalimpong, West Bengal) ranges from about 183 m to 3,200 m, covering tropical, subtropical, and temperate forests rather than a completely temperate alpine zone."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct Statement",
+          "explanation": "Valley of Flowers National Park lies entirely in the high-altitude temperate alpine zone of the Western Himalayas in Uttarakhand."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Nanda Devi Biosphere Reserve",
+          "bullets": [
+            "Core Zones: Valley of Flowers National Park and Nanda Devi National Park together form the core of the Nanda Devi Biosphere Reserve (a UNESCO World Heritage Site).",
+            "Key Fauna: Snow leopard, Himalayan musk deer, Himalayan tahr, bharal (blue sheep), and Asiatic black bear."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2jyw008r14ijgah8pbi7": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Ramsar Convention on Wetlands (1971)",
+          "shortNote": "An intergovernmental treaty promoting the conservation and 'wise use' of wetlands through national action and international cooperation, without binding countries to protect every wetland within their borders."
+        },
+        {
+          "term": "Wetlands (Conservation and Management) Rules, 2010",
+          "shortNote": "India's first dedicated wetland regulatory framework notified under the Environment (Protection) Act, 1986, which was later superseded by the Wetlands (Conservation and Management) Rules, 2017."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "The Ramsar Convention requires Contracting Parties to designate suitable wetlands for the Ramsar List and promote wise use of wetlands, but it does not make it mandatory to protect and conserve every wetland in a country's territory."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "The Wetlands (Conservation and Management) Rules, 2010 were framed by the Government of India under the Environment (Protection) Act, 1986 in pursuance of the National Environment Policy, 2006, not on a recommendation of the Ramsar Convention."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Under the 2010 Rules, the definition and regulatory scope of a wetland encompassed its drainage area or catchment regions as determined by the competent authority."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Evolution to Wetlands Rules, 2017",
+          "bullets": [
+            "Decentralization: The 2017 Rules replaced the Central Wetlands Regulatory Authority (CWRA) with State/UT Wetland Authorities (SWAs) and a National Wetland Committee.",
+            "Exclusions under 2017 Rules: River channels, paddy fields, human-made water bodies for drinking/aquaculture/salt production/recreation/irrigation are excluded from the definition of wetlands."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2f3h005914ij20ybzx14": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "India State of Forest Report (ISFR)",
+          "shortNote": "A biennial assessment published by the Forest Survey of India (FSI) measuring forest cover (canopy density of 10% or more on patches of 1 hectare or more) by both total area and percentage of geographical area."
+        },
+        {
+          "term": "Forest Cover Percentage vs Area",
+          "shortNote": "Madhya Pradesh ranks first in India by absolute forest cover area, whereas among these four states, Chhattisgarh has the highest percentage of forest cover relative to its total geographical area."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "This places Madhya Pradesh (~25.1%) below Maharashtra (~16.5%) and Chhattisgarh (~41.1%) below Odisha (~33%), which is incorrect."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "This incorrectly places Madhya Pradesh (~25.1%) as having a lower forest cover percentage than Maharashtra (~16.5%)."
+        },
+        {
+          "label": "c",
+          "verdict": "Correct Statement",
+          "explanation": "In ascending order of percentage of forest cover to total geographical area, the sequence is Maharashtra (~16.5%) < Madhya Pradesh (~25.1%) < Odisha (~33.0%) < Chhattisgarh (~41.1%), i.e., 3-2-4-1."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "This incorrectly places Odisha (~33.0%) above Chhattisgarh (~41.1%)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "ISFR Benchmarks (Top States)",
+          "bullets": [
+            "Largest Forest Cover by Area: Madhya Pradesh, followed by Arunachal Pradesh, Chhattisgarh, Odisha, and Maharashtra.",
+            "Highest Forest Cover by Percentage (Overall): Lakshadweep (among UTs/overall) and Mizoram (among States), followed by Arunachal Pradesh and Meghalaya."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2fa4005d14ijyl1eb9lh": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Blue-finned Mahseer (Tor khudree)",
+          "shortNote": "A large freshwater cyprinid fish native to the Cauvery and other peninsular Indian rivers, whose status improved on the IUCN Red List from Endangered to Least Concern due to conservation efforts."
+        },
+        {
+          "term": "Irrawaddy Dolphin & Rusty-spotted Cat",
+          "shortNote": "The Irrawaddy dolphin inhabits coastal and brackish waters such as Chilika Lake and the Sundarbans, while the Rusty-spotted cat is the world's smallest wild cat, found in the Eastern and Western Ghats."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Blue-finned Mahseer is naturally found in the Cauvery river basin in southern India."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "Irrawaddy Dolphin is found in brackish and coastal waters such as Chilika Lake (Odisha) and the Sundarbans, not in the freshwater Chambal River (which is home to the Gangetic River Dolphin)."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Rusty-spotted Cat (Prionailurus rubiginosus) is naturally found in the deciduous and scrub forests of the Eastern Ghats (as well as the Western Ghats and central India)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Riverine & Felid Fauna Highlights",
+          "bullets": [
+            "Chambal River Fauna: National Chambal Sanctuary is famous for the Gharial, Red-crowned roofed turtle, and Gangetic River Dolphin.",
+            "Chilika Lake: Hosts India's largest lagoonal population of the Endangered Irrawaddy Dolphin (Orcaella brevirostris)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2fgp005j14ijp4vs70q1": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Indian Forest (Amendment) Act, 2017",
+          "shortNote": "Amended Section 2(7) of the Indian Forest Act, 1927 to remove 'bamboo' from the definition of 'tree', exempting bamboo grown in non-forest areas from felling and transit permit rules."
+        },
+        {
+          "term": "Forest Rights Act (FRA), 2006",
+          "shortNote": "Recognizes individual and community forest rights of forest-dwelling Scheduled Tribes and other traditional forest dwellers, including ownership and disposal rights over Minor Forest Produce (MFP)."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "The amendment to the Indian Forest Act, 1927 removed bamboo from the definition of 'tree' only for bamboo grown in non-forest areas; bamboo grown in forest areas remains regulated under the 1927 Act."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Section 2(i) of the Forest Rights Act, 2006 explicitly defines 'minor forest produce' to include bamboo, brush wood, stumps, cane, tendu leaves, honey, wax, and lac."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Section 3(1)(c) of the Forest Rights Act, 2006 grants forest dwellers the right of ownership, access to collect, use, and dispose of minor forest produce."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Regulatory Distinction on Bamboo",
+          "bullets": [
+            "Non-Forest Areas: After the 2017 amendment to IFA 1927, farmers can freely harvest and transport bamboo grown on private or non-forest land without forest department permits.",
+            "Forest Areas: Bamboo inside reserved/protected forests continues to be treated as forest produce under IFA 1927, while Gram Sabhas under FRA 2006 hold community rights over MFP."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2fiz005l14ij4liqqdoh": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Compensatory Afforestation Fund (CAF) Act, 2016",
+          "shortNote": "Establishes the National and State Compensatory Afforestation Funds under the Public Accounts of India and States to manage monies collected from user agencies diverting forest land for non-forest uses."
+        },
+        {
+          "term": "CAMPA Authorities",
+          "shortNote": "Statutory bodies created at both the National level (under the MoEFCC) and State/UT levels to oversee, plan, and audit the utilization of compensatory afforestation funds."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "The CAF Act, 2016 provides for the establishment of the National Authority (CAMPA) at the Centre and State Authorities in each State and Union Territory."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "The CAF Act, 2016 does not contain any provision making people's participation or Gram Sabha consent mandatory in compensatory afforestation programmes."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Fund Sharing & Governance under CAF Act, 2016",
+          "bullets": [
+            "Fund Split: 90% of the Net Present Value (NPV) and compensatory afforestation levies go to the State Fund, while 10% is retained in the National Fund.",
+            "Permitted Uses: Afforestation, assisted natural regeneration, forest fire prevention, soil and moisture conservation, and wildlife habitat improvement."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0ns5zf000bk3haz5xzcvhk": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Herbivorous Marine & Aquatic Fauna",
+          "shortNote": "Includes adult green sea turtles (feeding on seagrasses and algae), sirenians such as dugongs and manatees (strictly herbivorous marine mammals), and fishes like parrotfish and grass carp."
+        },
+        {
+          "term": "Viviparity in Snakes",
+          "shortNote": "Giving birth to live young rather than laying eggs; seen in several snake species such as Russell's viper, green anaconda, boa constrictor, and true sea snakes."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Some turtle species are herbivorous; for example, adult green sea turtles (Chelonia mydas) feed primarily on seagrasses and marine algae."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Many fish species are herbivorous, including parrotfish, surgeonfish, grass carp, and certain species of tilapia."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Marine mammals belonging to the order Sirenia, namely dugongs (sea cows) and manatees, are strictly herbivorous."
+        },
+        {
+          "statementNo": 4,
+          "verdict": "Correct",
+          "explanation": "Several snakes are viviparous (or ovoviviparous, bearing live young), such as Russell's viper, boas, anacondas, and most sea snakes."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Dugong Conservation in India",
+          "bullets": [
+            "Habitat: Dugongs (Dugong dugon) are found in India in the Gulf of Mannar, Palk Bay, Gulf of Kutch, and Andaman and Nicobar Islands.",
+            "Protection: India's first Dugong Conservation Reserve was notified in Palk Bay, Tamil Nadu; dugongs are Vulnerable on the IUCN Red List and listed under Schedule I of WPA, 1972."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0ns61k000dk3ha1cx3gw3t": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Himalayan Nettle (Girardinia diversifolia)",
+          "shortNote": "A perennial shrub native to the Himalayan region (locally known as Allo in Uttarakhand, Sikkim, and Nepal) whose bark yields long, strong, hollow bast fibres."
+        },
+        {
+          "term": "Sustainable Bast Fibre",
+          "shortNote": "Natural plant fibre extracted from the inner bark of stems, valued for high tensile strength, thermal insulation, and eco-friendly textile production."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Himalayan nettle is not known as a commercial or primary source of anti-malarial drugs (unlike Cinchona for quinine or Artemisia annua for artemisinin)."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "It is not cultivated or promoted as a biodiesel feedstock (unlike Jatropha or Pongamia)."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Although nettle fibres can be used in specialty handmade paper, the growing awareness highlighted in India is for its value as a sustainable textile fibre."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct Statement",
+          "explanation": "Girardinia diversifolia yields high-strength, lightweight bast fibres used to weave sustainable textiles, fabrics, shawls, bags, and ropes."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Livelihood & Ecological Significance",
+          "bullets": [
+            "Livelihood: Harvesting and processing Allo fibre provides supplementary income to Himalayan hill communities, especially women's self-help groups in Uttarakhand and Sikkim.",
+            "Properties: The hollow fibre structure provides natural insulation and breathability, allowing blending with wool, cotton, or silk."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2a1b001514ijrssxt6ea": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Coral Triangle & Great Barrier Reef",
+          "shortNote": "Indonesia, the Philippines, and Australia together host over one-third (around 40% or more) of the world's total coral reef area and the highest marine biodiversity on Earth."
+        },
+        {
+          "term": "Phylum-Level Biodiversity",
+          "shortNote": "Coral reefs support representatives of about 32 of the ~34-35 recognized animal phyla (such as Porifera, Cnidaria, Mollusca, Arthropoda, and Echinodermata), far more than tropical rainforests."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Most of the world's reef-building corals occur in warm, shallow, clear tropical waters between 30 degrees N and 30 degrees S latitude."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Australia (home to the Great Barrier Reef), Indonesia, and the Philippines (core of the Coral Triangle) together contain well over one-third of the world's coral reefs."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "While tropical rainforests host more total species (mainly insects), coral reefs host far more animal phyla because marine ecosystems contain nearly all major body plans of the animal kingdom."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Coral Reefs in India",
+          "bullets": [
+            "Major Reef Regions: Gulf of Mannar, Gulf of Kutch, Lakshadweep Islands (atolls), and Andaman and Nicobar Islands (fringing and barrier reefs).",
+            "Symbiosis: Reef-building corals rely on mutualistic dinoflagellate algae called zooxanthellae; thermal stress causes coral bleaching by expelling these algae."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2k5m008v14ijnbdxui12": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Pakhui (Pakke) Wildlife Sanctuary",
+          "shortNote": "A protected area and Tiger Reserve in Pakke-Kessang district of Arunachal Pradesh, situated in the Eastern Himalayan foothills between the Kameng and Pakke rivers."
+        },
+        {
+          "term": "Hornbill Nest Adoption Programme",
+          "shortNote": "A community-led conservation initiative in Pakke Tiger Reserve involving the Nyishi tribe that won the India Biodiversity Award 2016 for protecting Great, Wreathed, and Oriental Pied Hornbills."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Correct Statement",
+          "explanation": "Pakhui (also called Pakke) Wildlife Sanctuary and Tiger Reserve is located in Arunachal Pradesh."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Manipur houses Keibul Lamjao National Park (the world's only floating national park on Loktak Lake), not Pakhui."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Meghalaya is home to Nokrek Biosphere Reserve and Balpakram National Park, not Pakhui."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Nagaland's flagship protected area is Intanki (Ntangki) National Park, not Pakhui."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Protected Areas of Arunachal Pradesh",
+          "bullets": [
+            "Tiger Reserves: Pakke (Pakhui), Namdapha, and Kamlang.",
+            "Key Wildlife Sanctuaries: Eaglenest (famous for Bugun liocichla), Sessa Orchid Sanctuary, Dibang, and Mehao.",
+            "Biogeographic Significance: Lies within the Indo-Burma and Himalaya biodiversity hotspots, hosting four hornbill species (Great, Wreathed, Rufous-necked, and Oriental Pied)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0oaaa40011jwykz0140w5m": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Sixth Mass Extinction (Holocene/Anthropocene Extinction)",
+          "shortNote": "The ongoing global biodiversity crisis characterized by species loss rates 100 to 1,000 times above natural background rates, driven primarily by human activities rather than geological or extraterrestrial events."
+        },
+        {
+          "term": "IPBES Drivers of Biodiversity Loss",
+          "shortNote": "The Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services identifies five primary direct drivers: land/sea-use change, direct exploitation, climate change, pollution, and invasive alien species."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Agricultural monoculture and chemical use contribute to habitat degradation, but they are only one subset of the broader anthropogenic drivers behind the sixth mass extinction."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "A meteorite impact caused the fifth mass extinction (Cretaceous-Paleogene event ~66 million years ago), whereas the sixth mass extinction is human-induced."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Cultivation of genetically modified crops relates to agrobiodiversity debates, not the overarching planetary mass extinction of wild fauna and flora."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct Statement",
+          "explanation": "The sixth mass extinction refers to rapid, widespread species loss driven by human over-exploitation of resources, habitat fragmentation and loss, ecosystem destruction, pollution, and climate change."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "The Five Previous Mass Extinctions",
+          "bullets": [
+            "1. End-Ordovician (~444 Mya), 2. Late Devonian (~375 Mya), 3. End-Permian (~252 Mya, the 'Great Dying', largest loss of marine and terrestrial life), 4. End-Triassic (~201 Mya), and 5. End-Cretaceous (~66 Mya, Chicxulub asteroid impact).",
+            "Key Distinction: The current sixth extinction is the only one caused by a single biological species (Homo sapiens) and unfolds over decades to centuries rather than millennia."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0osrih0003khdf8ule1trs": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Sathyamangalam Tiger Reserve",
+          "shortNote": "Located in Erode district of Tamil Nadu, it lies at the ecological junction of the Western Ghats and Eastern Ghats and forms part of the Nilgiri Biosphere Reserve landscape."
+        },
+        {
+          "term": "Nilgiri-Eastern Ghats Wildlife Corridor",
+          "shortNote": "A critical movement corridor enabling gene flow for Asian elephants and Bengal tigers across BRT Tiger Reserve (Eastern Ghats) and Mudumalai-Bandipur (Western Ghats)."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Correct Statement",
+          "explanation": "Sathyamangalam Tiger Reserve sits directly at the confluence of the Eastern Ghats and Western Ghats, bridging the Biligiriranga Swamy Temple (BRT) hills with the Nilgiri landscape."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Nallamala Forest (part of Nagarjunasagar-Srisailam Tiger Reserve) lies entirely within the Eastern Ghats in Andhra Pradesh and Telangana."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Nagarhole National Park is situated in Karnataka within the Western Ghats (Nilgiri Biosphere Reserve), not at the Eastern-Western Ghats link."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Seshachalam Biosphere Reserve lies in the southern Eastern Ghats of Andhra Pradesh and does not connect to the Western Ghats."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Eastern Ghats - Western Ghats Convergence",
+          "bullets": [
+            "Geographic Meeting Zone: The Nilgiri hills, Biligirirangan (BR) hills, and Sathyamangalam plateau form the physical bridge where the two hill ranges converge.",
+            "Neighboring Reserves in the Landscape: Mudumalai TR (Tamil Nadu), Bandipur TR and BRT TR (Karnataka), and Wayanad WLS (Kerala)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2kqw009714ijl38wvyjd": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Schedule I of Wildlife (Protection) Act, 1972",
+          "shortNote": "The highest protection category under India's principal wildlife law, prohibiting hunting and commercial trade while prescribing stringent penalties for violations."
+        },
+        {
+          "term": "Wildlife (Protection) Amendment Act, 2022",
+          "shortNote": "Rationalized the six schedules of WPA 1972 down to four: Schedule I (highest protection), Schedule II (lesser protection), Schedule III (protected plants), and Schedule IV (CITES-listed specimens)."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Correct Statement",
+          "explanation": "A tortoise listed under Schedule I receives the same maximum level of statutory protection against hunting and trade as the tiger, which is also in Schedule I."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Schedule I indicates legal protection status in India, not that a species is extinct in the wild or beyond conservation."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Listing in Schedule I does not imply endemism; many widely distributed species across India and South Asia are included in Schedule I."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Since neither (b) nor (c) is a legal implication of Schedule I listing, this combined option is incorrect."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Protected Indian Tortoises & Freshwater Turtles",
+          "bullets": [
+            "Schedule I Examples: Indian star tortoise, Leith's softshell turtle, Red-crowned roofed turtle, and Batagur baska (Northern river terrapin).",
+            "Key Legal Nuance: Schedule I protection applies across the entire territory of India (including outside Protected Areas) and carries the highest imprisonment and fine thresholds under Section 51 of WPA 1972."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2ksv009914ijlqbx9xu5": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Section 9 of WPA, 1972",
+          "shortNote": "Prohibits the hunting of any wild animal specified in Schedule I and Schedule II (earlier Schedules I to IV), except under narrow statutory exemptions in Sections 11 and 12."
+        },
+        {
+          "term": "Sections 11 and 12 Exemptions",
+          "shortNote": "Allow hunting only by written order of the Chief Wildlife Warden (or Central Government for Schedule I) when an animal becomes dangerous to human life, is disabled beyond recovery, or is needed for scientific research and education."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "The Gharial (Gavialis gangeticus) is a Schedule I species under the Wildlife (Protection) Act, 1972, so hunting it is strictly prohibited except under legal exemptions."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "The Indian wild ass (Equus hemionus khur), found in the Little Rann of Kutch, is listed under Schedule I of the WPA, 1972."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "The Wild buffalo (Bubalus arnee), predominantly found in Assam and Chhattisgarh, is also listed under Schedule I of the WPA, 1972."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Conservation Status of the Three Species",
+          "bullets": [
+            "Gharial: Critically Endangered (IUCN), Schedule I (WPA 1972); stronghold in National Chambal Sanctuary.",
+            "Indian Wild Ass (Khur): Near Threatened (IUCN), Schedule I (WPA 1972); endemic to the Rann of Kutch landscape in Gujarat.",
+            "Wild Water Buffalo: Endangered (IUCN), Schedule I (WPA 1972); State Animal of Chhattisgarh and largely concentrated in Kaziranga, Manas, and Udanti-Sitanadi."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2ftt005t14ijxhu6yxas": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Gharial (Gavialis gangeticus)",
+          "shortNote": "A Critically Endangered fish-eating crocodilian native to northern Indian subcontinent river systems, easily identified by its long, narrow snout."
+        },
+        {
+          "term": "National Chambal Sanctuary",
+          "shortNote": "A tri-state riverine sanctuary spanning Rajasthan, Madhya Pradesh, and Uttar Pradesh along the Chambal River, holding the world's largest wild breeding population of gharials."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Bhitarkanika Mangroves (Odisha) is a brackish-water mangrove ecosystem famous for saltwater crocodiles (Crocodylus porosus) and Olive Ridley turtles, not gharials."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "The Chambal River (National Chambal Sanctuary) supports over 75% of the global wild gharial population in its clean, fast-flowing sandbank habitat."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Pulicat Lake (Andhra Pradesh and Tamil Nadu) is a brackish coastal lagoon known for migratory birds and greater flamingos, not gharials."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Deepor Beel (Assam) is a freshwater Ramsar wetland near Guwahati known for waterbirds and Asian elephants, not a natural gharial habitat."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "India's Three Native Crocodilian Species",
+          "bullets": [
+            "Gharial (Gavialis gangeticus): Critically Endangered; strict freshwater riverine species (Chambal, Girwa, Son, Gandak, Mahanadi).",
+            "Mugger / Marsh Crocodile (Crocodylus palustris): Vulnerable; widespread across freshwater lakes, marshes, and rivers.",
+            "Saltwater Crocodile (Crocodylus porosus): Least Concern globally; found in Bhitarkanika (Odisha), Sundarbans (West Bengal), and Andaman & Nicobar Islands."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0osvq5001hkhdfweoewpu2": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "M-STrIPES",
+          "shortNote": "Stands for Monitoring System for Tigers - Intensive Protection and Ecological Status, a mobile and GIS-based patrolling and ecological monitoring tool developed by NTCA and WII."
+        },
+        {
+          "term": "All India Tiger Estimation (AITE)",
+          "shortNote": "Conducted every four years by the National Tiger Conservation Authority (NTCA) and Wildlife Institute of India (WII), using M-STrIPES for standardized field data collection."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "M-STrIPES is meant for field patrolling, habitat monitoring, and anti-poaching management in tiger reserves, not captive breeding."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "M-STrIPES is specifically designed for the maintenance, protection, and ecological monitoring of Tiger Reserves across India."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "India's indigenous satellite navigation system is NavIC (IRNSS), whereas M-STrIPES is a wildlife conservation software platform."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "M-STrIPES has no connection to national highway security."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "How M-STrIPES Works in Tiger Reserves",
+          "bullets": [
+            "Patrol Tracking: Records GPS-tagged patrol tracks of forest guards to ensure spatial coverage and accountability.",
+            "Ecological & Crime Data: Logs direct/indirect wildlife signs (pugmarks, scats), habitat disturbances, human-wildlife conflict, and poaching incidents in real time."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0osw9o001tkhdf1m8bkg4g": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Kuno Palpur Wildlife Sanctuary",
+          "shortNote": "Located in Sheopur district of Madhya Pradesh (upgraded to Kuno National Park in 2018), selected as the second home for Asiatic lions from Gir National Park."
+        },
+        {
+          "term": "Asiatic Lion (Panthera leo persica)",
+          "shortNote": "Endangered subspecies whose entire wild population is confined to the Gir forest and surrounding Saurashtra landscape in Gujarat."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Jim Corbett National Park (Uttarakhand) is a premier tiger reserve in the Himalayan foothills and was not the proposed lion translocation site."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "Kuno Palpur in Madhya Pradesh was identified by the Wildlife Institute of India and directed by the Supreme Court (2013) as the site to translocate Asiatic lions from Gujarat."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Mudumalai Wildlife Sanctuary (Tamil Nadu) is a Western Ghats tiger reserve and elephant corridor, not a lion translocation site."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Sariska National Park (Rajasthan) was famous for tiger reintroduction after local extinction in 2005, not Asiatic lion translocation."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Kuno National Park: Lions and Cheetahs",
+          "bullets": [
+            "Why Translocate Lions: To prevent a single epidemic (such as Canine Distemper Virus) or natural disaster from wiping out the sole wild population in Gir.",
+            "Project Cheetah (2022): While Asiatic lion translocation from Gujarat remains pending, Kuno National Park became India's first reintroduction site for African cheetahs from Namibia and South Africa."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2fy2005x14ijtxuigg7f": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Kharai Camel",
+          "shortNote": "A rare, eco-tonal camel breed native to the coastal Kutch region of Gujarat, named after the Gujarati word 'khara' (salty) for its adaptation to saline coastal habitats."
+        },
+        {
+          "term": "Fakirani Jat and Rabari Pastoralists",
+          "shortNote": "Traditional pastoral communities in Kutch who rear and domesticate Kharai camels and depend on coastal mangroves as seasonal grazing grounds."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Kharai camels are known as swimming camels and can swim up to 3 km through seawater to reach offshore mangrove islands."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "They are uniquely adapted to both dryland and coastal ecosystems, surviving primarily by grazing on mangroves (such as Avicennia marina) during parts of the year."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "Kharai camels are domesticated and herded by local pastoral communities (Fakirani Jat and Rabari) for milk, wool, and livelihood, not wild undomesticated animals."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Recognition & Threats",
+          "bullets": [
+            "Breed Recognition: Recognized by the National Bureau of Animal Genetic Resources (NBAGR) as the 9th camel breed of India.",
+            "Key Threats: Industrialization along the Kutch coast (salt pans, ports, cement plants) and loss of mangrove cover directly threaten Kharai camel grazing corridors."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2g4d005z14ij288r31m7": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Red Sanders (Pterocarpus santalinus)",
+          "shortNote": "An endemic Indian tree prized for its rich red heartwood, naturally restricted to a narrow tract of the southern Eastern Ghats."
+        },
+        {
+          "term": "CITES Appendix II",
+          "shortNote": "International trade in Red Sanders is strictly regulated under Appendix II of CITES to curb rampant illegal logging and smuggling."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Red Sanders is endemic to South India, primarily occurring in the Seshachalam, Veligonda, Lankamalai, and Palakonda hill ranges of Andhra Pradesh and adjoining areas."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "It grows in tropical dry deciduous forests with hot, dry climates and rocky, lateritic soils, not in tropical rain forests."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Ecological & Trade Profile of Red Sanders",
+          "bullets": [
+            "IUCN Status: Listed as Endangered (reclassified from Near Threatened in 2022 due to over-exploitation and slow regeneration).",
+            "Key Uses: Rich in santalin pigment; valued for high-end musical instruments (like the Japanese shamisen), carved furniture, traditional medicine, and natural dyes."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2l5k009j14ij4xbxqmq4": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Globally Important Agricultural Heritage Systems (GIAHS)",
+          "shortNote": "An FAO initiative launched in 2002 to identify and dynamically conserve traditional agricultural systems rich in biodiversity, indigenous knowledge, and resilient landscapes."
+        },
+        {
+          "term": "Indian GIAHS Sites",
+          "shortNote": "India has three recognized GIAHS sites: Kuttanad Below Sea Level Farming System (Kerala), Koraput Traditional Agriculture (Odisha), and Pampore Saffron Heritage (Jammu & Kashmir)."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "GIAHS promotes dynamic conservation of traditional, low-external-input farming systems rather than replacing them with modern intensive farming methods."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "The core objective of GIAHS is to identify and safeguard eco-friendly traditional farm practices along with their associated landscapes, agrobiodiversity, and local knowledge systems."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "FAO does not confer Geographical Indication (GI) status; GI tags are intellectual property rights granted by national or regional statutory authorities."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "India's Three GIAHS Sites at a Glance",
+          "bullets": [
+            "1. Kuttanad (Kerala): Unique below-sea-level paddy cultivation using earthen bunds (kayals) and biosaline farming.",
+            "2. Koraput (Odisha): Tribal agro-biodiversity hotspot conserving hundreds of traditional landraces of rice, millets, and pulses.",
+            "3. Pampore (Kashmir): Centuries-old rainfed Karewa soil saffron cultivation system."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2lca009n14ijdmzxcqst": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "TEEB (The Economics of Ecosystems and Biodiversity)",
+          "shortNote": "A global initiative launched in 2007 by Germany and the European Commission and hosted by UNEP to make nature's economic values visible in decision-making."
+        },
+        {
+          "term": "Recognize, Demonstrate, Capture",
+          "shortNote": "TEEB's three-step valuation framework designed to help policymakers identify ecosystem services, quantify their economic worth, and integrate them into policy and accounting."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "TEEB is hosted by the United Nations Environment Programme (UNEP), not the International Monetary Fund (IMF)."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "TEEB is a global initiative focused on drawing attention to the economic benefits of biodiversity and the economic costs of ecosystem degradation."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Its structured approach helps decision-makers recognize, demonstrate, and capture the economic value of ecosystems and biodiversity."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "TEEB Milestones & India Connection",
+          "bullets": [
+            "Leadership: Led by Indian environmental economist Pavan Sukhdev, TEEB was inspired by the 2006 Stern Review on the Economics of Climate Change.",
+            "TEEB-India Initiative (TII): Launched by MoEFCC in collaboration with GIZ to highlight the economic value of forests, inland wetlands, and coastal/marine ecosystems in India."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyf2mdq00ah14ijgl3r7g8p": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Harike Wetland",
+          "shortNote": "The largest wetland in northern India (Tarn Taran/Ferozepur, Punjab) and a Ramsar site formed by the Harike Barrage at the confluence of the Beas and Satluj rivers."
+        },
+        {
+          "term": "Kolleru Lake",
+          "shortNote": "A large natural freshwater Ramsar wetland in Andhra Pradesh situated between the alluvial deltas of the Krishna and Godavari rivers."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "Harike Wetlands in Punjab lie directly at the confluence of the Beas and Satluj (Sutlej) rivers."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "Keoladeo Ghana National Park (Bharatpur, Rajasthan) is fed by the Gambhir and Banganga rivers, whereas the Banas-Chambal confluence lies near Sawai Madhopur (Ranthambore)."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "Kolleru Lake lies between the Krishna and Godavari river deltas and is fed by seasonal streams like Budameru and Tammileru, not the Musi-Krishna confluence (which is in Telangana)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Key Riverine & Deltaic Ramsar Sites",
+          "bullets": [
+            "Harike Wetland (Punjab): Habitat for the endangered Indus river dolphin and wintering migratory waterfowl.",
+            "Keoladeo National Park (Rajasthan): Man-made wetland, UNESCO World Heritage Site, and historically famous for the Siberian crane.",
+            "Kolleru Lake (Andhra Pradesh): Connected to the Bay of Bengal via the Upputeru river and acts as a natural flood-balancing reservoir between the Krishna and Godavari basins."
+          ]
+        }
+      ]
+    }
+  }
+}

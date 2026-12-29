@@ -30,6 +30,7 @@ DEFAULT_PREVIEW_DIR = REPO_DIR / "out" / "_previews"
 DEFAULT_RELATED_MAPS = {
     "Economy": REPO_DIR / "maps" / "economy_related_pyqs.json",
     "Indian Polity": REPO_DIR / "maps" / "polity_related_pyqs.json",
+    "Environment": REPO_DIR / "maps" / "env_related_pyqs.json",
 }
 
 SUBJECT_TOPIC_GROUPS = {
@@ -1626,6 +1627,21 @@ def build_front_matter(
       <line x1="172" y1="195" x2="172" y2="355" stroke="#b8b8b8" stroke-width="1.0"/>
       <line x1="24" y1="355" x2="196" y2="355" stroke="#b8b8b8" stroke-width="1.4"/>
       <line x1="16" y1="365" x2="204" y2="365" stroke="#b8b8b8" stroke-width="1.2"/>
+    </svg>"""
+    elif slug == "env":
+        bw_motif_svg = """
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="#e2e2e2" stroke-width="0.8"/>
+      <path d="M110 85 C165 130 175 220 110 285 C45 220 55 130 110 85 Z" fill="none" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="110" y1="95" x2="110" y2="345" stroke="#b8b8b8" stroke-width="1.3"/>
+      <line x1="110" y1="145" x2="145" y2="122" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="110" y1="185" x2="72" y2="160" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="110" y1="225" x2="148" y2="198" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="110" y1="255" x2="76" y2="230" stroke="#b8b8b8" stroke-width="1.0"/>
     </svg>"""
     else:
         bw_motif_svg = """

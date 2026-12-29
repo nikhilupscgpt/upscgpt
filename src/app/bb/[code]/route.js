@@ -59,6 +59,13 @@ const SUBJECT_CHAPTERS = {
     'Miscellaneous',
     'International Organisations & Relations',
   ],
+  Environment: [
+    'Ecology & Ecosystems',
+    'Biodiversity & Conservation',
+    'Environmental Pollution',
+    'Climate Change',
+    'Environmental Laws, Policies & Institutions',
+  ],
 };
 
 async function resolveTopicForChapter(subject, chapterIndex1Based) {
