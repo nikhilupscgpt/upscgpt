@@ -37,6 +37,17 @@ DEFAULT_SVG_MAPS = {
     "Geography": REPO_DIR / "maps" / "geo_svg_maps.json",
 }
 
+TOPIC_OVERRIDES = {
+    "cmuyfcism00cb143cazdl6sst": "Soils & Natural Vegetation",
+    "cmuyfchc500b3143c9lqreklv": "Universe & Solar System",
+    "cmuyfcqir00i1143cw25gbws5": "Indian Physiography & Drainage",
+    "cmuyfcm3n00er143cx08iq7mp": "Indian Physiography & Drainage",
+    "cmuyfcmsn00fb143c5y9vguey": "Indian Physiography & Drainage",
+    "cmuyfcpa700h3143c4151uekp": "Agriculture & Resources",
+    "cmuyfcpcb00h5143c07xd1rkr": "Indian Physiography & Drainage",
+    "cmuyfckm400dj143c8zayntol": "Climatology",
+}
+
 SUBJECT_TOPIC_GROUPS = {
     "Indian Polity": [
         ("Political Theory & Preamble", ["Political Theory & Concepts", "Preamble"]),
@@ -2012,6 +2023,9 @@ def main() -> None:
     svg_json = DEFAULT_SVG_MAPS.get(subj_key)
     svg_maps: Dict[str, dict] = json.load(open(svg_json, encoding="utf-8")) if (svg_json and svg_json.exists()) else {}
     subj_rows = [r for r in raw if r.get("subject") == subj_key]
+    for r in subj_rows:
+        if r.get("id") in TOPIC_OVERRIDES:
+            r["topic"] = TOPIC_OVERRIDES[r["id"]]
     assert len(subj_rows) > 0, f"No questions found for subject={subj_key!r}"
 
     chapters: List[Tuple[int, str, List[dict]]] = []

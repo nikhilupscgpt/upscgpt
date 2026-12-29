@@ -1,22 +1,23 @@
-=== Ch. 01: Universe & Solar System (18 Qs) ===
+=== Ch. 01: Universe & Solar System (19 Qs) ===
 C01Q01 | 2025 | cmuygemsh001t11cb4wvaen50 | Consider the following statements : Statement I : Scientific studies suggest that a shift is taking place in the Earth's rotation and axis. Statement II : Solar flares and associat
 C01Q02 | 2025 | cmuygepuq004711cblzng46kd | Consider the following countries : I. United Kingdom II. Denmark III. New Zealand IV. Australia V. Brazil How many of the above countries have more than four time zones ?
 C01Q03 | 2025 | cmuygepzi004911cbm3kbna7j | Consider the following statements : I. Anadyr in Siberia and Nome in Alaska are a few kilometers from each other, but when people are waking up and getting set for breakfast in the
 C01Q04 | 2024 | cmuyg4myv000t5c2gv4zo5htw | On June 21 every year, which of the following latitude(s) experience(s) a sunlight of more than 12 hours ? 1. Equator 2. Tropic of Cancer 3. Tropic of Capricorn 4. Arctic Circle Se
-C01Q05 | 2021 | cmuyfchr500bf143cfpanjm25 | With reference to the water on the planet Earth, consider the following statements: 1. The amount of water in the rivers and lakes is more than the amount of groundwater. 2. The am
-C01Q06 | 2019 | cmv0ns5sj0007k3ha5q34oc4g | On 21st June, the Sun
-C01Q07 | 2018 | cmuyfclwy00el143c0scav2ot | Among the following cities, which one lies on a longitude closest to that of Delhi?
-C01Q08 | 2015 | cmuyfcift00c1143cpwl5fonk | Tides occur in the oceans and seas due to which among the following? 1. Gravitational force of the Sun 2. Gravitational force of the Moon 3. Centrifugal force of the Earth Select t
-C01Q09 | 2015 | cmuyfcj9b00cp143ccbqoq53e | In the South Atlantic and South-Eastern Pacific regions in tropical latitudes, cyclone does not originate. What is the reason?
-C01Q10 | 2015 | cmuyfcjfs00ct143cgtu277sn | Consider the following statements: 1. The winds which blow between 30 N and 60 S latitudes throughout the year are known as westerlies. 2. The moist air masses that cause winter ra
-C01Q11 | 2015 | cmuyfcjhv00cv143cjhth70tj | 'Each day is more or less the same, the morning is clear and bright with a sea breeze; as the Sun climbs high in the sky, heat mounts up, dark clouds form, then rain comes with thu
-C01Q12 | 2013 | cmuyfchz700bn143ctq5isfov | Consider the following: 1. Electromagnetic radiation 2. Geothermal energy 3. Gravitational force 4. Plate movements 5. Rotation of the earth 6. Revolution of the earth Which of the
-C01Q13 | 2013 | cmuyfcjjw00cx143csct22ujx | Variations in the length of daytime and night time from season to season are due to
-C01Q14 | 2013 | cmuyfcjly00cz143ctp6ak9pd | On the planet earth, most of the freshwater exists as ice caps and glaciers. Out of the remaining freshwater, the largest proportion
-C01Q15 | 2012 | cmuyfciok00c7143cy35aqwks | Consider the following factors: 1. Rotation of the Earth 2. Air pressure and wind 3. Density of ocean water 4. Revolution of the Earth Which of the above factors influence the ocea
-C01Q16 | 2012 | cmuyfci5p00br143chce8r83r | A person stood alone in a desert on a dark night and wanted to reach his village which was situated 5km east of the point where he was standing. He had no instruments to find the d
-C01Q17 | 2012 | cmuyfcnya00g1143cimz25i5o | A particular State in India has the following characteristics: 1. It is located on the same latitude which passes through northern Rajasthan. 2. It has over 80% of its area under f
-C01Q18 | 2011 | cmuyfchgk00b7143czkajl58o | What is the difference between asteroids and comets? 1. Asteroids are small rocky planetoids, while comets are formed of frozen gases held together by rocky and metallic material. 
+C01Q05 | 2022 | cmuyfchc500b3143c9lqreklv | In the northern hemisphere, the longest day of the year normally occurs in the:
+C01Q06 | 2021 | cmuyfchr500bf143cfpanjm25 | With reference to the water on the planet Earth, consider the following statements: 1. The amount of water in the rivers and lakes is more than the amount of groundwater. 2. The am
+C01Q07 | 2019 | cmv0ns5sj0007k3ha5q34oc4g | On 21st June, the Sun
+C01Q08 | 2018 | cmuyfclwy00el143c0scav2ot | Among the following cities, which one lies on a longitude closest to that of Delhi?
+C01Q09 | 2015 | cmuyfcift00c1143cpwl5fonk | Tides occur in the oceans and seas due to which among the following? 1. Gravitational force of the Sun 2. Gravitational force of the Moon 3. Centrifugal force of the Earth Select t
+C01Q10 | 2015 | cmuyfcj9b00cp143ccbqoq53e | In the South Atlantic and South-Eastern Pacific regions in tropical latitudes, cyclone does not originate. What is the reason?
+C01Q11 | 2015 | cmuyfcjfs00ct143cgtu277sn | Consider the following statements: 1. The winds which blow between 30 N and 60 S latitudes throughout the year are known as westerlies. 2. The moist air masses that cause winter ra
+C01Q12 | 2015 | cmuyfcjhv00cv143cjhth70tj | 'Each day is more or less the same, the morning is clear and bright with a sea breeze; as the Sun climbs high in the sky, heat mounts up, dark clouds form, then rain comes with thu
+C01Q13 | 2013 | cmuyfchz700bn143ctq5isfov | Consider the following: 1. Electromagnetic radiation 2. Geothermal energy 3. Gravitational force 4. Plate movements 5. Rotation of the earth 6. Revolution of the earth Which of the
+C01Q14 | 2013 | cmuyfcjjw00cx143csct22ujx | Variations in the length of daytime and night time from season to season are due to
+C01Q15 | 2013 | cmuyfcjly00cz143ctp6ak9pd | On the planet earth, most of the freshwater exists as ice caps and glaciers. Out of the remaining freshwater, the largest proportion
+C01Q16 | 2012 | cmuyfciok00c7143cy35aqwks | Consider the following factors: 1. Rotation of the Earth 2. Air pressure and wind 3. Density of ocean water 4. Revolution of the Earth Which of the above factors influence the ocea
+C01Q17 | 2012 | cmuyfci5p00br143chce8r83r | A person stood alone in a desert on a dark night and wanted to reach his village which was situated 5km east of the point where he was standing. He had no instruments to find the d
+C01Q18 | 2012 | cmuyfcnya00g1143cimz25i5o | A particular State in India has the following characteristics: 1. It is located on the same latitude which passes through northern Rajasthan. 2. It has over 80% of its area under f
+C01Q19 | 2011 | cmuyfchgk00b7143czkajl58o | What is the difference between asteroids and comets? 1. Asteroids are small rocky planetoids, while comets are formed of frozen gases held together by rocky and metallic material. 
 
 === Ch. 02: Geomorphology (16 Qs) ===
 C02Q01 | 2026 | cmuzo41bm001pclxrennvrteu | Tungurahua Volcano, which was declared a Global Geopark by UNESCO in 2025, is situated in which one among the following countries ?
@@ -36,7 +37,7 @@ C02Q14 | 2013 | cmuyfcjsi00d3143clmm55bo6 | The annual range of temperature the 
 C02Q15 | 2012 | cmuyfcnwc00fz143cpi6l2c2z | When you travel in Himalayas, you will see the following: 1. Deep gorges 2. U-turn river courses 3. Parallel mountain ranges 4. Steep gradients causing land-sliding Which of the ab
 C02Q16 | 2011 | cmuyfck9700db143cfi018jy3 | The 2004 Tsunami made people realize that mangroves can serve as a reliable safety hedge against coastal calamities. How do mangroves function as a safety hedge?
 
-=== Ch. 03: Climatology (32 Qs) ===
+=== Ch. 03: Climatology (33 Qs) ===
 C03Q01 | 2026 | cmuzo41fx001tclxrt2au3ii5 | With reference to the climate of Andaman and Nicobar Islands, which of the following statements is/are correct ? 1. The climate can be defined as a humid, tropical coastal climate.
 C03Q02 | 2025 | cmuygemav001f11cbzh2zzpeu | Consider the following statements : Statement I : The amount of dust particles in the atmosphere is more in subtropical and temperate areas than in equatorial and polar regions. St
 C03Q03 | 2025 | cmuygemd2001h11cbkb7hayib | Consider the following statements : Statement I : In January, in the Northern Hemisphere, the isotherms bend equatorward while crossing the landmasses, and poleward while crossing 
@@ -69,6 +70,7 @@ C03Q29 | 2012 | cmuyfckq800dn143cp2p4u9j5 | Normally, the temperature decreases 
 C03Q30 | 2012 | cmuyfcksa00dp143cecgd6j6w | Which one of the following is the characteristic climate of the Tropical Savannah Region?
 C03Q31 | 2012 | cmuyfcnu900fx143cznef7ygc | Consider the following statements: 1. The duration of the monsoon decreases from southern India to northern India. 2. The amount of annual rainfall in the northern plains of India 
 C03Q32 | 2011 | cmuyfckda00dd143c4s5qw8q7 | The jet aircrafts fly very easily and smoothly in the lower stratosphere. What could be the appropriate explanation? 1. There are no clouds or water-vapour in the lower stratospher
+C03Q33 | 2011 | cmuyfckm400dj143c8zayntol | Westerlies in southern hemisphere are stronger and persistent than in northern hemisphere. Why? 1. Southern hemisphere has less landmass as compared to northern hemisphere. 2. Cori
 
 === Ch. 04: Oceanography (12 Qs) ===
 C04Q01 | 2024 | cmuyg4u6p004x5c2g5gd8dfx3 | Consider the following statements : 1. The Red Sea receives very little precipitation in any form. 2. No water enters the Red Sea from rivers. Which of the statements given above i
@@ -84,7 +86,7 @@ C04Q10 | 2014 | cmuyfcikm00c3143c97btjg07 | Which of the following have coral re
 C04Q11 | 2011 | cmuyfckfk00df143c712519dv | What could be the main reason/reasons of the formation of African and Eurasian desert belt? 1. It is located in the sub-tropical high- pressure cells. 2. It is under the influence 
 C04Q12 | 2011 | cmuyfckk200dh143cjysqguvv | La Nina is suspected to have caused recent floods in Australia. How is La Nina different from El Nino? 1. La Nina is characterised by unusually cold ocean temperature in equatorial
 
-=== Ch. 05: Agriculture & Resources (18 Qs) ===
+=== Ch. 05: Agriculture & Resources (19 Qs) ===
 C05Q01 | 2023 | cmuyfcoba00gb143ceyf6xuq0 | Consider the following statements: Statement-I: India, despite having Uranium deposits, depends on coal for most of its electricity production. Statement-II: Uranium, enriched to t
 C05Q02 | 2023 | cmuyfcofd00gf143crvubf229 | Ilmenite and rutile, abundantly available in certain coastal tracts of India, are rich sources of which one of the following?
 C05Q03 | 2023 | cmuyfcohh00gh143c40554t8c | About three-fourths of world's cobalt, a metal required for the manufacture of batteries for electric motor vehicles, is produced by
@@ -96,15 +98,16 @@ C05Q08 | 2019 | cmuyfcp3q00gx143cc5p5p14q | With reference to the management of 
 C05Q09 | 2018 | cmuyfcp5x00gz143cied845uq | Consider the following statements: 1. In India, State Governments do not have the power to auction non-coal mines. 2. Andhra Pradesh and Jharkhand do not have gold mines. 3. Rajast
 C05Q10 | 2015 | cmuyfcp8600h1143c8sjmf4bx | In which of the following activities are Indian Remote Sensing (IRS) satellites used? 1. Assessment of crop productivity 2. Locating groundwater resources 3. Mineral exploration 4.
 C05Q11 | 2014 | cmuyfcqti00i9143ca2eg35pt | What is the correct sequence of occurrence of the following cities in South-East Asia as one proceeds from south to north? 1. Bangkok 2. Hanoi 3. Jakarta 4. Singapore Select the co
-C05Q12 | 2014 | cmv0pd48g000n62hh7976nbfq | With reference to two non-conventional energy sources called 'coalbed methane' and 'shale gas', consider the following statements: 1. Coalbed methane is the pure methane gas extrac
-C05Q13 | 2013 | cmuyfcpp900hf143cycwxbfl0 | Consider the following statements: 1. Natural gas occurs in the Gondwana beds. 2. Mica occurs in abundance in Kodarma. 3. Dharwars are famous for petroleum. Which of the statements
-C05Q14 | 2012 | cmuyfci1800bp143ckucg4pju | Which one of the following sets of elements was primarily responsible for the origin of life on the Earth?
-C05Q15 | 2012 | cmuyfcptp00hh143cvykophgx | Despite having large reserves of coal, why does India import millions of tonnes of 1. It is the policy of India to save its own coal reserves for future and import it from other co
-C05Q16 | 2012 | cmuyfcpvt00hj143co8djwqdb | Which of the following is characteristic of 'mixed farming'?
-C05Q17 | 2011 | cmuyfco2b00g5143c0a6e17mu | A state following characteristics: 1. Its northern part is arid and semi-arid. 2. Its central part produces cotton. 3. Cultivation of cash crops is predominant over food crops. Whi
-C05Q18 | 2011 | cmuyfco9700g9143ckll23ngp | Among the following States, which one has the most suitable climatic conditions for the cultivation of a large variety of orchids with minimum cost of production, and can develop a
+C05Q12 | 2014 | cmuyfcpa700h3143c4151uekp | Consider the following pairs: Well-known for the Region production of Areca nut 1. Kinnaur Mango 2. Mewat 3. Coromandel Soya bean Which of the above pairs is/are correctly matched?
+C05Q13 | 2014 | cmv0pd48g000n62hh7976nbfq | With reference to two non-conventional energy sources called 'coalbed methane' and 'shale gas', consider the following statements: 1. Coalbed methane is the pure methane gas extrac
+C05Q14 | 2013 | cmuyfcpp900hf143cycwxbfl0 | Consider the following statements: 1. Natural gas occurs in the Gondwana beds. 2. Mica occurs in abundance in Kodarma. 3. Dharwars are famous for petroleum. Which of the statements
+C05Q15 | 2012 | cmuyfci1800bp143ckucg4pju | Which one of the following sets of elements was primarily responsible for the origin of life on the Earth?
+C05Q16 | 2012 | cmuyfcptp00hh143cvykophgx | Despite having large reserves of coal, why does India import millions of tonnes of 1. It is the policy of India to save its own coal reserves for future and import it from other co
+C05Q17 | 2012 | cmuyfcpvt00hj143co8djwqdb | Which of the following is characteristic of 'mixed farming'?
+C05Q18 | 2011 | cmuyfco2b00g5143c0a6e17mu | A state following characteristics: 1. Its northern part is arid and semi-arid. 2. Its central part produces cotton. 3. Cultivation of cash crops is predominant over food crops. Whi
+C05Q19 | 2011 | cmuyfco9700g9143ckll23ngp | Among the following States, which one has the most suitable climatic conditions for the cultivation of a large variety of orchids with minimum cost of production, and can develop a
 
-=== Ch. 06: Indian Physiography & Drainage (32 Qs) ===
+=== Ch. 06: Indian Physiography & Drainage (36 Qs) ===
 C06Q01 | 2026 | cmuzo3yhv000lclxrn4879fto | Consider the following assertion : In the Pleistocene period either the Yamuna once flowed into the Indus, or the Sutlej flowed into the Yamuna and one major tributary of either ha
 C06Q02 | 2026 | cmuzo40jm001dclxrvxnyraom | Identify the river of the Indian sub-continent on the basis of the following information : 1. It has an antecedent drainage system. 2. It flows through three countries. 3. It origi
 C06Q03 | 2026 | cmuzo40rf001fclxrlt9izxcv | Which of the following with reference to Indian States is/are not correct ? 1. Uttar Pradesh shares its boundary with the highest number of other Indian States. 2. Rajasthan shares
@@ -124,19 +127,23 @@ C06Q16 | 2021 | cmuyfcl6p00e1143cknx5z5a7 | With reference to the Indus River sy
 C06Q17 | 2021 | cmuyfcldd00e5143cvsr240nq | Consider the following rivers: 1. Brahmani 2. Nagawali 3. Subarnarekha 4. Vamsadhara Which of the above rise from the Eastern Ghats?
 C06Q18 | 2019 | cmuyfcljg00eb143c8roh5gie | Consider the following pairs: River Famous Place 1. Pandharpur Chandrabhaga 2. Tiruchirappalli Cauvery 3. Hampi Malaprabha Which of the pairs given above are correctly matched?
 C06Q19 | 2018 | cmuyfcls600eh143c6e7a13by | Which one of the following is an artificial lake?
-C06Q20 | 2017 | cmuyfcm1c00ep143c6idwnp0l | Consider the following statements: 1. In India, the Himalayas are spread over five states only. 2. Western Ghats are spread over five states only. 3. Pulicat Lake is spread over tw
-C06Q21 | 2017 | cmuyfcm8600et143cj2sjgyv8 | With reference to river Teesta, consider the following statements: 1. The source of river Teesta is the same as that of Brahmaputra but it flows through Sikkim. 2. River Rangeet or
-C06Q22 | 2016 | cmuyfcmca00ex143ciyz83t11 | In which of the following regions of India are shale gas resources found? 1. Cambay Basin 2. Cauvery Basin 3. Krishna-Godavari Basin Select the correct answer using the code given 
-C06Q23 | 2016 | cmuyfcmg200f1143cefj8vs5x | Recently, linking of which of the following rivers was undertaken?
-C06Q24 | 2016 | cmuyfcmi000f3143crymmdyc6 | Which of the following is/are tributary/ tributaries of Brahmaputra? 1. Dibang 2. Kameng 3. Lohit Select the correct answer using the code given below.
-C06Q25 | 2015 | cmuyfcmoh00f7143cn25uhzie | Consider the following rivers: Vamsadhara 1. 2. Indravati 3. Pranahita 4. Pennar Which of the above are tributaries of Godavari?
-C06Q26 | 2015 | cmuyfcmum00fd143c64znvfvq | Consider the following pairs: Location Place of Pilgrimage Nallamala Hills 1. Srisailam 2. Omakareshwar Satmala Hills Mahadeo Hills 3. Pushkar Which of the above pairs is/are corre
-C06Q27 | 2014 | cmuyfcn1300fh143cjp40njfs | Consider the following pairs: Hills Region Coromandel Coast 1. Cardamom Hills Konkan Coast 2. Kaimur Hills Central India 3. Mahadeo Hills North-East India 4. Mikir Hills Which of t
-C06Q28 | 2014 | cmuyfcn3400fj143c92xe3sfy | Which one of the following pairs of islands is separated from each other by the 'Ten Degree Channel'?
-C06Q29 | 2014 | cmuyfcn5500fl143c0lwtrzns | If you travel through the Himalayas, you are likely to see which of the following plants naturally growing there? 1. Oak 2. Rhododendron 3. Sandalwood Select the correct answer usi
-C06Q30 | 2013 | cmuyfcnb200fr143cy6nc71n4 | The Narmada river flows to the west, while most other large peninsular rivers flow to the east. Why? 1. It occupies a linear rift valley. 2. It flows between the Vindhyas and the S
-C06Q31 | 2011 | cmuyfco0700g3143cg9m2shik | The Brahmaputra, Irrawady and Mekong rivers originate in Tibet and flow through narrow and parallel mountain ranges in their upper reaches. Of these rivers, Brahmaputra makes a "U"
-C06Q32 | 2011 | cmuyfco4f00g7143cv2t1nw0b | Two important rivers- one with its source in Jharkhand (and known by a different name in Odisha), and another, with its source in Odisha-merge at a place only a short distance from
+C06Q20 | 2017 | cmuyfcqir00i1143cw25gbws5 | Which of the following is geographically closest to Great Nicobar?
+C06Q21 | 2017 | cmuyfcm1c00ep143c6idwnp0l | Consider the following statements: 1. In India, the Himalayas are spread over five states only. 2. Western Ghats are spread over five states only. 3. Pulicat Lake is spread over tw
+C06Q22 | 2017 | cmuyfcm3n00er143cx08iq7mp | If you travel by road from Kohima to Kottayam, what is the minimum number of States within India through which you can travel, including the origin and the destination?
+C06Q23 | 2017 | cmuyfcm8600et143cj2sjgyv8 | With reference to river Teesta, consider the following statements: 1. The source of river Teesta is the same as that of Brahmaputra but it flows through Sikkim. 2. River Rangeet or
+C06Q24 | 2016 | cmuyfcmca00ex143ciyz83t11 | In which of the following regions of India are shale gas resources found? 1. Cambay Basin 2. Cauvery Basin 3. Krishna-Godavari Basin Select the correct answer using the code given 
+C06Q25 | 2016 | cmuyfcmg200f1143cefj8vs5x | Recently, linking of which of the following rivers was undertaken?
+C06Q26 | 2016 | cmuyfcmi000f3143crymmdyc6 | Which of the following is/are tributary/ tributaries of Brahmaputra? 1. Dibang 2. Kameng 3. Lohit Select the correct answer using the code given below.
+C06Q27 | 2015 | cmuyfcmoh00f7143cn25uhzie | Consider the following rivers: Vamsadhara 1. 2. Indravati 3. Pranahita 4. Pennar Which of the above are tributaries of Godavari?
+C06Q28 | 2015 | cmuyfcmsn00fb143c5y9vguey | Which one of the following pairs of States of India indicates the easternmost and westernmost State
+C06Q29 | 2015 | cmuyfcmum00fd143c64znvfvq | Consider the following pairs: Location Place of Pilgrimage Nallamala Hills 1. Srisailam 2. Omakareshwar Satmala Hills Mahadeo Hills 3. Pushkar Which of the above pairs is/are corre
+C06Q30 | 2014 | cmuyfcpcb00h5143c07xd1rkr | Consider the following towns of India: 1. Bhadrachalam 2. Chanderi 3. Kancheepuram 4. Karnal Which of the above are famous for the production of traditional sarees/fabric?
+C06Q31 | 2014 | cmuyfcn1300fh143cjp40njfs | Consider the following pairs: Hills Region Coromandel Coast 1. Cardamom Hills Konkan Coast 2. Kaimur Hills Central India 3. Mahadeo Hills North-East India 4. Mikir Hills Which of t
+C06Q32 | 2014 | cmuyfcn3400fj143c92xe3sfy | Which one of the following pairs of islands is separated from each other by the 'Ten Degree Channel'?
+C06Q33 | 2014 | cmuyfcn5500fl143c0lwtrzns | If you travel through the Himalayas, you are likely to see which of the following plants naturally growing there? 1. Oak 2. Rhododendron 3. Sandalwood Select the correct answer usi
+C06Q34 | 2013 | cmuyfcnb200fr143cy6nc71n4 | The Narmada river flows to the west, while most other large peninsular rivers flow to the east. Why? 1. It occupies a linear rift valley. 2. It flows between the Vindhyas and the S
+C06Q35 | 2011 | cmuyfco0700g3143cg9m2shik | The Brahmaputra, Irrawady and Mekong rivers originate in Tibet and flow through narrow and parallel mountain ranges in their upper reaches. Of these rivers, Brahmaputra makes a "U"
+C06Q36 | 2011 | cmuyfco4f00g7143cv2t1nw0b | Two important rivers- one with its source in Jharkhand (and known by a different name in Odisha), and another, with its source in Odisha-merge at a place only a short distance from
 
 === Ch. 07: World Geography & Places (40 Qs) ===
 C07Q01 | 2026 | cmuzo419g001nclxripgrjkkb | Ships from which of the following countries have to cross the Strait of Hormuz to reach out to the Indian Ocean ? 1. Bahrain 2. Syria 3. Qatar 4. Egypt Select the answer using the 
@@ -180,14 +187,15 @@ C07Q38 | 2013 | cmuyfcjo200d1143czcefike8 | Which of the following leaf modifica
 C07Q39 | 2011 | cmuyfciqj00c9143c2k9u05we | Between India and East Asia, the navigation- time and distance can be greatly reduced by which of the following? 1. Deepening the Malacca straits between Malaysia and Indonesia. 2.
 C07Q40 | 2011 | cmuyfci7o00bt143cv72t5815 | Through which one of the following groups of countries does the Equator pass?
 
-=== Ch. 08: Soils & Natural Vegetation (7 Qs) ===
-C08Q01 | 2023 | cmuyfckw300dt143cwi3o9yh2 | Which one of the following is the best example of repeated falls in sea level, giving rise to present-day extensive marshland?
-C08Q02 | 2021 | cmuyfcj1b00ch143cnt8fe8qz | 'Leaf litter decomposes faster than in any other biome and as a result the soil surface is often almost bare. Apart from trees, the vegetation is largely composed of plant forms th
-C08Q03 | 2015 | cmuyfcmmh00f5143c78f9hgsp | In India, in which one of the following types of forests is teak a dominant tree species?
-C08Q04 | 2015 | cmuyfcmqm00f9143c418oljnd | Consider the following States: 1. Arunachal Pradesh 2. Himachal Pradesh 3. Mizoram In which of the above States do "Tropical Wet Evergreen Forests' occur?
-C08Q05 | 2014 | cmv0pd4b4000p62hhy05ymo99 | In India, the problem of soil erosion is associated with which of the following? 1. Terrace cultivation 2. Deforestation 3. Tropical climate Select the correct answer using the cod
-C08Q06 | 2013 | cmuyfck0d00d5143cyb6o3cib | Which of the following is/are unique characteristic/characteristics of equatorial forests? 1. Presence of tall, closely set trees with crowns forming a continuous canopy. 2. Coexis
-C08Q07 | 2013 | cmuyfcnpo00fv143cl7v0esph | Which of the following statements regarding laterite soils of India are correct? 1. They are generally red in colour. 2. They are rich in nitrogen and potash. 3. They are well-deve
+=== Ch. 08: Soils & Natural Vegetation (8 Qs) ===
+C08Q01 | 2023 | cmuyfcism00cb143cazdl6sst | Consider the following trees: 1. Jackfruit (Artocarpus heterophyllus) 2. Mahus (Madhuca indica) 3. Teak (Tectona grandis) How many of the above are deciduous trees?
+C08Q02 | 2023 | cmuyfckw300dt143cwi3o9yh2 | Which one of the following is the best example of repeated falls in sea level, giving rise to present-day extensive marshland?
+C08Q03 | 2021 | cmuyfcj1b00ch143cnt8fe8qz | 'Leaf litter decomposes faster than in any other biome and as a result the soil surface is often almost bare. Apart from trees, the vegetation is largely composed of plant forms th
+C08Q04 | 2015 | cmuyfcmmh00f5143c78f9hgsp | In India, in which one of the following types of forests is teak a dominant tree species?
+C08Q05 | 2015 | cmuyfcmqm00f9143c418oljnd | Consider the following States: 1. Arunachal Pradesh 2. Himachal Pradesh 3. Mizoram In which of the above States do "Tropical Wet Evergreen Forests' occur?
+C08Q06 | 2014 | cmv0pd4b4000p62hhy05ymo99 | In India, the problem of soil erosion is associated with which of the following? 1. Terrace cultivation 2. Deforestation 3. Tropical climate Select the correct answer using the cod
+C08Q07 | 2013 | cmuyfck0d00d5143cyb6o3cib | Which of the following is/are unique characteristic/characteristics of equatorial forests? 1. Presence of tall, closely set trees with crowns forming a continuous canopy. 2. Coexis
+C08Q08 | 2013 | cmuyfcnpo00fv143cl7v0esph | Which of the following statements regarding laterite soils of India are correct? 1. They are generally red in colour. 2. They are rich in nitrogen and potash. 3. They are well-deve
 
 === Ch. 09: Industry, Transport & Trade (4 Qs) ===
 C09Q01 | 2026 | cmuzo440g003dclxr2aeuotre | Consider the following statements about river bridges connecting India with neighbouring countries : 1. 'Maitri Setu', built over Feni river, connects Ramgarh in India with Sabroom
@@ -198,13 +206,3 @@ C09Q04 | 2013 | cmuyfcimm00c5143cehdye45m | The most important fishing grounds o
 === Ch. 10: Population & Human Geography (2 Qs) ===
 C10Q01 | 2014 | cmuyfcn9600fp143czbqsem8u | With reference to 'Changpa' community of India, consider the following statements: 1. They live mainly in the State of Uttarakhand 2. They rear the Pashmina goats that yield a fine
 C10Q02 | 2013 | cmuyfcnnj00ft143cssrsdrf1 | Consider the following pairs: Tribe State 1. Limboo (Limbu) Sikkim 2. Karbi Himachal Pradesh Odisha 3. Dongaria Tamil Nadu 4. Bonda Which of the above pairs are correctly matched?
-
-=== Ch. 11: Miscellaneous Geography (8 Qs) ===
-C11Q01 | 2023 | cmuyfcism00cb143cazdl6sst | Consider the following trees: 1. Jackfruit (Artocarpus heterophyllus) 2. Mahus (Madhuca indica) 3. Teak (Tectona grandis) How many of the above are deciduous trees?
-C11Q02 | 2022 | cmuyfchc500b3143c9lqreklv | In the northern hemisphere, the longest day of the year normally occurs in the:
-C11Q03 | 2017 | cmuyfcqir00i1143cw25gbws5 | Which of the following is geographically closest to Great Nicobar?
-C11Q04 | 2017 | cmuyfcm3n00er143cx08iq7mp | If you travel by road from Kohima to Kottayam, what is the minimum number of States within India through which you can travel, including the origin and the destination?
-C11Q05 | 2015 | cmuyfcmsn00fb143c5y9vguey | Which one of the following pairs of States of India indicates the easternmost and westernmost State
-C11Q06 | 2014 | cmuyfcpa700h3143c4151uekp | Consider the following pairs: Well-known for the Region production of Areca nut 1. Kinnaur Mango 2. Mewat 3. Coromandel Soya bean Which of the above pairs is/are correctly matched?
-C11Q07 | 2014 | cmuyfcpcb00h5143c07xd1rkr | Consider the following towns of India: 1. Bhadrachalam 2. Chanderi 3. Kancheepuram 4. Karnal Which of the above are famous for the production of traditional sarees/fabric?
-C11Q08 | 2011 | cmuyfckm400dj143c8zayntol | Westerlies in southern hemisphere are stronger and persistent than in northern hemisphere. Why? 1. Southern hemisphere has less landmass as compared to northern hemisphere. 2. Cori

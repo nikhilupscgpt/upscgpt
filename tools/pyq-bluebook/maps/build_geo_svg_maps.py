@@ -662,6 +662,60 @@ MAP_SPECS = [
             {"coords": [(-85.0, 0.0), (145.0, 0.0)], "dashed": True, "label": "Equator (0°)", "label_pos": (-20.0, -3.5)},
         ],
     },
+    {
+        "id": "cmuyfcqir00i1143cw25gbws5",
+        "title": "Great Nicobar Closest to Sumatra (Indonesia)",
+        "scope": "world",
+        "bbox": (78.0, -9.0, 118.0, 12.0),
+        "highlight": ["India", "Indonesia"],
+        "lines": [
+            {"coords": [(93.8, 7.0), (95.3, 5.5)], "label": "~150 km", "label_pos": (96.2, 6.8), "anchor": "start", "width": 1.4},
+        ],
+        "points": [
+            {"lon": 93.8, "lat": 7.0, "label": "Great Nicobar", "kind": "star", "dx": -4, "dy": -3, "anchor": "end"},
+            {"lon": 99.0, "lat": 2.0, "label": "Sumatra", "dx": 4, "dy": 2},
+            {"lon": 80.7, "lat": 7.8, "label": "Sri Lanka", "dx": 4, "dy": -2},
+            {"lon": 114.0, "lat": 0.5, "label": "Borneo", "dx": 0, "dy": -4, "anchor": "middle"},
+            {"lon": 110.0, "lat": -7.3, "label": "Java", "dx": 0, "dy": -4, "anchor": "middle"},
+        ],
+    },
+    {
+        "id": "cmuyfcm3n00er143cx08iq7mp",
+        "title": "Shortest 7-State Road Route: Kohima → Kottayam",
+        "scope": "india",
+        "bbox": (72.0, 8.0, 96.5, 29.0),
+        "highlight": ["Nagaland", "Assam", "West Bengal", "Odisha", "Andhra Pradesh", "Tamil Nadu", "Kerala"],
+        "lines": [
+            {"coords": [(94.1, 25.7), (91.7, 26.1), (88.4, 26.7), (87.3, 22.3), (85.8, 20.3), (80.6, 16.5), (79.1, 12.9), (76.5, 9.6)], "label": "7 States", "label_pos": (84.0, 19.5), "width": 1.5},
+        ],
+        "points": [
+            {"lon": 94.1, "lat": 25.67, "label": "1. Kohima (Nagaland)", "kind": "star", "dx": -4, "dy": -3, "anchor": "end"},
+            {"lon": 76.52, "lat": 9.59, "label": "7. Kottayam (Kerala)", "kind": "star", "dx": 4, "dy": 2},
+        ],
+    },
+    {
+        "id": "cmuyfcmsn00fb143c5y9vguey",
+        "title": "Easternmost (Arunachal Pradesh) & Westernmost (Gujarat) States",
+        "scope": "india",
+        "bbox": (67.0, 18.0, 98.0, 31.5),
+        "highlight": ["Arunachal Pradesh", "Gujarat"],
+        "points": [
+            {"lon": 68.5, "lat": 23.7, "label": "Guhar Moti (Gujarat, 68°7'E)", "kind": "star", "dx": 4, "dy": 2},
+            {"lon": 97.0, "lat": 28.2, "label": "Kibithu (Arunachal, 97°25'E)", "kind": "star", "dx": -4, "dy": 8, "anchor": "end"},
+        ],
+    },
+    {
+        "id": "cmuyfcpcb00h5143c07xd1rkr",
+        "title": "Bhadrachalam, Chanderi, Kancheepuram & Karnal",
+        "scope": "india",
+        "bbox": (72.0, 10.5, 86.0, 31.5),
+        "points": [
+            {"lon": 76.99, "lat": 29.69, "label": "Karnal (Haryana)", "dx": 4, "dy": 2},
+            {"lon": 78.14, "lat": 24.71, "label": "Chanderi (MP · Silk/Saree)", "dx": 4, "dy": 2},
+            {"lon": 80.89, "lat": 17.67, "label": "Bhadrachalam (Telangana)", "dx": 4, "dy": 2},
+            {"lon": 79.70, "lat": 12.83, "label": "Kancheepuram (TN · Silk/Saree)", "dx": 4, "dy": 2},
+        ],
+    },
 ]
 
 

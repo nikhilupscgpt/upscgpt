@@ -77,7 +77,6 @@ const SUBJECT_CHAPTERS = {
     'Soils & Natural Vegetation',
     'Industry, Transport & Trade',
     'Population & Human Geography',
-    'Miscellaneous Geography',
   ],
 };
 
