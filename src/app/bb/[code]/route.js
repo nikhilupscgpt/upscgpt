@@ -88,6 +88,16 @@ const SUBJECT_CHAPTERS = {
     'Agricultural Credit & Schemes',
     'Agricultural Marketing & Trade',
   ],
+  'Modern History': [
+    'Advent of Europeans & British Expansion',
+    'Revolt of 1857, Tribal & Peasant Movements',
+    'Socio-Religious Reform Movements',
+    'Early Nationalism & Congress (1885-1919)',
+    'Gandhian Era & Mass Movements (1915-1947)',
+    'Constitutional & Administrative Developments',
+    'Personalities, Press & Culture',
+    'Miscellaneous',
+  ],
 };
 
 async function resolveTopicForChapter(subject, chapterIndex1Based) {

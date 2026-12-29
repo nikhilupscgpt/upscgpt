@@ -1,0 +1,342 @@
+{
+  "cmuzof4aa000r14k58helx7cs": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Major Dhyan Chand Khel Ratna Award",
+          "shortNote": "India's highest sporting honour, renamed from the Rajiv Gandhi Khel Ratna Award in August 2021, awarded for the most spectacular and outstanding performance by a sportsperson over the preceding four years."
+        },
+        {
+          "term": "Arjuna Award",
+          "shortNote": "Instituted in 1961 to recognize consistent outstanding performance over four years along with leadership, sportsmanship, and discipline; it is not a lifetime achievement award."
+        },
+        {
+          "term": "Rashtriya Khel Protsahan Puraskar",
+          "shortNote": "Instituted in 2009 to honour corporate entities (public and private), Sports Control Boards, and NGOs for promoting and developing sports, rather than individual retired athletes."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "The Major Dhyan Chand Khel Ratna Award is conferred for the most spectacular and outstanding performance in sports by a sportsperson over a period of the previous four years."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "The Arjuna Award recognizes consistent good performance over the previous four years alongside leadership and sportsmanship. Lifetime contribution to sports is honoured separately through the Dhyan Chand Award for Lifetime Achievement in Sports and Games."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Instituted in 1985, the Dronacharya Award honours eminent coaches who have successfully trained sportspersons or teams to achieve outstanding results in international competitions."
+        },
+        {
+          "statementNo": 4,
+          "verdict": "Incorrect",
+          "explanation": "The Rashtriya Khel Protsahan Puraskar recognizes corporate entities, sports control boards, and NGOs for their role in sports promotion and development, not retired sportspersons."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "National Sports Awards Framework",
+          "bullets": [
+            "Administered annually by the Ministry of Youth Affairs and Sports; Major Dhyan Chand Khel Ratna (1991-92) and Arjuna Award (1961) both evaluate a four-year performance window.",
+            "Dhyan Chand Award for Lifetime Achievement (instituted in 2002) honours sportspersons who have contributed to sports through performance and continued promotion after retirement.",
+            "Maulana Abul Kalam Azad (MAKA) Trophy is awarded to the overall top-performing university in inter-university tournaments."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0ncqbv000burf2pajuffy3": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Laureus World Sports Awards",
+          "shortNote": "Annual international awards established in 1999 by the Laureus Sport for Good Foundation (first presented in 2000) to honour outstanding individuals and teams across global sports."
+        },
+        {
+          "term": "Roger Federer",
+          "shortNote": "Swiss tennis player who won the Laureus World Sportsman of the Year award five times (2005-2008, 2018) and Comeback of the Year in 2018, holding the record for the most Laureus awards."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "American golfer Tiger Woods won the inaugural Laureus World Sportsman of the Year award in 2000 (and retained it in 2001)."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "The award has predominantly been won by tennis players (such as Roger Federer, Novak Djokovic, Rafael Nadal, and Serena Williams) and track-and-field athletes, not mostly by Formula One drivers."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Roger Federer received the Laureus World Sportsman of the Year award five times (2005, 2006, 2007, 2008, and 2018) along with Comeback of the Year in 2018, the highest tally compared to other athletes."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Indian Context at Laureus",
+          "bullets": [
+            "Vinesh Phogat became the first Indian athlete to be nominated for a Laureus World Sports Award (2019, Comeback of the Year).",
+            "Sachin Tendulkar won the Laureus Sporting Moment (2000-2020) public-vote award in 2020 for being carried on teammates' shoulders after the 2011 Cricket World Cup win."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuzof4fj000t14k59sqb8pij": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "44th Chess Olympiad (2022)",
+          "shortNote": "Biennial FIDE international team chess tournament hosted by India for the first time at Mamallapuram near Chennai, Tamil Nadu, in July-August 2022."
+        },
+        {
+          "term": "Hamilton-Russell Cup & Vera Menchik Cup",
+          "shortNote": "The two premier Chess Olympiad team trophies: the Hamilton-Russell Cup is awarded to the Open section winner, while the Vera Menchik Cup goes to the Women's section winner."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "The 44th Chess Olympiad in 2022 at Mamallapuram (Chennai) marked the first time India hosted the Chess Olympiad since its inception in 1927."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "The official mascot was named 'Thambi' (meaning 'younger brother' in Tamil), depicted as a chess knight wearing a traditional Tamil veshti and shirt."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "The trophy for the winning team in the Open section is the Hamilton-Russell Cup, donated by Frederick Hamilton-Russell in 1927, not the Vera Menchik Cup."
+        },
+        {
+          "statementNo": 4,
+          "verdict": "Incorrect",
+          "explanation": "The trophy for the winning team in the Women's section is the Vera Menchik Cup (named after the first Women's World Chess Champion), not the Hamilton-Russell Cup."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "44th Chess Olympiad Highlights",
+          "bullets": [
+            "Open Section Winner: Uzbekistan won gold; India B won bronze.",
+            "Women's Section Winner: Ukraine won gold; India A won bronze.",
+            "FIDE also introduced the Chess Olympiad Torch Relay for the first time in 2022, starting from New Delhi."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0ncqjl000furf2gfa5bjnx": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "ICC World Test Championship (2019-2021)",
+          "shortNote": "The inaugural Test cricket league championship organized by the International Cricket Council, culminating in the June 2021 final between New Zealand and India at Southampton."
+        },
+        {
+          "term": "Percentage of Points (PCT)",
+          "shortNote": "The ranking metric adopted by the ICC in November 2020 to rank teams fairly despite COVID-19 series cancellations, based on points earned out of total points contested."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "Following COVID-19 disruptions to scheduled Test series, the ICC revised the qualification system in November 2020 so that finalists were decided by the percentage of points won (PCT) out of total points contested, not by the raw number of matches won."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "In the 2019-2021 cycle, England actually won more Test matches (11 wins) than New Zealand (7 wins), yet New Zealand (70.0% PCT) ranked ahead of England (61.4% PCT) due to a higher percentage of available points earned."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "WTC 2019-2021 Standings & Outcome",
+          "bullets": [
+            "India finished first (72.2% PCT, 12 wins) and New Zealand finished second (70.0% PCT, 7 wins), ahead of Australia (3rd, 69.2%) and England (4th, 61.4%).",
+            "New Zealand defeated India by 8 wickets in the inaugural WTC final at the Rose Bowl, Southampton, in June 2021."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfgkpc0095q1hrdsm90lti": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Songs from Prison",
+          "shortNote": "A 1934 collection of English translations of ancient Indian religious hymns and bhakti lyrics prepared by Mahatma Gandhi during his 1930 imprisonment in Yeravda Jail, edited by John S. Hoyland."
+        },
+        {
+          "term": "Yeravda Jail (1930)",
+          "shortNote": "The Poona prison where Gandhi was lodged during the Civil Disobedience Movement and translated Upanishadic verses and poems by Kabir, Tulsidas, Mirabai, Tukaram, and Nanak."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Bal Gangadhar Tilak authored Gita Rahasya (written in Mandalay prison) as well as Orion and The Arctic Home in the Vedas, not Songs from Prison."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Jawaharlal Nehru wrote Glimpses of World History, An Autobiography, and The Discovery of India during his imprisonments, not Songs from Prison."
+        },
+        {
+          "label": "c",
+          "verdict": "Correct Statement",
+          "explanation": "Mohandas Karamchand Gandhi translated ancient Indian religious lyrics and bhakti poetry into English while imprisoned in Yeravda Central Jail in 1930; these were published in 1934 as Songs from Prison."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Sarojini Naidu was a noted English-language poet (The Golden Threshold, The Bird of Time, The Broken Wing) and nationalist leader, not the translator of Songs from Prison."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Famous Prison Writings of Indian Nationalists",
+          "bullets": [
+            "Mahatma Gandhi: Hind Swaraj (1909, aboard SS Kildonan Castle), The Story of My Experiments with Truth (1925-1929), Songs from Prison (1934).",
+            "Bal Gangadhar Tilak: Gita Rahasya (1915, Mandalay Jail).",
+            "Jawaharlal Nehru: The Discovery of India (1946, Ahmednagar Fort)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuygerna005j11cboom81fdi": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Gukesh Dommaraju",
+          "shortNote": "Indian Grandmaster who became the youngest World Chess Champion in December 2024 (at age 18) by defeating Ding Liren in Singapore, and also won individual and team gold at the 45th Chess Olympiad."
+        },
+        {
+          "term": "Abhimanyu Mishra",
+          "shortNote": "American chess prodigy who became the world's youngest ever Grandmaster in June 2021 at the age of 12 years, 4 months, and 25 days."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "The 45th Chess Olympiad (2024, Budapest) was a team event won by India in both Open and Women's sections, not an individual match against Ian Nepomniachtchi. Gukesh Dommaraju became the youngest World Chess Champion in December 2024 by defeating China's Ding Liren in Singapore."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Abhimanyu Mishra, an American chess player, holds the record as the world's youngest ever Grandmaster, achieving the title in June 2021 at 12 years, 4 months, and 25 days."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Indian Milestones at 45th Chess Olympiad & World Championship (2024)",
+          "bullets": [
+            "At the 45th Chess Olympiad in Budapest (September 2024), India won historic double gold (Open and Women's sections) for the first time.",
+            "In December 2024, Gukesh Dommaraju became the 18th World Chess Champion and the second Indian after Viswanathan Anand to win the title."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyg4tas004r5c2g9jl20b6l": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "The India Way (2020)",
+          "shortNote": "A foreign-policy book by Dr. S. Jaishankar subtitled 'Strategies for an Uncertain World', examining India's diplomatic choices in a multipolar world."
+        },
+        {
+          "term": "Why Bharat Matters (2024)",
+          "shortNote": "A follow-up book by Dr. S. Jaishankar analysing India's global rise, civilizational perspective, and strategic autonomy in a turbulent international order."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Bhupender Yadav is the co-author of The Rise of the BJP, not The India Way or Why Bharat Matters."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Nalin Mehta is a political scientist and author of books such as The New BJP and India on Television, not these two titles."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Shashi Tharoor has authored works such as Pax Indica, An Era of Darkness, and Why I Am a Hindu, not The India Way or Why Bharat Matters."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct Statement",
+          "explanation": "Subrahmanyam Jaishankar, India's Minister of External Affairs, is the author of both The India Way: Strategies for an Uncertain World (2020) and Why Bharat Matters (2024)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Key Themes in Jaishankar's Works",
+          "bullets": [
+            "Strategic Autonomy & Multi-alignment: Engaging major powers simultaneously to advance India's national interests without rigid bloc alliances.",
+            "Historical Lessons: Draws upon Mahabharata statecraft and post-1947 diplomatic episodes to frame contemporary Indian foreign policy."
+          ]
+        }
+      ]
+    }
+  },
+  "cmv0ncqh2000durf2ugif4mkd": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "32nd Summer Olympics (Tokyo 2020)",
+          "shortNote": "Held in Tokyo, Japan in July-August 2021 (delayed by one year due to COVID-19), with the official Games motto 'United by Emotion'."
+        },
+        {
+          "term": "New & Returning Olympic Sports",
+          "shortNote": "Tokyo 2020 debuted four new sports (Sport Climbing, Surfing, Skateboarding, Karate) and reinstated Baseball/Softball after a 13-year absence."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "The official motto for the Tokyo 2020 (32nd Summer) Olympics was 'United by Emotion', whereas 'A New World' was the motto of the 2016 Rio Olympics."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Sport Climbing, Surfing, Skateboarding, and Karate made their Olympic debut at Tokyo 2020, and Baseball/Softball returned to the Olympic programme."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "India at Tokyo 2020 & Recent Olympic Mottos",
+          "bullets": [
+            "India won its highest-ever Olympic medal tally at Tokyo 2020 with 7 medals (1 Gold by Neeraj Chopra in javelin throw, 2 Silver, 4 Bronze).",
+            "In July 2021, the IOC also updated the general Olympic motto to 'Faster, Higher, Stronger - Together' (Citius, Altius, Fortius - Communiter)."
+          ]
+        }
+      ]
+    }
+  }
+}

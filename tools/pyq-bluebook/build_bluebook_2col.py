@@ -33,6 +33,7 @@ DEFAULT_RELATED_MAPS = {
     "Environment": REPO_DIR / "maps" / "env_related_pyqs.json",
     "Geography": REPO_DIR / "maps" / "geo_related_pyqs.json",
     "Agriculture": REPO_DIR / "maps" / "agri_related_pyqs.json",
+    "Modern History": REPO_DIR / "maps" / "modern_related_pyqs.json",
 }
 DEFAULT_SVG_MAPS = {
     "Geography": REPO_DIR / "maps" / "geo_svg_maps.json",
@@ -67,6 +68,16 @@ SUBJECT_TOPIC_GROUPS = {
         ("Elections, Political Parties & National Symbols", ["Elections & Representation", "Elections & Political Parties", "National Symbols & Awards"]),
         ("Miscellaneous Governance & Polity", ["Miscellaneous"]),
         ("International Organisations & Relations", ["International Organisations & Relations", "International Organisations & Groupings", "Country Profiles"]),
+    ],
+    "Modern History": [
+        ("Advent of Europeans & British Expansion", ["Advent of Europeans & British Expansion"]),
+        ("Revolt of 1857, Tribal & Peasant Movements", ["Revolt of 1857, Tribal & Peasant Movements"]),
+        ("Socio-Religious Reform Movements", ["Socio-Religious Reform Movements"]),
+        ("Early Nationalism & Congress (1885-1919)", ["Early Nationalism & Congress (1885-1919)"]),
+        ("Gandhian Era & Mass Movements (1915-1947)", ["Gandhian Era & Mass Movements (1915-1947)"]),
+        ("Constitutional & Administrative Developments", ["Constitutional & Administrative Developments"]),
+        ("Personalities, Press & Culture", ["Personalities, Press & Culture"]),
+        ("Miscellaneous", ["Miscellaneous"]),
     ],
 }
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -1722,6 +1733,22 @@ def build_front_matter(
       <ellipse cx="124" cy="225" rx="10" ry="18" transform="rotate(28 124 225)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
       <path d="M25 328 Q110 298 195 328" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
       <path d="M18 348 Q110 318 202 348" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+    </svg>"""
+    elif slug == "modern":
+        bw_motif_svg = """
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="#e2e2e2" stroke-width="0.8"/>
+      <rect x="44" y="125" width="132" height="190" rx="6" fill="none" stroke="#b8b8b8" stroke-width="1.2"/>
+      <circle cx="110" cy="185" r="30" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <line x1="110" y1="155" x2="110" y2="215" stroke="#b8b8b8" stroke-width="0.9"/>
+      <line x1="80" y1="185" x2="140" y2="185" stroke="#b8b8b8" stroke-width="0.9"/>
+      <line x1="65" y1="240" x2="155" y2="240" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="65" y1="262" x2="155" y2="262" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="65" y1="284" x2="130" y2="284" stroke="#b8b8b8" stroke-width="1.0"/>
     </svg>"""
     else:
         bw_motif_svg = """
