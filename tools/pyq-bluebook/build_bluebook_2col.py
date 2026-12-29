@@ -1085,11 +1085,9 @@ table.stem-tbl th {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 0.5pt solid #777777;
-  border-bottom: 0.5pt solid #777777;
-  background: #f4f4f2;
+  background: #ebebea;
   padding: 2pt 5.5pt;
-  margin: 2pt 0 3.4pt 0;
+  margin: 2.5pt 0 1.5pt 0;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 7.6pt;
 }
@@ -1098,10 +1096,9 @@ table.stem-tbl th {
 
 /* --- Key Terms (before solution, inside column; unboxed so Question stands out) --- */
 .q-terms-box {
-  margin: 1.5pt 0 4.2pt 0;
-  border-bottom: 0.45pt solid #cccccc;
+  margin: 2pt 0 4pt 0;
   background: transparent;
-  padding: 1.5pt 0 3pt 0;
+  padding: 1pt 0 1.5pt 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -1112,9 +1109,7 @@ table.stem-tbl th {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #111111;
-  border-bottom: 0.35pt solid #b8b8b8;
-  padding-bottom: 1.2pt;
-  margin-bottom: 2.4pt;
+  margin-bottom: 2pt;
 }
 .q-term-item {
   font-size: 7.35pt;
@@ -1130,7 +1125,7 @@ table.stem-tbl th {
 }
 
 /* --- Solution Sections --- */
-.sol-sec { margin: 2.9pt 0 3.5pt 0; }
+.sol-sec { margin: 3.4pt 0 3.8pt 0; }
 .sol-lbl {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 6.75pt;
@@ -1138,9 +1133,7 @@ table.stem-tbl th {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #222222;
-  border-bottom: 0.45pt solid #aaaaaa;
-  padding-bottom: 1pt;
-  margin: 0 0 2.4pt 0;
+  margin: 0 0 2pt 0;
   break-after: avoid;
   page-break-after: avoid;
 }
@@ -1148,13 +1141,11 @@ table.stem-tbl th {
 /* Inline Statement Analysis rows */
 .stmt-row {
   font-size: 7.6pt;
-  line-height: 1.33;
-  padding: 1.7pt 0;
-  border-bottom: 0.3pt dotted #cfcfcf;
+  line-height: 1.34;
+  padding: 1.6pt 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }
-.stmt-row:last-child { border-bottom: none; }
 .stmt-head {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 7.15pt;
@@ -1167,18 +1158,15 @@ table.stem-tbl th {
 /* Option Analysis rows */
 .opt-an-row {
   font-size: 7.6pt;
-  line-height: 1.33;
-  padding: 1.7pt 0;
-  border-bottom: 0.3pt dotted #cfcfcf;
+  line-height: 1.34;
+  padding: 1.6pt 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }
-.opt-an-row:last-child { border-bottom: none; }
 .opt-an-row.is-ans {
-  background: #f5f5f3;
-  padding: 2.2pt 3.8pt;
+  background: #f3f3f0;
+  padding: 2pt 3.8pt;
   margin: 1pt -3.8pt;
-  border-left: 1.6pt solid #111111;
 }
 .ob-head {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -1213,9 +1201,8 @@ ul.va-list li {
 
 /* Related PYQs (concept-based cross-reference) */
 .rel-pyq {
-  margin: 1.5pt 0 0 0;
-  padding: 1.6pt 0 0 0;
-  border-top: 0.45pt dotted #888888;
+  margin: 2.5pt 0 0 0;
+  padding: 0;
   font-size: 6.95pt;
   line-height: 1.28;
   color: #262626;
