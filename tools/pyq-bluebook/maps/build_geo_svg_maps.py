@@ -237,8 +237,8 @@ MAP_SPECS = [
         "scope": "india",
         "bbox": (71.5, 11.5, 88.5, 25.5),
         "points": [
-            {"lon": 79.81, "lat": 23.12, "label": "Dhuandhar (Narmada, Jabalpur)", "dx": 4, "dy": -2},
-            {"lon": 85.65, "lat": 23.45, "label": "Hundru (Subarnarekha, Chota Nagpur)", "dx": -4, "dy": -3, "anchor": "end"},
+            {"lon": 79.81, "lat": 23.12, "label": "Dhuandhar (Narmada, Jabalpur)", "dx": -4, "dy": 8, "anchor": "end"},
+            {"lon": 85.65, "lat": 23.45, "label": "Hundru (Subarnarekha, Chota Nagpur)", "dx": -4, "dy": -6, "anchor": "end"},
             {"lon": 74.81, "lat": 14.23, "label": "Gersoppa / Jog (Sharavati, W. Ghats)", "dx": 4, "dy": 2},
         ],
     },
