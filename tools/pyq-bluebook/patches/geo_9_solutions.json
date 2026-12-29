@@ -1,0 +1,394 @@
+{
+  "cmuyfcp5x00gz143cied845uq": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "MMDR Amendment Act, 2015",
+          "shortNote": "Amended the Mines and Minerals (Development and Regulation) Act, 1957 to mandate competitive e-auction for granting mineral concessions of major non-coal minerals by State Governments."
+        },
+        {
+          "term": "Non-Coal Mineral Auctions",
+          "shortNote": "State Governments exercise the statutory power to auction non-coal major minerals like iron ore, limestone, bauxite, and gold within their territories."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "Under the MMDR Amendment Act, 2015, State Governments have the power to grant mining leases and prospecting licence-cum-mining leases for non-coal major minerals through transparent e-auction."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "Both Andhra Pradesh (Ramagiri goldfields in Anantapur and Chigargunta-Bisanatham in Chittoor) and Jharkhand (Lawa and Kundarkocha in East Singhbhum) have known gold deposits and mines."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Rajasthan possesses notable iron ore mines and deposits, particularly in Jaipur (Morija-Banol), Jhunjhunu (Neemla-Raisela), Sikar, Bhilwara, and Udaipur districts."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Mineral Distribution & Governance",
+          "bullets": [
+            "Gold reserves in India: Karnataka (Kolar, Hutti, Uti) accounts for the largest share of primary gold production, followed by deposits in Rajasthan, Bihar, Andhra Pradesh, and Jharkhand.",
+            "Iron ore belt: Major hematite deposits lie in Odisha-Jharkhand, Chhattisgarh-Maharashtra, and Karnataka-Goa, while magnetite deposits are prominent in Karnataka, Andhra Pradesh, and Rajasthan."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcqir00i1143cw25gbws5": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Great Nicobar Island",
+          "shortNote": "The southernmost and largest island of the Nicobar archipelago, housing Indira Point (6 deg 45 min N), the southernmost tip of India."
+        },
+        {
+          "term": "Great Channel (Six Degree Channel)",
+          "shortNote": "The strategic maritime strait separating Great Nicobar Island from Sumatra (Indonesia) by roughly 145 to 160 km."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Correct Statement",
+          "explanation": "Sumatra's northern tip (Aceh province, Indonesia) lies just across the Great Channel, about 150 km south-southeast of Great Nicobar, making it by far the closest."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Borneo lies much farther east across the Malay Peninsula and South China Sea, over 1,500 km from Great Nicobar."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Java is situated southeast of Sumatra across the Sunda Strait, more than 1,600 km away from Great Nicobar."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Sri Lanka lies across the Bay of Bengal to the west-northwest, roughly 1,400 km from Great Nicobar."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Important Channels of Andaman & Nicobar",
+          "bullets": [
+            "Ten Degree Channel: Separates Little Andaman from Car Nicobar.",
+            "Duncan Passage: Separates South Andaman from Little Andaman.",
+            "Coco Channel: Separates North Andaman from Myanmar's Coco Islands."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcm3n00er143cx08iq7mp": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Siliguri Corridor (Chicken's Neck)",
+          "shortNote": "A narrow strip of land in northern West Bengal that serves as the sole land bridge connecting Assam and the rest of Northeast India with mainland India."
+        },
+        {
+          "term": "Minimum State Transit Route",
+          "shortNote": "Counting border-sharing states along the shortest chain from Nagaland to Kerala requires passing through at least seven states."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "It is impossible to reach Kerala from Nagaland in 6 states because Assam is the only exit from Nagaland toward West Bengal, and at least Tamil Nadu or Karnataka must be crossed after Andhra Pradesh."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "The shortest state-count road route passes through 7 states: Nagaland (Kohima), Assam, West Bengal, Odisha, Andhra Pradesh, Tamil Nadu (or Karnataka), and Kerala (Kottayam)."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "8 states would involve an unnecessary detour (for example, routing through Bihar or Jharkhand in addition to West Bengal and Odisha)."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "9 states is longer than the minimum required chain of contiguous states between Nagaland and Kerala."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Key Inter-State Border Facts",
+          "bullets": [
+            "Assam shares borders with all six other Northeastern states as well as West Bengal.",
+            "Andhra Pradesh borders Odisha, Chhattisgarh, Telangana, Karnataka, and Tamil Nadu, but does not touch Kerala directly."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcmca00ex143ciyz83t11": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Shale Gas",
+          "shortNote": "Unconventional natural gas trapped within fine-grained, organic-rich sedimentary shale formations, extracted through horizontal drilling and hydraulic fracturing."
+        },
+        {
+          "term": "Prospective Shale Basins in India",
+          "shortNote": "Six sedimentary basins, including Cambay, Krishna-Godavari, Cauvery, Damodar Valley, Assam-Arakan, and Indo-Gangetic, have been identified for shale oil and gas potential."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "The Cambay Basin in Gujarat has confirmed shale gas reserves; ONGC drilled India's first exploratory shale gas well (Jambusar) in this basin."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "The Cauvery Basin in Tamil Nadu and Puducherry is one of the six sedimentary basins identified by the Ministry of Petroleum and Natural Gas as having shale gas potential."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "The Krishna-Godavari (KG) Basin in Andhra Pradesh is a major hydrocarbon-bearing basin with substantial assessed shale gas resources."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Unconventional Hydrocarbons in India",
+          "bullets": [
+            "Six identified shale gas basins: Cambay, Krishna-Godavari, Cauvery, Damodar Valley (Gondwana), Assam-Arakan, and Indo-Gangetic.",
+            "Other unconventional gases: Coal Bed Methane (CBM) in Gondwana coal seams (Jharkhand, West Bengal, MP) and Gas Hydrates along the eastern offshore margin (KG and Mahanadi basins)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcmg200f1143cefj8vs5x": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Pattiseema Lift Irrigation Project",
+          "shortNote": "A lift irrigation scheme in Andhra Pradesh that diverts surplus Godavari water into the Polavaram Right Main Canal to feed the Krishna river delta."
+        },
+        {
+          "term": "River Interlinking (NPP)",
+          "shortNote": "India's National Perspective Plan (NPP) for Interlinking of Rivers comprises 14 Himalayan and 16 Peninsular river link proposals to transfer water from surplus to deficit basins."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "No linking project between the Cauvery and Tungabhadra rivers was undertaken."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "The Godavari and Krishna rivers were linked through the Pattiseema Lift Irrigation Project in Andhra Pradesh (2015-2016), becoming the first operational river-interlinking project in India."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "The Mahanadi and Son rivers belong to separate proposed river-link components and were not linked."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "No Narmada-Tapti link was undertaken; the proposed link in western India is the Par-Tapi-Narmada project."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Major Peninsular River Link Projects",
+          "bullets": [
+            "Ken-Betwa Link: The first project under the National Perspective Plan for which a central implementation authority (KBLPA) was constituted, transferring surplus Ken water to the Betwa basin in Bundelkhand.",
+            "Godavari-Krishna Link: Achieved at the state level via Pattiseema ahead of the Polavaram multipurpose project."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcmsn00fb143c5y9vguey": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Longitudinal Extent of India",
+          "shortNote": "Mainland India spans nearly 30 degrees of longitude from 68 deg 07 min E in the west to 97 deg 25 min E in the east, creating a roughly two-hour solar time difference."
+        },
+        {
+          "term": "Kibithu and Guhar Moti",
+          "shortNote": "Kibithu (Anjaw district, Arunachal Pradesh) is India's easternmost inhabited point, while Guhar Moti (Kutch district, Gujarat) is the westernmost point."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Neither Assam nor Rajasthan holds the extreme easternmost or westernmost longitudinal limits of India."
+        },
+        {
+          "label": "b",
+          "verdict": "Incorrect Statement",
+          "explanation": "Arunachal Pradesh is the easternmost state, but Rajasthan lies east of Gujarat's Kutch peninsula."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Gujarat is the westernmost state, but Arunachal Pradesh extends farther east than Assam."
+        },
+        {
+          "label": "d",
+          "verdict": "Correct Statement",
+          "explanation": "Arunachal Pradesh (extending to 97 deg 25 min E) is the easternmost state of India, and Gujarat (extending to 68 deg 07 min E) is the westernmost state."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Extreme Geographical Points of India",
+          "bullets": [
+            "Northernmost (administering UT): Indira Col in Ladakh (37 deg 06 min N).",
+            "Southernmost mainland point: Kanyakumari in Tamil Nadu (8 deg 04 min N); southernmost overall point: Indira Point in Great Nicobar (6 deg 45 min N).",
+            "Standard Meridian of India: 82 deg 30 min E passes near Mirzapur (UP) and crosses five states: UP, MP, Chhattisgarh, Odisha, and Andhra Pradesh."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcpa700h3143c4151uekp": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Agro-Climatic Crop Specialization",
+          "shortNote": "India's regional crop distribution is governed by altitude, temperature, and rainfall, separating temperate Himalayan horticulture from tropical plantation and dryland crops."
+        },
+        {
+          "term": "Malwa & Central India Soyabean Belt",
+          "shortNote": "Madhya Pradesh, Maharashtra, and Rajasthan dominate India's soyabean production, rather than the eastern coastal plains."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "Kinnaur is a high-altitude Himalayan district in Himachal Pradesh famous for temperate crops like apples, chilgoza pine nuts, and apricots, whereas areca nut is a tropical plantation crop grown mainly in Karnataka, Kerala, and Assam."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "Mewat (Nuh) in Haryana is a semi-arid region known for bajra, wheat, and mustard, not commercial mango production."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "The Coromandel Coast (Tamil Nadu and southern Andhra Pradesh) is known for paddy, groundnut, and coconut, whereas soyabean is predominantly cultivated in Madhya Pradesh, Maharashtra, and Rajasthan."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Major Crop Hubs in India",
+          "bullets": [
+            "Areca nut: Karnataka is the largest producer, followed by Kerala and Assam.",
+            "Mango: Uttar Pradesh (Malihabad), Andhra Pradesh, Karnataka, Bihar, and Maharashtra (Alphonso in Ratnagiri) are leading producers.",
+            "Soyabean: Madhya Pradesh and Maharashtra together account for over 80 percent of India's output."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfcpcb00h5143c07xd1rkr": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Chanderi Sarees",
+          "shortNote": "Traditional handwoven sarees from Chanderi in Ashoknagar district, Madhya Pradesh, prized for sheer texture, lightweight silk-cotton blends, and zari work."
+        },
+        {
+          "term": "Kancheepuram Silk",
+          "shortNote": "GI-tagged handloom sarees from Kancheepuram, Tamil Nadu, woven from pure mulberry silk thread and silver-gold zari."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Incorrect",
+          "explanation": "Bhadrachalam in Telangana is a major pilgrimage town on the Godavari river (Sri Rama temple) and a paper-manufacturing centre, not famous for traditional sarees or fabric."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Chanderi in Madhya Pradesh is world-renowned for GI-tagged handloom Chanderi sarees woven with silk, cotton, and zari."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Correct",
+          "explanation": "Kancheepuram in Tamil Nadu is famous for traditional Kanjeevaram (Kancheepuram) mulberry silk sarees."
+        },
+        {
+          "statementNo": 4,
+          "verdict": "Incorrect",
+          "explanation": "Karnal in Haryana is known as the Rice Bowl of India and hosts premier agricultural and dairy research institutes (NDRI, IIWBR), not traditional sarees or handloom textiles."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Other Famous GI-Tagged Indian Sarees",
+          "bullets": [
+            "Pochampally Ikat (Telangana), Gadwal and Narayanpet (Telangana), Dharmavaram and Uppada (Andhra Pradesh).",
+            "Banarasi Brocade (Uttar Pradesh), Patan Patola (Gujarat), Paithani (Maharashtra), Baluchari and Jamdani (West Bengal), and Muga Silk (Assam)."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyfckm400dj143c8zayntol": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Westerlies",
+          "shortNote": "Prevailing planetary winds blowing from the subtropical high-pressure belts toward the subpolar low-pressure belts between 30 deg and 60 deg latitudes in both hemispheres."
+        },
+        {
+          "term": "Roaring Forties",
+          "shortNote": "Strong, persistent westerly winds between 40 deg S and 50 deg S in the Southern Hemisphere, followed by the Furious Fifties and Screaming Sixties."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "The Southern Hemisphere between 40 deg S and 60 deg S is overwhelmingly oceanic with very little landmass, minimizing surface friction and allowing westerlies to blow with greater speed and persistence."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Incorrect",
+          "explanation": "Coriolis force magnitude depends on Earth's rotation rate, wind speed, and the sine of latitude; at any given latitude, it is equal in both hemispheres, differing only in direction of deflection (right in the Northern Hemisphere, left in the Southern Hemisphere)."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Planetary Winds & Coriolis Mechanics",
+          "bullets": [
+            "Coriolis parameter: f = 2 * omega * sin(phi), meaning it is zero at the Equator and maximum at the Poles in both hemispheres.",
+            "Northern Hemisphere landmasses create seasonal thermal highs and lows as well as topographic friction, disrupting the zonal continuity of northern westerlies."
+          ]
+        }
+      ]
+    }
+  }
+}

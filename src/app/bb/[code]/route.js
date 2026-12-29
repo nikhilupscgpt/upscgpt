@@ -66,6 +66,19 @@ const SUBJECT_CHAPTERS = {
     'Climate Change',
     'Environmental Laws, Policies & Institutions',
   ],
+  Geography: [
+    'Universe & Solar System',
+    'Geomorphology',
+    'Climatology',
+    'Oceanography',
+    'Agriculture & Resources',
+    'Indian Physiography & Drainage',
+    'World Geography & Places',
+    'Soils & Natural Vegetation',
+    'Industry, Transport & Trade',
+    'Population & Human Geography',
+    'Miscellaneous Geography',
+  ],
 };
 
 async function resolveTopicForChapter(subject, chapterIndex1Based) {

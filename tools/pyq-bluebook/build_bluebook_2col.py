@@ -31,6 +31,10 @@ DEFAULT_RELATED_MAPS = {
     "Economy": REPO_DIR / "maps" / "economy_related_pyqs.json",
     "Indian Polity": REPO_DIR / "maps" / "polity_related_pyqs.json",
     "Environment": REPO_DIR / "maps" / "env_related_pyqs.json",
+    "Geography": REPO_DIR / "maps" / "geo_related_pyqs.json",
+}
+DEFAULT_SVG_MAPS = {
+    "Geography": REPO_DIR / "maps" / "geo_svg_maps.json",
 }
 
 SUBJECT_TOPIC_GROUPS = {
@@ -1225,6 +1229,24 @@ ul.va-list li {
   font-weight: 700;
   color: #111111;
 }
+.sol-map-box {
+  margin: 3.5pt 0 4pt 0;
+  border: 0.5pt solid #888888;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.sol-map-cap {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 6.1pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #222222;
+  background: #f4f4f1;
+  border-bottom: 0.4pt solid #bbbbbb;
+  padding: 2pt 4.5pt;
+}
 
 /* --- Answer Key Appendix --- */
 .ak-chapter {
@@ -1358,6 +1380,7 @@ def render_question(
     ch_qnum: int,
     related_items: Optional[List[dict]] = None,
     is_first: bool = False,
+    svg_map: Optional[dict] = None,
 ) -> Tuple[str, str]:
     ans_raw = (q.get("answer") or "?").strip().upper()
     year = q["year"]
@@ -1468,6 +1491,15 @@ def render_question(
                 f'{esc(exp)}</div>'
             )
         parts.append('  </div>')
+
+    # 2b. Visual SVG Map for mapping-based Geography PYQs
+    if svg_map and svg_map.get("svg"):
+        parts.append(
+            '  <div class="sol-map-box">\n'
+            f'    <div class="sol-map-cap">Map · {esc(svg_map.get("title") or "")}</div>\n'
+            f'    {svg_map["svg"]}\n'
+            '  </div>'
+        )
 
     # 3. Value Addition (NO taxonomy tags, NO inNews)
     va = an.get("valueAddition") or []
@@ -1642,6 +1674,21 @@ def build_front_matter(
       <line x1="110" y1="185" x2="72" y2="160" stroke="#b8b8b8" stroke-width="1.0"/>
       <line x1="110" y1="225" x2="148" y2="198" stroke="#b8b8b8" stroke-width="1.0"/>
       <line x1="110" y1="255" x2="76" y2="230" stroke="#b8b8b8" stroke-width="1.0"/>
+    </svg>"""
+    elif slug == "geo":
+        bw_motif_svg = """
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="#e2e2e2" stroke-width="0.8"/>
+      <circle cx="110" cy="215" r="78" fill="none" stroke="#b8b8b8" stroke-width="1.3"/>
+      <ellipse cx="110" cy="215" rx="38" ry="78" fill="none" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="32" y1="215" x2="188" y2="215" stroke="#b8b8b8" stroke-width="1.1"/>
+      <path d="M44 172 Q110 184 176 172" fill="none" stroke="#b8b8b8" stroke-width="1.0"/>
+      <path d="M44 258 Q110 246 176 258" fill="none" stroke="#b8b8b8" stroke-width="1.0"/>
+      <line x1="110" y1="137" x2="110" y2="293" stroke="#b8b8b8" stroke-width="1.0"/>
     </svg>"""
     else:
         bw_motif_svg = """
@@ -1959,6 +2006,8 @@ def main() -> None:
                     if not (r.get("answer") or "").strip() and isinstance(pdata, dict) and pdata.get("answer"):
                         r["answer"] = pdata["answer"]
     related_map: Dict[str, List[dict]] = json.load(open(rel_json, encoding="utf-8")) if (rel_json and rel_json.exists()) else {}
+    svg_json = DEFAULT_SVG_MAPS.get(subj_key)
+    svg_maps: Dict[str, dict] = json.load(open(svg_json, encoding="utf-8")) if (svg_json and svg_json.exists()) else {}
     subj_rows = [r for r in raw if r.get("subject") == subj_key]
     assert len(subj_rows) > 0, f"No questions found for subject={subj_key!r}"
 
@@ -2004,7 +2053,7 @@ def main() -> None:
         q_blocks = []
         for idx, q in enumerate(qs, start=1):
             code = f"C{ch_no:02d}Q{idx:02d}"
-            html_blk, knd = render_question(q, idx, related_items=related_map.get(code), is_first=(idx == 1))
+            html_blk, knd = render_question(q, idx, related_items=related_map.get(code), is_first=(idx == 1), svg_map=svg_maps.get(q.get("id")))
             q_blocks.append(html_blk)
             kind_counts[knd] += 1
         body = (
