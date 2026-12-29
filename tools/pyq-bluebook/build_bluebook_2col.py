@@ -32,6 +32,7 @@ DEFAULT_RELATED_MAPS = {
     "Indian Polity": REPO_DIR / "maps" / "polity_related_pyqs.json",
     "Environment": REPO_DIR / "maps" / "env_related_pyqs.json",
     "Geography": REPO_DIR / "maps" / "geo_related_pyqs.json",
+    "Agriculture": REPO_DIR / "maps" / "agri_related_pyqs.json",
 }
 DEFAULT_SVG_MAPS = {
     "Geography": REPO_DIR / "maps" / "geo_svg_maps.json",
@@ -1704,6 +1705,24 @@ def build_front_matter(
       <path d="M44 258 Q110 246 176 258" fill="none" stroke="#b8b8b8" stroke-width="1.0"/>
       <line x1="110" y1="137" x2="110" y2="293" stroke="#b8b8b8" stroke-width="1.0"/>
     </svg>"""
+    elif slug == "agri":
+        bw_motif_svg = """
+    <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="60" x2="220" y2="60" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="125" x2="220" y2="125" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="190" x2="220" y2="190" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="255" x2="220" y2="255" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="0" y1="320" x2="220" y2="320" stroke="#e2e2e2" stroke-width="0.8"/>
+      <line x1="110" y1="105" x2="110" y2="355" stroke="#b8b8b8" stroke-width="1.3"/>
+      <ellipse cx="96" cy="145" rx="10" ry="18" transform="rotate(-28 96 145)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <ellipse cx="124" cy="145" rx="10" ry="18" transform="rotate(28 124 145)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <ellipse cx="96" cy="185" rx="10" ry="18" transform="rotate(-28 96 185)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <ellipse cx="124" cy="185" rx="10" ry="18" transform="rotate(28 124 185)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <ellipse cx="96" cy="225" rx="10" ry="18" transform="rotate(-28 96 225)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <ellipse cx="124" cy="225" rx="10" ry="18" transform="rotate(28 124 225)" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <path d="M25 328 Q110 298 195 328" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+      <path d="M18 348 Q110 318 202 348" fill="none" stroke="#b8b8b8" stroke-width="1.1"/>
+    </svg>"""
     else:
         bw_motif_svg = """
     <svg class="blue-motif" viewBox="0 0 220 380" preserveAspectRatio="none" aria-hidden="true">
@@ -2026,6 +2045,19 @@ def main() -> None:
     for r in subj_rows:
         if r.get("id") in TOPIC_OVERRIDES:
             r["topic"] = TOPIC_OVERRIDES[r["id"]]
+    # Deduplicate identical stems within the same year (e.g., Agriculture DB duplicates)
+    dedup_best: Dict[Tuple[int, str], dict] = {}
+    for r in subj_rows:
+        dkey = (r.get("year") or 0, " ".join((r.get("stem") or "").split())[:110].lower())
+        prev = dedup_best.get(dkey)
+        if prev is None:
+            dedup_best[dkey] = r
+        else:
+            cur_sc = (1 if r.get("has_detailed_solution") else 0, len(json.dumps(r.get("detailed_solution") or "")))
+            prv_sc = (1 if prev.get("has_detailed_solution") else 0, len(json.dumps(prev.get("detailed_solution") or "")))
+            if cur_sc > prv_sc:
+                dedup_best[dkey] = r
+    subj_rows = list(dedup_best.values())
     assert len(subj_rows) > 0, f"No questions found for subject={subj_key!r}"
 
     chapters: List[Tuple[int, str, List[dict]]] = []

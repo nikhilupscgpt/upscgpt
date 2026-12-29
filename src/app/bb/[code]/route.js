@@ -78,6 +78,16 @@ const SUBJECT_CHAPTERS = {
     'Industry, Transport & Trade',
     'Population & Human Geography',
   ],
+  Agriculture: [
+    'Soil, Fertilizers & Farming Practices',
+    'Major Crops',
+    'Cropping Patterns & Systems',
+    'Irrigation & Water Management',
+    'Agriculture & Economy',
+    'Agricultural Pricing & Procurement (MSP)',
+    'Agricultural Credit & Schemes',
+    'Agricultural Marketing & Trade',
+  ],
 };
 
 async function resolveTopicForChapter(subject, chapterIndex1Based) {

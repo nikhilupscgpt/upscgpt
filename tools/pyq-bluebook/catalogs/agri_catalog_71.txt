@@ -1,0 +1,86 @@
+=== Ch. 01: Soil, Fertilizers & Farming Practices (8 Qs) ===
+C01Q01 | 2022 | cmuyf2bfz002b14ijc4hfamz9 | With reference to 'System of Rice Intensification' cultivation, in which alternate wetting and drying of rice fields is practiced, results in: 1. Reduced seed requirement 2. Reduce
+C01Q02 | 2022 | cmv0ndifm000314p4pkn9is6h | Which of the following are nitrogen-fixing plants? 1. Alfalfa 2. Amaranth 3. Chickpea 4. Clover 5. Purslane (Kulfa) 6. Spinach Select the correct answer using the code given below:
+C01Q03 | 2020 | cmuwt3we1000dvyvn4x3t6h9m | What is/are the advantage/advantages of zero tillage in agriculture? 1. Sowing of wheat is possible without burning the residue of previous crop. 2. Without the need for nursery of
+C01Q04 | 2020 | cmuwt41ki003fvyvneig17l23 | In the context of India, which of the following is/are considered to be practice(s) of eco-friendly agriculture? 1. Crop diversification 2. Legume intensification 3. Tensiometer us
+C01Q05 | 2020 | cmv0nhi84000rwsfsd01iv16m | What is the use of biochar in farming? 1. Biochar can be used as a part of the growing medium in vertical farming. 2. When biochar is a part of the growing medium, it promotes the 
+C01Q06 | 2018 | cmuyetp360025vy0uiz6nt6ez | In the context of Indian agriculture, the concept of "Conservation Agriculture" assumes significance. Which of the following fall under the Conservation Agriculture? 1. Avoiding th
+C01Q07 | 2017 | cmv0osvih001dkhdfo2aewefn | Consider the following statements: The nation-wide 'Soil Health Card Scheme' aims at 1. expanding the cultivable area under irrigation. 2. enabling the banks to assess the quantum 
+C01Q08 | 2016 | cmv0p07al000jivkb9d2n6mvv | Why does the Government of India promote the use of 'Neem-coated Urea' in agriculture?
+
+=== Ch. 02: Major Crops (18 Qs) ===
+C02Q01 | 2025 | cmuygem3z001b11cb7cmoem1r | Consider the following statements about turmeric during the year 2022-23 : I. India is the largest producer and exporter of turmeric in the world. II. More than 30 varieties of tur
+C02Q02 | 2025 | cmuygen7u002511cb6xiufr40 | Consider the following pairs : Plant | Description I. Cassava | Woody shrub II. Ginger | Herb with pseudostem III. Malabar spinach | Herbaceous climber IV. Mint | Annual shrub V. P
+C02Q03 | 2025 | cmuygeoy2003h11cbgigi3zs6 | Consider the following statements : Statement I : Of the two major ethanol producers in the world, i.e., Brazil and the United States of America, the former produces more ethanol t
+C02Q04 | 2024 | cmuyg4m4500095c2gwsm0i3pi | Which of the following countries are well known as the two largest cocoa producers in the world ?
+C02Q05 | 2024 | cmuyg4nc300115c2g680tm9os | Consider the following plants : 1. Groundnut 2. Horse-gram 3. Soybean How many of the above belong to the pea family ?
+C02Q06 | 2022 | cmuwt41600035vyvnnagffs6a | Consider the following States: 1. Andhra Pradesh 2. Kerala 3. Himachal Pradesh 4. Tripura How many of the above are generally known as tea-producing States?
+C02Q07 | 2021 | cmv0ncpy10003urf2ssqc2isu | With reference to 'palm oil', consider the following statements: 1. The palm oil tree is native to Southeast Asia. 2. The palm oil is a raw material for some industries producing l
+C02Q08 | 2020 | cmv0nhia9000twsfsm83bmj12 | With reference to the current trends in the cultivation of sugarcane in India, consider the following statements: 1. A substantial saving in seed material is made when 'bud chip se
+C02Q09 | 2019 | cmv0ns5xa0009k3hajh5l37es | Which one of the following groups of plants was domesticated in the 'New World' and introduced into the 'Old World'?
+C02Q10 | 2014 | cmuyetpwx002rvy0uj2nc262j | Consider the following statements: 1. Maize can be used for the production of starch. 2. Oil extracted from maize can be a feedstock for biodiesel. 3. Alcoholic beverages can be pr
+C02Q11 | 2014 | cmuyetpz4002tvy0u2huutbs8 | In India, cluster bean (Guar) is traditionally used as a vegetable or animal food, but recently its cultivation has assumed significance. Which one of the following statements is c
+C02Q12 | 2014 | cmuyetq1a002vvy0ut908587r | In the context of food and nutritional security of India, enhancing the 'Seed Rates' of various crops Replacement helps in achieving the food production targets of the future. But 
+C02Q13 | 2014 | cmuyfcn7600fn143cm9pprmct | In the context of food and nutritional security of India, enhancing the 'Seed Replacement Rates' of various crops helps in achieving the food production targets of the future. But 
+C02Q14 | 2014 | cmuyetq8a002zvy0ufrbqoxvi | Consider the following pairs: Region : Well-known for the production of 1. Kinnaur : Areca nut 2. Mewat : Mango 3. Coromandel : Soya bean Which of the above pairs is/are correctly 
+C02Q15 | 2012 | cmuyetqcs0033vy0u9q9btsrd | Consider the following crops of India: 1. Groundnut 2. Sesamum 3. Pearl millet Which of the above is/are predominantly rainfed crop/crops?
+C02Q16 | 2012 | cmuyetqf10035vy0u860sojye | Consider the following crops of India: 1. Cow pea 2. Green gram 3. Pigeon pea Which of the above is/are used as pulse, fodder and green manure?
+C02Q17 | 2011 | cmuyetqqf003dvy0ui29nni6s | The lower Gangetic plain is characterised by humid climate with high temperature throughout the year. Which one among the following pairs of crops is most suitable for this region?
+C02Q18 | 2011 | cmuyetqsq003fvy0uyfgo65br | A state in India has the following characteristics: 1. Its Northern part is arid and semi-arid. 2. Its central part produces cotton. 3. Cultivation of cash crops is predominant ove
+
+=== Ch. 03: Cropping Patterns & Systems (5 Qs) ===
+C03Q01 | 2025 | cmuygemjn001n11cb1iouiisf | Consider the following statements about the Rashtriya Gokul Mission : I. It is important for the upliftment of rural poor as majority of low producing indigenous animals are with s
+C03Q02 | 2020 | cmuyetnyz001fvy0uon0akhm6 | With reference to pulse production in India, consider the following statements: 1. Black gram can be cultivated as both kharif and rabi crop. 2. Green-gram alone accounts for nearl
+C03Q03 | 2019 | cmuyetoru001xvy0upzg3szqx | With reference to the cultivation of Kharif crops in India in the last five years, consider the following statements: 1. Area under rice cultivation is the highest. 2. Area under t
+C03Q04 | 2013 | cmuyetqak0031vy0uw0t8l61s | Consider the following crops 1. Cotton 2. Groundnut 3. Rice 4. Wheat Which of these are Kharif crops?
+C03Q05 | 2012 | cmuyetqhb0037vy0u4capayc1 | Which of the following is the chief characteristic of 'mixed farming'?
+
+=== Ch. 04: Irrigation & Water Management (8 Qs) ===
+C04Q01 | 2021 | cmuyetnjb0013vy0u9r0bx9x5 | Among the following, which one is the least water-efficient crop?
+C04Q02 | 2020 | cmuyetnsd0019vy0uh2u2asdw | What are the advantages of fertigation in agriculture? 1. Controlling the alkalinity of irrigation water is possible. 2. Efficient application of Rock Phosphate and all other phosp
+C04Q03 | 2017 | cmuyetp5f0027vy0uhioc4ydg | Which of the following practices can help in water conservation in agriculture? 1. Reduced or zero tillage of the land 2. Applying gypsum before irrigating the field 3. Allowing cr
+C04Q04 | 2016 | cmuyetp9p002bvy0upnwcb2vt | Which of the following is/are the advantage/ advantages of practicing drip irrigation? 1. Reduction in weed 2. Reduction in soil salinity 3. Reduction' in-soil erosion Select the c
+C04Q05 | 2015 | cmuyetpnp002lvy0uk5sdwiaj | Consider the following statements: 1. The Accelerated Irrigation Benefits Programme was launched during 1996- 97 to provide loan assistance to poor farmers. The Command Area 2. Dev
+C04Q06 | 2014 | cmuyetpup002pvy0uyy2ltjbv | What are the significances of a practical approach to sugarcane production known as 'Sustainable Sugarcane Initiative? 1. Seed cost is very low in this compared to the conventional
+C04Q07 | 2014 | cmuyetq5s002xvy0uzaetydj5 | What are the benefits of implementing the 'Integrated Watershed Development Programme? 1. Prevention of soil runoff 2. Linking the country's perennial rivers with seasonal rivers 3
+C04Q08 | 2011 | cmuyetqo1003bvy0ur9i4su70 | Salinization occurs when the irrigation water accumulated in the soil evaporates, leaving behind salts and minerals. What are the effects of salinization on the irrigated land?
+
+=== Ch. 05: Agriculture & Economy (5 Qs) ===
+C05Q01 | 2023 | cmuzof32o000114k5x87h4ckw | Consider the following statements: 1. India has more arable area than China. 2. The proportion of irrigated area is more in India as compared to China. 3. The average productivity 
+C05Q02 | 2018 | cmv0oa8wn0001jwyk6iflicvc | As per the NSSO 70th Round 'Situation Assessment Survey of Agricultural Households', consider the following statements: 1. Rajasthan has the highest percentage share of agricultura
+C05Q03 | 2018 | cmv0oaaq2001djwykpko1fo1u | Consider the following: 1. Birds 2. Dust blowing 3. Rain 4. Wind blowing Which of the above spread plant diseases?
+C05Q04 | 2015 | cmuyetpgz002fvy0uo7ycq7si | The substitution of steel for wooden ploughs in agricultural production is an example of technological
+C05Q05 | 2015 | cmuyetpsb002nvy0ufrow6wck | Which one of the following best describes the main objective of 'Seed Village Concept'?
+
+=== Ch. 06: Agricultural Pricing & Procurement (MSP) (7 Qs) ===
+C06Q01 | 2023 | cmuyetncg000xvy0ukn8lualx | Consider the following statements: 1. The Government of India provides Minimum Support Price for niger (Guizotia abyssinica) seeds. 2. Niger is cultivated as a Kharif crop. 3. Some
+C06Q02 | 2020 | cmuyeto6g001jvy0ut46oj4dt | In India, which of the following can be considered as public investment in agriculture? 1. Fixing Minimum Support Price for agricultural produce of all crops. 2. Computerization of
+C06Q03 | 2020 | cmuyeto8r001lvy0u3hl6zwsk | Which of the following factors/policies were affecting the price of rice in India in the recent past? 1. Minimum Support Price 2. Government's trading 3. Government's stockpiling 4
+C06Q04 | 2020 | cmuyetod7001pvy0uwahqs2ln | Consider the following statements: 1. In the case of all cereals, pulses and oil- seeds, the procurement at Minimum Support Price (MSP) is unlimited in any State/UT of India. 2. In
+C06Q05 | 2019 | cmuyetol8001rvy0uz8cla9a7 | The economic cost of food grains to the Food Corporation of India is Minimum Support Price and bonus (if any) paid to the farmers plus
+C06Q06 | 2018 | cmuyetou3001zvy0uqx04jybm | Consider the following: 1. Areca nut 2. Barley 3. Coffee 4. Finger millet 5. Groundnut 6. Sesamum 7. Turmeric The Cabinet Committee on Economic Affairs has announced the Minimum Su
+C06Q07 | 2015 | cmuyetpj9002hvy0u8ymsedwb | The Fair and Remunerative Price (FRP) of surgarcane is approved by the
+
+=== Ch. 07: Agricultural Credit & Schemes (4 Qs) ===
+C07Q01 | 2026 | cmuzo40x7001jclxrcbtdm717 | Which among the following is/are the objective(s) of the Rainfed Area Development (RAD) initiative under the National Mission for Sustainable Agriculture (NMSA) ? 1. Encouraging mo
+C07Q02 | 2023 | cmuyetn7r000vvy0ur1sm2l3x | Which one of the following best describes the concept of 'Small Farmer Large Field'?
+C07Q03 | 2020 | cmuyetoay001nvy0ufwayecue | Under the Kisan Credit Card scheme, short- term credit support is given to farmers for which of the following purposes? 1. Working capital for maintenance of farm assets 2. Purchas
+C07Q04 | 2016 | cmv0p0736000fivkbrtry1eie | With reference to 'Pradhan Mantri Fasal Bima Yojana', consider the following statements: 1. Under this scheme, farmers will have to pay a uniform premium of two percent for any cro
+
+=== Ch. 08: Agricultural Marketing & Trade (16 Qs) ===
+C08Q01 | 2025 | cmuygekql000911cbzcqxlb0u | Consider the following statements : Statement I : In India, income from allied agricultural activities like poultry farming and wool rearing in rural areas is exempted from any tax
+C08Q02 | 2025 | cmuygerc7005b11cbtsxbzuc9 | Consider the following pairs : International Year | Year I. International Year of the Woman Farmer | 2026 II. International Year of Sustainable and Resilient Tourism | 2027 III. In
+C08Q03 | 2024 | cmuyg4nz3001f5c2gw4nxbgq6 | Which one of the following is the correct description of "100 Million Farmers" ?
+C08Q04 | 2024 | cmuyg4qtw00395c2gb5hmkpjy | Consider the following statements : 1. India is a member of the International Grains Council. 2. A country needs to be a member of the International Grains Council for exporting or
+C08Q05 | 2024 | cmuyg4ugx00535c2guj20g2ya | Consider the following statements : Statement-I: India does not import apples from the United States of America. Statement-II: In India, the law prohibits the import of Genetically
+C08Q06 | 2024 | cmuyg4uyn005f5c2gh9vhujjz | With reference to the Digital India Land Records Modernisation Programme, consider the following statements : 1. To implement the scheme, the Central Government provides 100% fundi
+C08Q07 | 2021 | cmuyetnle0015vy0u7o3ngtsf | How is permaculture farming different from conventional chemical farming? 1. Permaculture farming discourages monocultural practices but in conventional chemical farming, monocultu
+C08Q08 | 2020 | cmuyetnwx001dvy0uo9ti3aq4 | Consider the following statements: 1. At present, the retail price of chemical fertilizers is market-driven and not administered by the Government. 2. Ammonia, which is an input of
+C08Q09 | 2019 | cmuyetong001tvy0u1idikbfe | Among the agricultural commodities imported by India, which one of the following accounts for the highest imports in terms of value in the last five years?
+C08Q10 | 2019 | cmuyetopo001vvy0utnbeoht1 | Among the following which one is the largest exporter of rice in the world in the last five years?
+C08Q11 | 2018 | cmuyetoys0021vy0ur630fqg3 | Consider the following statements: 1. The quantity of imported edible oils is more than the domestic production of edible oils in the last five years. 2. The Government does not im
+C08Q12 | 2018 | cmuyetp0y0023vy0u35ccmb4u | With reference to organic farming in India, consider the following statements: "The National Programme for Organic Production' (NPOP) is operated under the guidelines and direction
+C08Q13 | 2017 | cmuyetp7l0029vy0ujczd3d5f | What is/are the advantage/advantages of implementing the 'National Agriculture Market' scheme? 1. It is a pan-India electronic trading portal for agricultural commodities. 2. It pr
+C08Q14 | 2016 | cmuyetpek002dvy0u0rhqglsf | With reference to 'Initiative for Nutritional Security through Intensive Millets Promotion', which of the following statements is/are correct? 1. This initiative aims to demonstrat
+C08Q15 | 2015 | cmuyetplg002jvy0u1xa9kxap | In India, markets in agricultural products are regulated under the
+C08Q16 | 2011 | cmuyetqlu0039vy0uqtjzehz3 | Among the following States, which one has the most suitable climatic conditions for the cultivation of a large variety of orchids with minimum cost of production, and can develop a

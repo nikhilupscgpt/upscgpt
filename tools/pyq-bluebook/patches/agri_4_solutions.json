@@ -1,0 +1,181 @@
+{
+  "cmuyetp7l0029vy0ujczd3d5f": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "e-NAM (National Agriculture Market)",
+          "shortNote": "A pan-India electronic trading portal launched in April 2016 that networks existing APMC mandis to create a unified national market for agricultural commodities."
+        },
+        {
+          "term": "SFAC (Small Farmers Agribusiness Consortium)",
+          "shortNote": "The lead implementing agency for e-NAM under the Ministry of Agriculture and Farmers Welfare, responsible for developing and maintaining the digital platform."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "e-NAM is a pan-India electronic trading portal that links existing state APMC mandis onto a common online platform for transparent agricultural commodity trading."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "By integrating quality-assaying facilities at mandis with nationwide online bidding, e-NAM enables farmers to realize prices commensurate with the actual quality of their produce."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "e-NAM Architecture & Key Features",
+          "bullets": [
+            "Central Sector Scheme: Launched on 14 April 2016 with 100% Central Government funding; it integrates existing state APMC mandis rather than abolishing them.",
+            "Core Pillars: Transparent online auctioning, quality assaying laboratories at mandis, unified single-point levy of market fee, and direct online payment settlement to farmers' bank accounts.",
+            "Inter-State & FPO Trading: Supports inter-mandi and inter-state trade, warehouse-based e-NWR (electronic Negotiable Warehouse Receipt) trading, and FPO (Farmer Producer Organization) trading modules."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyetpek002dvy0u0rhqglsf": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "INSIMP (2011-12)",
+          "shortNote": "Initiative for Nutritional Security through Intensive Millets Promotion, launched as a sub-scheme under the Rashtriya Krishi Vikas Yojana (RKVY) to boost millet productivity and value addition."
+        },
+        {
+          "term": "Rashtriya Krishi Vikas Yojana (RKVY)",
+          "shortNote": "An umbrella Centrally Sponsored Scheme launched in 2007-08 to incentivize states to increase public investment in agriculture and allied sectors."
+        },
+        {
+          "term": "Shree Anna (Nutri-Cereals)",
+          "shortNote": "Policy term adopted for millets such as jowar, bajra, ragi, and minor millets (kodo, kutki, sanwa) recognizing their high nutritional density and climate resilience."
+        }
+      ],
+      "statementBreakdown": [
+        {
+          "statementNo": 1,
+          "verdict": "Correct",
+          "explanation": "INSIMP was designed to demonstrate improved crop production, post-harvest handling, and value-addition technologies in an integrated manner using a cluster-based approach."
+        },
+        {
+          "statementNo": 2,
+          "verdict": "Correct",
+          "explanation": "Because millets are predominantly cultivated in rainfed, dryland, and tribal regions, poor, small, marginal, and tribal farmers hold the largest stake in the scheme."
+        },
+        {
+          "statementNo": 3,
+          "verdict": "Incorrect",
+          "explanation": "The scheme did not aim to induce commercial crop farmers to shift to millets by distributing free micro-irrigation equipment; it focused on technology demonstrations, input minikits, and post-harvest processing units in millet-growing districts."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Evolution of Millet Policy in India",
+          "bullets": [
+            "2011-12 (INSIMP): Focused on cluster demonstrations of jowar, bajra, ragi, and small millets along with establishment of post-harvest processing units through SHGs and farmer groups.",
+            "2018-19 (NFSM-Nutri Cereals): Millets were brought under the National Food Security Mission as Nutri-Cereals, alongside MSP support and inclusion in the Public Distribution System (PDS) and Mid-Day Meal / POSHAN programmes.",
+            "2023 (International Year of Millets): India championed the UN-declared International Year of Millets and launched the Global Millets (Shree Anna) Conference with IIMR Hyderabad designated as a Global Centre of Excellence."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyetplg002jvy0u1xa9kxap": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "APMC Act",
+          "shortNote": "State-level Agricultural Produce Market Committee legislation enacted under the State List to regulate wholesale agricultural mandis, licensing of commission agents, and market fees."
+        },
+        {
+          "term": "Essential Commodities Act, 1955",
+          "shortNote": "Central legislation empowering the government to control production, supply, distribution, and stock limits of essential items to curb hoarding and price volatility."
+        },
+        {
+          "term": "AGMARK (1937 Act)",
+          "shortNote": "A voluntary quality certification mark administered by the Directorate of Marketing and Inspection (DMI) under the Agricultural Produce (Grading and Marking) Act, 1937."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "The Essential Commodities Act, 1955 regulates supply, distribution, and stock limits of essential goods to prevent hoarding and black-marketing, rather than regulating physical agricultural market yards."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "Agriculture and markets fall under Entries 14 and 28 of the State List in the Seventh Schedule, so agricultural produce markets (mandis) are regulated under APMC Acts enacted by individual States."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "The Agricultural Produce (Grading and Marking) Act, 1937 governs voluntary quality grading and AGMARK certification of agricultural commodities, not the regulation of market infrastructure or trade."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "The Fruit/Food Products Order and Meat Food Products Order were quality and hygiene licensing orders for processed foods (later subsumed under the Food Safety and Standards Act, 2006), not market regulation statutes."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Constitutional Basis & Market Reforms",
+          "bullets": [
+            "Seventh Schedule: Entry 14 (Agriculture) and Entry 28 (Markets and fairs) are in the State List, while Entry 33 of the Concurrent List covers trade and commerce in foodstuffs.",
+            "Model APLM Act, 2017: The Agricultural Produce and Livestock Marketing (Promotion and Facilitation) Act, 2017 was circulated by the Centre to encourage private markets, direct farm-gate procurement, and unified state-wide trading licences."
+          ]
+        }
+      ]
+    }
+  },
+  "cmuyetqlu0039vy0uqtjzehz3": {
+    "explanation": "",
+    "analysis": {
+      "keywords": [
+        {
+          "term": "Arunachal Pradesh (Orchid State of India)",
+          "shortNote": "Home to over 500-600 natural orchid species across tropical to alpine altitudinal zones, giving it unmatched natural suitability for low-cost commercial orchid cultivation."
+        },
+        {
+          "term": "Eastern Himalayan Biodiversity Hotspot",
+          "shortNote": "High-rainfall, high-humidity mountain ecosystem spanning Arunachal Pradesh and neighbouring Himalayan states, supporting rich epiphytic and terrestrial orchid diversity."
+        }
+      ],
+      "optionBreakdown": [
+        {
+          "label": "a",
+          "verdict": "Incorrect Statement",
+          "explanation": "Andhra Pradesh has predominantly warm tropical wet-and-dry to semi-arid climates, requiring expensive artificial cooling and humidity control to cultivate a wide range of temperate and subtropical orchids."
+        },
+        {
+          "label": "b",
+          "verdict": "Correct Statement",
+          "explanation": "Arunachal Pradesh offers diverse altitudinal agro-climatic zones (tropical, subtropical, temperate, and alpine) with high humidity and abundant rainfall, allowing large-scale orchid cultivation with minimal climate-control costs."
+        },
+        {
+          "label": "c",
+          "verdict": "Incorrect Statement",
+          "explanation": "Madhya Pradesh experiences a continental sub-humid to semi-arid climate with hot, dry summers that are unsuitable for low-cost commercial cultivation of diverse orchid species."
+        },
+        {
+          "label": "d",
+          "verdict": "Incorrect Statement",
+          "explanation": "Uttar Pradesh's Gangetic plains face extreme seasonal temperature swings (hot dry summers and cold winters), necessitating capital-intensive greenhouse infrastructure for commercial orchid floriculture."
+        }
+      ],
+      "valueAddition": [
+        {
+          "title": "Orchid Floriculture & Institutional Support in Northeast India",
+          "bullets": [
+            "Tipi Orchid Research Centre: Located in West Kameng district, Arunachal Pradesh, it houses an extensive germplasm collection and supports commercial orchid propagation.",
+            "ICAR-NRC for Orchids: Located at Pakyong (Sikkim), serving as the premier national research institute for orchid breeding, tissue culture, and export-oriented floriculture in the Himalayan region."
+          ]
+        }
+      ]
+    }
+  }
+}
