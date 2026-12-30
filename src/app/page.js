@@ -16,9 +16,11 @@ import {
   Calendar,
   Layers,
   Sparkles,
+  SlidersHorizontal,
   X
 } from 'lucide-react';
 import { usePyqStore } from '@/app/prelims/pyq/pyqStore';
+import QuizSetupModal from '@/app/prelims/pyq/QuizSetupModal';
 import PyqQuestionCard from '@/components/search/PyqQuestionCard';
 import OmrSparkLoader from '@/components/loader/OmrSparkLoader';
 import QuestionCardSkeleton from '@/components/loader/QuestionCardSkeleton';
@@ -139,6 +141,7 @@ const YEAR_PAPERS = [
 export default function PrelimsGPTCommandCenter() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
+  const [customQuizOpen, setCustomQuizOpen] = useState(false);
   const [matchedPyqs, setMatchedPyqs] = useState([]);
   const [conceptCard, setConceptCard] = useState(null);
   const [trendAnalysis, setTrendAnalysis] = useState(null);
@@ -806,106 +809,198 @@ export default function PrelimsGPTCommandCenter() {
         )}
 
         {/* ========================================================================= */}
-        {/* DAILY PYQ STREAK HERO CARD (DAILY 10-QUESTION DISCIPLINE)                 */}
+        {/* DAILY DRILLS: RANDOM STREAK + CUSTOM PRACTICE (SIDE BY SIDE)              */}
         {/* ========================================================================= */}
         <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '16px',
           marginBottom: 'clamp(36px, 5vw, 52px)',
-          background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, rgba(239, 68, 68, 0.05) 50%, rgba(59, 130, 246, 0.06) 100%)',
-          border: '1.5px solid rgba(245, 158, 11, 0.35)',
-          borderRadius: '22px',
-          padding: 'clamp(18px, 4vw, 24px) clamp(16px, 4vw, 28px)',
-          boxShadow: '0 12px 36px rgba(0, 0, 0, 0.22)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '20px',
-          flexWrap: 'wrap',
-          position: 'relative',
-          overflow: 'hidden'
         }}>
-          {/* Left Block: Flame Counter + Description */}
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', flex: '1 1 260px', minWidth: 0, position: 'relative', zIndex: 1 }}>
-            {/* Animated Flame Badge */}
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '68px',
-              height: '68px',
-              borderRadius: '18px',
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(239, 68, 68, 0.15) 100%)',
-              border: '1.5px solid rgba(245, 158, 11, 0.45)',
-              boxShadow: '0 6px 20px rgba(245, 158, 11, 0.18)',
-              flexShrink: 0
-            }}>
-              <Flame size={28} style={{ color: '#f59e0b', filter: 'drop-shadow(0 2px 8px rgba(245, 158, 11, 0.6))' }} />
-              <span style={{ fontSize: '0.82rem', fontWeight: 900, color: '#f59e0b', marginTop: '2px', letterSpacing: '-0.01em' }}>
-                {ready ? streak.current || 0 : 0}d
-              </span>
-            </div>
-
-            {/* Info */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                <span style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  fontSize: '0.7rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.06em',
-                  padding: '3px 10px',
-                  borderRadius: '999px',
-                  background: isStreakCompletedToday ? 'rgba(16, 185, 129, 0.16)' : 'rgba(245, 158, 11, 0.16)',
-                  color: isStreakCompletedToday ? '#10b981' : '#f59e0b',
-                  border: isStreakCompletedToday ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)'
-                }}>
-                  {isStreakCompletedToday ? '✓ TODAY COMPLETED' : '🔥 DAILY PRELIMS HABIT'}
-                </span>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>
-                  Best: {ready ? streak.best || 0 : 0}d streak
+          {/* Left Card: Daily Random Drill */}
+          <div style={{
+            background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, rgba(239, 68, 68, 0.05) 50%, rgba(59, 130, 246, 0.06) 100%)',
+            border: '1.5px solid rgba(245, 158, 11, 0.35)',
+            borderRadius: '22px',
+            padding: 'clamp(18px, 3vw, 24px)',
+            boxShadow: '0 12px 36px rgba(0, 0, 0, 0.22)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: '18px',
+            position: 'relative',
+            overflow: 'hidden'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', position: 'relative', zIndex: 1 }}>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '60px',
+                height: '60px',
+                borderRadius: '16px',
+                background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(239, 68, 68, 0.15) 100%)',
+                border: '1.5px solid rgba(245, 158, 11, 0.45)',
+                boxShadow: '0 6px 20px rgba(245, 158, 11, 0.18)',
+                flexShrink: 0
+              }}>
+                <Flame size={24} style={{ color: '#f59e0b', filter: 'drop-shadow(0 2px 8px rgba(245, 158, 11, 0.6))' }} />
+                <span style={{ fontSize: '0.78rem', fontWeight: 900, color: '#f59e0b', marginTop: '2px', letterSpacing: '-0.01em' }}>
+                  {ready ? streak.current || 0 : 0}d
                 </span>
               </div>
 
-              <h2 style={{ fontSize: 'clamp(1.12rem, 3.5vw, 1.35rem)', fontWeight: 900, margin: '0 0 6px 0', color: 'var(--text-primary, #ffffff)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
-                Daily 10-Question Prelims Streak
-              </h2>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                  <span style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '0.68rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.06em',
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    background: isStreakCompletedToday ? 'rgba(16, 185, 129, 0.16)' : 'rgba(245, 158, 11, 0.16)',
+                    color: isStreakCompletedToday ? '#10b981' : '#f59e0b',
+                    border: isStreakCompletedToday ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)'
+                  }}>
+                    {isStreakCompletedToday ? '✓ TODAY COMPLETED' : '🔥 DAILY RANDOM DRILL'}
+                  </span>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>
+                    Best: {ready ? streak.best || 0 : 0}d
+                  </span>
+                </div>
 
-              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary, #94a3b8)', margin: 0, lineHeight: 1.55 }}>
-                {isStreakCompletedToday
-                  ? `Great job! You've logged today's 10-question drill. Current streak: ${streak.current} day${streak.current === 1 ? '' : 's'} (Best: ${streak.best}d). Tomorrow's drill unlocks at midnight.`
-                  : '10 curated authentic UPSC questions across core subjects · 12 minutes · Build unbeatable problem-solving discipline.'}
-              </p>
+                <h2 style={{ fontSize: 'clamp(1.08rem, 3vw, 1.25rem)', fontWeight: 900, margin: '0 0 6px 0', color: 'var(--text-primary, #ffffff)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+                  Daily 10-Question Prelims Streak
+                </h2>
+
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary, #94a3b8)', margin: 0, lineHeight: 1.5 }}>
+                  {isStreakCompletedToday
+                    ? `Great job! Current streak: ${streak.current} day${streak.current === 1 ? '' : 's'} (Best: ${streak.best}d). Tomorrow's drill unlocks at midnight.`
+                    : '10 curated authentic UPSC questions across core subjects · 12 minutes · Zero setup.'}
+                </p>
+              </div>
+            </div>
+
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <Link
+                href="/prelims/pyq/practice?drill=daily&mode=practice"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  gap: '8px',
+                  padding: '12px 18px',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  fontSize: '0.88rem',
+                  textDecoration: 'none',
+                  boxShadow: '0 8px 24px rgba(245, 158, 11, 0.3)',
+                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <Flame size={17} />
+                <span>{isStreakCompletedToday ? "Review Today's Drill" : "▶ Start Today's Drill (10 Qs)"}</span>
+              </Link>
             </div>
           </div>
 
-          {/* Right Action: CTA Button */}
-          <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: '12px', flex: '1 1 220px', justifyContent: 'flex-end' }}>
-            <Link
-              href="/prelims/pyq/practice?drill=daily&mode=practice"
-              style={{
-                display: 'inline-flex',
+          {/* Right Card: Daily Custom Practice (Custom Quiz Builder) */}
+          <div style={{
+            background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.06) 100%)',
+            border: '1.5px solid rgba(59, 130, 246, 0.35)',
+            borderRadius: '22px',
+            padding: 'clamp(18px, 3vw, 24px)',
+            boxShadow: '0 12px 36px rgba(0, 0, 0, 0.22)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: '18px',
+            position: 'relative',
+            overflow: 'hidden'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', position: 'relative', zIndex: 1 }}>
+              <div style={{
+                display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                width: '100%',
-                maxWidth: '280px',
-                gap: '8px',
-                padding: '13px 20px',
-                borderRadius: '14px',
-                background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
-                color: '#ffffff',
-                fontWeight: 800,
-                fontSize: '0.9rem',
-                textDecoration: 'none',
-                boxShadow: '0 8px 24px rgba(245, 158, 11, 0.35)',
-                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <Flame size={18} />
-              <span>{isStreakCompletedToday ? "Review Today's Drill" : "▶ Start Today's Drill (10 Qs)"}</span>
-            </Link>
+                width: '60px',
+                height: '60px',
+                borderRadius: '16px',
+                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.22) 0%, rgba(16, 185, 129, 0.16) 100%)',
+                border: '1.5px solid rgba(59, 130, 246, 0.45)',
+                boxShadow: '0 6px 20px rgba(59, 130, 246, 0.18)',
+                flexShrink: 0
+              }}>
+                <SlidersHorizontal size={24} style={{ color: '#60a5fa' }} />
+              </div>
+
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                  <span style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '0.68rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.06em',
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    background: 'rgba(59, 130, 246, 0.16)',
+                    color: '#60a5fa',
+                    border: '1px solid rgba(59, 130, 246, 0.35)'
+                  }}>
+                    <Sparkles size={11} /> DAILY CUSTOM PRACTICE
+                  </span>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748b)', fontWeight: 600 }}>
+                    10–50 Qs · Practice or Exam
+                  </span>
+                </div>
+
+                <h2 style={{ fontSize: 'clamp(1.08rem, 3vw, 1.25rem)', fontWeight: 900, margin: '0 0 6px 0', color: 'var(--text-primary, #ffffff)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+                  Custom PYQ Quiz Builder
+                </h2>
+
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary, #94a3b8)', margin: 0, lineHeight: 1.5 }}>
+                  Choose your own GS subjects, year range (2011–2026), CSE/CDS, or New Pattern questions in Practice or Timed Exam mode.
+                </p>
+              </div>
+            </div>
+
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <button
+                type="button"
+                onClick={() => setCustomQuizOpen(true)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  gap: '8px',
+                  padding: '12px 18px',
+                  borderRadius: '14px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  background: 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  fontSize: '0.88rem',
+                  boxShadow: '0 8px 24px rgba(37, 99, 235, 0.3)',
+                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <Sparkles size={17} />
+                <span>Build Daily Custom Practice</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1248,6 +1343,18 @@ export default function PrelimsGPTCommandCenter() {
 
 
       </main>
+
+      <QuizSetupModal
+        isOpen={customQuizOpen}
+        onClose={() => setCustomQuizOpen(false)}
+        initialMetadata={{
+          subjectStats: SUBJECTS.filter(s => s.subjectParam !== 'CSAT').map(s => ({
+            name: s.subjectParam,
+            count: s.count,
+            allTopics: [],
+          })),
+        }}
+      />
     </div>
   );
 }

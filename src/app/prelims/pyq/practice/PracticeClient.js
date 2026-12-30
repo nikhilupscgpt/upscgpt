@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Flag, CheckCircle2, XCircle, BookOpen, RotateCcw, Award, Clock, Target, HelpCircle, Flame, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Flag, Bookmark, CheckCircle2, XCircle, BookOpen, RotateCcw, Award, Clock, Target, HelpCircle, Flame, AlertTriangle } from 'lucide-react';
 import StemView from '../StemView';
 import { usePyqStore } from '../pyqStore';
 import { isPairQuestion, isStatementQuestion } from '@/lib/pyqPattern';
@@ -79,7 +79,7 @@ export default function PracticeClient({ questions, mode: initialMode = 'exam', 
     };
   }, [isDailyDrill, activeMode, total]);
 
-  const { recordAttempt, recordMany, streak, completeDailyStreak } = usePyqStore();
+  const { recordAttempt, recordMany, streak, completeDailyStreak, bookmarks, toggleBookmark } = usePyqStore();
 
   const ensureAttempt = useCallback(async () => {
     if (attemptId) return attemptId;
@@ -677,6 +677,18 @@ export default function PracticeClient({ questions, mode: initialMode = 'exam', 
               <div className="pp-actions-l">
                 <button className="pq-btn" disabled={idx === 0} onClick={() => goTo(idx - 1)}>Previous</button>
 
+                {isPractice && q && (
+                  <button
+                    type="button"
+                    className={`pq-btn pp-btn-mark ${bookmarks[q.id] ? 'is-on' : ''}`}
+                    onClick={() => toggleBookmark(q.id)}
+                    aria-label={bookmarks[q.id] ? 'Saved in Bookmarks' : 'Save question to Bookmarks'}
+                  >
+                    <Bookmark size={12} fill={bookmarks[q.id] ? 'currentColor' : 'none'} style={{ verticalAlign: -1, marginRight: 5 }} />
+                    {bookmarks[q.id] ? 'Saved' : 'Save'}
+                  </button>
+                )}
+
                 {!isPractice && (
                   <button
                     className={`pq-btn pp-btn-mark ${marked[q.id] ? 'is-on' : ''}`}
@@ -693,15 +705,26 @@ export default function PracticeClient({ questions, mode: initialMode = 'exam', 
               </div>
 
               {isPractice ? (
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {!isCurrentChecked ? (
-                    <button
-                      className="pq-btn pq-btn-primary"
-                      disabled={!answers[q.id]}
-                      onClick={checkPracticeAnswer}
-                    >
-                      Check Answer
-                    </button>
+                    <>
+                      {idx < total - 1 && (
+                        <button
+                          type="button"
+                          className="pq-btn"
+                          onClick={() => goTo(idx + 1)}
+                        >
+                          Skip / Next →
+                        </button>
+                      )}
+                      <button
+                        className="pq-btn pq-btn-primary"
+                        disabled={!answers[q.id]}
+                        onClick={checkPracticeAnswer}
+                      >
+                        Check Answer
+                      </button>
+                    </>
                   ) : (
                     <button className="pq-btn pq-btn-primary" onClick={saveNext}>
                       {idx >= total - 1 ? 'Finish Practice' : 'Next Question →'}

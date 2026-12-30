@@ -1119,33 +1119,86 @@ export default function PyqExplorerClient({ initialQuestions = [], initialMetada
       <div className="pq-root">
         {modeSwitcherBar}
         <div className="pq-hub-shell">
-          {/* 🔥 Daily PYQ Streak Hero Card */}
-          <div className="pq-streak-hero-card">
-            <div className="pq-shc-left">
-              <div className="pq-shc-flame-box">
-                <Flame size={24} className="pq-flame-animated" />
-                <span className="pq-shc-days">{streak.current || 0}d</span>
+          {/* 🔥 Daily Drills Side-by-Side: Random Streak + Daily Custom Practice */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14, marginBottom: 18 }}>
+            <div className="pq-streak-hero-card" style={{ marginBottom: 0 }}>
+              <div className="pq-shc-left">
+                <div className="pq-shc-flame-box">
+                  <Flame size={24} className="pq-flame-animated" />
+                  <span className="pq-shc-days">{streak.current || 0}d</span>
+                </div>
+                <div className="pq-shc-info">
+                  <span className={`pq-shc-tag ${isStreakCompletedToday ? 'is-done' : ''}`}>
+                    {isStreakCompletedToday ? '✓ TODAY COMPLETED' : 'DAILY RANDOM DRILL'}
+                  </span>
+                  <h3 className="pq-shc-title">Daily 10-Question Prelims Streak</h3>
+                  <p className="pq-shc-sub">
+                    {isStreakCompletedToday
+                      ? `Great job! Current streak: ${streak.current} day${streak.current === 1 ? '' : 's'} (Best: ${streak.best}d). Tomorrow's drill unlocks at midnight.`
+                      : '10 curated questions across core subjects. Maintain your daily problem-solving discipline.'}
+                  </p>
+                </div>
               </div>
-              <div className="pq-shc-info">
-                <span className={`pq-shc-tag ${isStreakCompletedToday ? 'is-done' : ''}`}>
-                  {isStreakCompletedToday ? '✓ TODAY COMPLETED' : 'PENDING FOR TODAY'}
-                </span>
-                <h3 className="pq-shc-title">Daily 10-Question Prelims Streak</h3>
-                <p className="pq-shc-sub">
-                  {isStreakCompletedToday
-                    ? `Great job! Current streak: ${streak.current} day${streak.current === 1 ? '' : 's'} (Best: ${streak.best}d). Tomorrow's drill unlocks at midnight.`
-                    : '10 curated questions across core subjects. Maintain your daily problem-solving discipline.'}
-                </p>
+              <div className="pq-shc-action">
+                <Link
+                  href="/prelims/pyq/practice?drill=daily&mode=practice"
+                  className="pq-btn pq-btn-primary pq-shc-btn"
+                >
+                  <Flame size={15} />
+                  {isStreakCompletedToday ? "Review Today's Drill" : "▶ Start Today's Drill (10 Qs)"}
+                </Link>
               </div>
             </div>
-            <div className="pq-shc-action">
-              <Link
-                href="/prelims/pyq/practice?drill=daily&mode=practice"
-                className="pq-btn pq-btn-primary pq-shc-btn"
-              >
-                <Flame size={15} />
-                {isStreakCompletedToday ? "Review Today's Drill" : "▶ Start Today's Drill (10 Qs)"}
-              </Link>
+
+            <div
+              className="pq-streak-hero-card"
+              style={{
+                marginBottom: 0,
+                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.06))',
+                borderColor: 'rgba(59, 130, 246, 0.35)',
+              }}
+            >
+              <div className="pq-shc-left">
+                <div
+                  className="pq-shc-flame-box"
+                  style={{
+                    background: 'rgba(59, 130, 246, 0.16)',
+                    borderColor: 'rgba(59, 130, 246, 0.4)',
+                    color: '#60a5fa',
+                  }}
+                >
+                  <Sparkles size={22} />
+                  <span className="pq-shc-days" style={{ color: '#60a5fa', fontSize: 10 }}>CUSTOM</span>
+                </div>
+                <div className="pq-shc-info">
+                  <span
+                    className="pq-shc-tag"
+                    style={{ background: 'rgba(59, 130, 246, 0.16)', color: '#60a5fa', borderColor: 'rgba(59, 130, 246, 0.35)' }}
+                  >
+                    DAILY CUSTOM PRACTICE
+                  </span>
+                  <h3 className="pq-shc-title">Custom PYQ Quiz Builder</h3>
+                  <p className="pq-shc-sub">
+                    Pick subjects, topics, years, CSE/CDS, or New Pattern in Practice or Timed Exam mode (10–50 Qs).
+                  </p>
+                </div>
+              </div>
+              <div className="pq-shc-action">
+                <button
+                  type="button"
+                  onClick={() =>
+                    requireAuthOrRun(
+                      'Sign in free to build custom multi-subject practice tests and timed mock exams.',
+                      () => setQuizModalOpen(true)
+                    )
+                  }
+                  className="pq-btn pq-btn-primary pq-shc-btn"
+                  style={{ background: 'linear-gradient(135deg, #2563eb, #0284c7)', borderColor: 'transparent' }}
+                >
+                  <Sparkles size={15} />
+                  Build Daily Custom Practice
+                </button>
+              </div>
             </div>
           </div>
 

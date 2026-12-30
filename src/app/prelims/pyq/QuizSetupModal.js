@@ -70,7 +70,17 @@ export default function QuizSetupModal({ isOpen, onClose, questions = [], initia
     }
     const order = SUBJECT_ORDER.filter(s => counts[s]);
     const extras = Object.keys(counts).filter(s => !SUBJECT_ORDER.includes(s));
-    return [...order, ...extras].map(s => ({
+    const list = [...order, ...extras];
+    if (list.length === 0) {
+      return SUBJECT_ORDER.map(s => ({
+        name: s,
+        short: SUBJECT_SHORT[s] || s,
+        count: 0,
+        newPatternCount: 0,
+        allTopics: [],
+      }));
+    }
+    return list.map(s => ({
       name: s,
       short: SUBJECT_SHORT[s] || s,
       count: counts[s] || 0,
