@@ -13,6 +13,8 @@ import { toIp24 } from '@/lib/cost/recordUsage';
 
 export const dynamic = 'force-dynamic';
 
+const BOT_UA_RE = /(bot|crawler|spider|slurp|mediapartners|exasearchbot|googlebot|bingbot|yandex|baiduspider|duckduckbot|facebot|ia_archiver|headlesschrome|lighthouse|pagespeed|ptst|pingdom|uptimerobot)/i;
+
 function getClientIp(req) {
   const fwd = req.headers.get('x-forwarded-for');
   if (fwd) return fwd.split(',')[0].trim();
@@ -21,6 +23,11 @@ function getClientIp(req) {
 
 export async function POST(req) {
   try {
+    const ua = req.headers.get('user-agent') || '';
+    if (BOT_UA_RE.test(ua)) {
+      return NextResponse.json({ accepted: 0, dropped: 0, ignored: 'bot' });
+    }
+
     const body = await req.json().catch(() => ({}));
     const rawList = Array.isArray(body?.events) ? body.events.slice(0, 100) : [];
 

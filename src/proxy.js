@@ -51,6 +51,8 @@ export async function proxy(request) {
     pathname.startsWith("/contact") ||
     pathname.startsWith("/mapping") ||
     pathname.startsWith("/atlas") ||
+    pathname.startsWith("/environment") ||
+    pathname.startsWith("/about") ||
     pathname.startsWith("/news") ||
     pathname.startsWith("/prelims") ||
     pathname.startsWith("/pyq") ||

@@ -14,7 +14,6 @@ import StemView from '../StemView';
 import PyqDeepDive from '../PyqDeepDive';
 import PyqPrecisionView from '../PyqPrecisionView';
 import SyllabusNodeBridge from '@/components/SyllabusNodeBridge';
-import FreeSignupPromptCard from '@/components/FreeSignupPromptCard';
 import { getStructuredExplanation } from '@/lib/pyqExplanationHelper';
 import '../pyq-ui.css';
 
@@ -405,16 +404,6 @@ export default function StandaloneQuestionClient({ question: q }) {
           />
         )}
       </article>
-
-      <div style={{ margin: '16px 0' }}>
-        <FreeSignupPromptCard
-          triggerSource="pyq_seo_practice_cta"
-          title={`Practice more ${q.srcTopic || q.srcSubject || 'UPSC Prelims'} PYQs & track accuracy`}
-          subtitle="Save bookmarks, unlock full 8-part Deep-Dives, and track your Prelims readiness for free."
-          ctaHref={`/prelims/pyq?subject=${encodeURIComponent(q.srcSubject || 'ALL')}&topic=${encodeURIComponent(q.srcTopic || 'ALL')}`}
-          ctaLabel={`Explore ${q.srcTopic || 'Topic'} PYQs`}
-        />
-      </div>
 
       {/* High-Impact Internal Linking: PYQ -> Corresponding Static /node/[slug] Syllabus Pages */}
       <SyllabusNodeBridge
