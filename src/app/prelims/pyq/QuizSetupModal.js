@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { X, Check, ChevronDown, ChevronUp, Sparkles, ArrowRight, Lock } from 'lucide-react';
 import { SUBJECT_ORDER, SUBJECT_SHORT, getTopicSyllabusOrder } from './topicGroups';
 import { isNewPatternQuestion } from '@/lib/pyqPattern';
+import './pyq-ui.css';
 
 const PRESET_SIZES = [10, 20, 30, 50];
 const EXAM_OPTIONS = [
@@ -234,8 +235,9 @@ export default function QuizSetupModal({ isOpen, onClose, questions = [], initia
   if (!isOpen) return null;
 
   return (
-    <div className="pp-modal-bg" onClick={onClose}>
-      <div className="pq-quiz-modal" onClick={e => e.stopPropagation()}>
+    <div className="pq-root">
+      <div className="pp-modal-bg" onClick={onClose}>
+        <div className="pq-quiz-modal" onClick={e => e.stopPropagation()}>
         <div className="pq-qm-head">
           <div>
             <div className="pq-qm-badge"><Sparkles size={13} /> Custom Quiz Builder</div>
@@ -473,6 +475,7 @@ export default function QuizSetupModal({ isOpen, onClose, questions = [], initia
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
