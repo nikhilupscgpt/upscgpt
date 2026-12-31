@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import chaptersIndex from '@/data/geo-reader/index.json';
 import { safeJsonLd } from '@/lib/jsonLd';
+import GeoPyqModalBridge from './GeoPyqModalBridge';
 import '../geo-reader.css';
 
 export const dynamic = 'force-static';
@@ -58,8 +59,9 @@ function renderRunText(text, pyqByYear, keyPrefix) {
           <Link
             key={`${keyPrefix}-tag-${idx}`}
             href={`/prelims/pyq/${targetPyq.slug}`}
+            data-pyq-slug={targetPyq.slug}
             className="gr-pyq-tag"
-            title={`View solved ${targetPyq.exam} ${targetPyq.year} PYQ`}
+            title={`Quick preview ${targetPyq.exam} ${targetPyq.year} PYQ`}
           >
             {part}
           </Link>
@@ -280,37 +282,44 @@ export default async function GeographyChapterPage({ params }) {
         )}
       </header>
 
-      <article className="gr-card gr-article">
-        {renderFlowBlocks(ch.blocks, pyqByYear)}
+      <GeoPyqModalBridge pyqs={ch.linkedPyqs || []}>
+        <article className="gr-card gr-article">
+          {renderFlowBlocks(ch.blocks, pyqByYear)}
 
-        {Array.isArray(ch.linkedPyqs) && ch.linkedPyqs.length > 0 && (
-          <section id="chapter-pyqs" style={{ marginTop: 32, paddingTop: 20, borderTop: '1px solid var(--border-color)' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-              <h2 style={{ margin: 0, borderBottom: 'none', paddingBottom: 0 }}>
-                Solved Prelims PYQs Linked to This Chapter
-              </h2>
-              <Link
-                href="/prelims/pyq/practice?subject=Geography&mode=practice&n=20"
-                style={{ fontSize: 13, fontWeight: 700, color: '#2563eb', textDecoration: 'none' }}
-              >
-                Launch Practice Mode →
-              </Link>
-            </div>
-            <div className="gr-pyq-grid">
-              {ch.linkedPyqs.map((q) => (
-                <Link key={q.slug} href={`/prelims/pyq/${q.slug}`} className="gr-pyq-item">
-                  <div style={{ fontSize: 11.5, fontWeight: 800, color: '#2563eb', marginBottom: 4 }}>
-                    {q.exam} {q.year} · {q.topic}
-                  </div>
-                  <div style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--text-primary)' }}>
-                    {q.stem}
-                  </div>
+          {Array.isArray(ch.linkedPyqs) && ch.linkedPyqs.length > 0 && (
+            <section id="chapter-pyqs" style={{ marginTop: 32, paddingTop: 20, borderTop: '1px solid var(--border-color)' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                <h2 style={{ margin: 0, borderBottom: 'none', paddingBottom: 0 }}>
+                  Solved Prelims PYQs Linked to This Chapter
+                </h2>
+                <Link
+                  href="/prelims/pyq/practice?subject=Geography&mode=practice&n=20"
+                  style={{ fontSize: 13, fontWeight: 700, color: '#2563eb', textDecoration: 'none' }}
+                >
+                  Launch Practice Mode →
                 </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </article>
+              </div>
+              <div className="gr-pyq-grid">
+                {ch.linkedPyqs.map((q) => (
+                  <Link
+                    key={q.slug}
+                    href={`/prelims/pyq/${q.slug}`}
+                    data-pyq-slug={q.slug}
+                    className="gr-pyq-item"
+                  >
+                    <div style={{ fontSize: 11.5, fontWeight: 800, color: '#2563eb', marginBottom: 4 }}>
+                      {q.exam} {q.year} · {q.topic}
+                    </div>
+                    <div style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--text-primary)' }}>
+                      {q.stem}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </article>
+      </GeoPyqModalBridge>
 
       <nav className="gr-nav-footer" aria-label="Chapter navigation">
         {prevCh ? (

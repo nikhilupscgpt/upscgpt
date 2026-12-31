@@ -345,12 +345,23 @@ def main():
         tag = "CDS" if "CDS" in en else "CSE"
         yr = q.get("examYear")
         if yr:
+            exp_text = (q.get("explanation") or "").strip()
+            ej = q.get("explanationJson")
+            if not exp_text and isinstance(ej, dict):
+                exp_text = (ej.get("explanation") or "").strip()
+            if len(exp_text) > 1200:
+                exp_text = exp_text[:1200].rsplit(" ", 1)[0] + "…"
+            opts = q.get("options") if isinstance(q.get("options"), list) else []
             pyqs_by_tag_year.setdefault((tag, int(yr)), []).append({
                 "slug": q_slug,
                 "exam": q.get("examName") or "UPSC CSE Pre",
                 "year": int(yr),
                 "topic": q.get("topic") or "Geography",
                 "stem": (q.get("stem") or "")[:180],
+                "fullStem": (q.get("stem") or ""),
+                "options": opts,
+                "correctLabel": q.get("correctLabel") or "",
+                "explanationText": exp_text,
             })
 
     # Precompute place matchers (only names >= 5 chars to avoid false positives)
