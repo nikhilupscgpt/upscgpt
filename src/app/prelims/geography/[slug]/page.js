@@ -55,7 +55,7 @@ function renderRunText(text, pyqBySlug, blockPyqLinks, keyPrefix) {
       const targetPyq = targetSlug && pyqBySlug[targetSlug] ? pyqBySlug[targetSlug] : null;
       if (targetPyq) {
         return (
-          <Link
+          <a
             key={`${keyPrefix}-tag-${idx}`}
             href={`/prelims/pyq/${targetPyq.slug}`}
             data-pyq-slug={targetPyq.slug}
@@ -63,7 +63,7 @@ function renderRunText(text, pyqBySlug, blockPyqLinks, keyPrefix) {
             title={`Quick preview ${targetPyq.exam} ${targetPyq.year} PYQ`}
           >
             {part}
-          </Link>
+          </a>
         );
       }
       return (
@@ -301,7 +301,7 @@ export default async function GeographyChapterPage({ params }) {
               </div>
               <div className="gr-pyq-grid">
                 {ch.linkedPyqs.map((q) => (
-                  <Link
+                  <a
                     key={q.slug}
                     href={`/prelims/pyq/${q.slug}`}
                     data-pyq-slug={q.slug}
@@ -313,7 +313,7 @@ export default async function GeographyChapterPage({ params }) {
                     <div style={{ fontSize: 13, lineHeight: 1.45, color: 'var(--text-primary)' }}>
                       {q.stem}
                     </div>
-                  </Link>
+                  </a>
                 ))}
               </div>
             </section>

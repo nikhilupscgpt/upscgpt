@@ -47,6 +47,7 @@ export default function GeoPyqModalBridge({ pyqs = [], children }) {
     const slug = target.getAttribute('data-pyq-slug');
     if (slug && pyqMap[slug]) {
       e.preventDefault();
+      e.stopPropagation();
       openModal(slug);
     }
   };
@@ -54,7 +55,7 @@ export default function GeoPyqModalBridge({ pyqs = [], children }) {
   const correctLabel = (activePyq?.correctLabel || '').toLowerCase();
 
   return (
-    <div onClick={handleContainerClick}>
+    <div onClickCapture={handleContainerClick}>
       {children}
 
       {activePyq && (
