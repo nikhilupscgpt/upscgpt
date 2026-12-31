@@ -714,13 +714,19 @@
   font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; color: var(--pq-sub);
 }
 .pq-opt-t { font-size: 14px; line-height: 1.5; padding-top: 1px; }
-.pq-opt.is-correct { border-color: var(--pq-ok-line); background: var(--pq-ok-bg); }
-.pq-opt.is-correct .pq-opt-l { background: var(--pq-ok); color: #fff; border-color: transparent; }
-.pq-opt.is-wrong { border-color: var(--pq-bad-line); background: var(--pq-bad-bg); }
-.pq-opt.is-wrong .pq-opt-l { background: var(--pq-bad); color: #fff; border-color: transparent; }
+.pq-opt.is-correct,
+[data-theme='light'] .pq-opt.is-correct { border-color: var(--pq-ok-line) !important; background: var(--pq-ok-bg) !important; }
+.pq-opt.is-correct .pq-opt-l,
+[data-theme='light'] .pq-opt.is-correct .pq-opt-l { background: var(--pq-ok) !important; color: #fff !important; border-color: transparent !important; }
+.pq-opt.is-wrong,
+[data-theme='light'] .pq-opt.is-wrong { border-color: var(--pq-bad-line) !important; background: var(--pq-bad-bg) !important; }
+.pq-opt.is-wrong .pq-opt-l,
+[data-theme='light'] .pq-opt.is-wrong .pq-opt-l { background: var(--pq-bad) !important; color: #fff !important; border-color: transparent !important; }
 .pq-opt.is-faded { opacity: .55; }
-.pq-opt.is-selected { border-color: var(--pq-accent); background: color-mix(in srgb, var(--pq-accent) 10%, var(--pq-card)); }
-.pq-opt.is-selected .pq-opt-l { background: var(--pq-accent); color: var(--pq-accent-ink); border-color: transparent; }
+.pq-opt.is-selected,
+[data-theme='light'] .pq-opt.is-selected { border-color: var(--pq-accent) !important; background: color-mix(in srgb, var(--pq-accent) 12%, var(--pq-card)) !important; }
+.pq-opt.is-selected .pq-opt-l,
+[data-theme='light'] .pq-opt.is-selected .pq-opt-l { background: var(--pq-accent) !important; color: var(--pq-accent-ink) !important; border-color: transparent !important; }
 
 .pq-qfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 11.5px; color: var(--pq-muted); flex-wrap: wrap; }
 .pq-reveal { background: none; border: 0; padding: 0; color: var(--pq-accent); font: inherit; font-size: 11.5px; font-weight: 700; text-decoration: underline; cursor: pointer; }
