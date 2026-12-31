@@ -2,6 +2,7 @@ import prisma from '@/lib/prisma'
 import { generateQuestionSlug } from '@/lib/pyqSlug'
 import { isIssueJsonPopulated, isJsonPopulated, isQuestionPopulated } from '@/lib/seo'
 import { isAtlasPlaceIndexable } from '@/lib/atlasPlaces'
+import geoChaptersIndex from '@/data/geo-reader/index.json'
 
 function normalizeText(s) {
   return String(s || '')
@@ -190,6 +191,12 @@ export default async function sitemap() {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/prelims/geography`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/prelims/analysis`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
@@ -277,6 +284,12 @@ export default async function sitemap() {
     ...articleUrls,
     ...streakUrls,
     ...atlasUrls,
+    ...geoChaptersIndex.map((ch) => ({
+      url: `${baseUrl}/prelims/geography/${ch.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    })),
     ...pyqUrls,
   ]
 }

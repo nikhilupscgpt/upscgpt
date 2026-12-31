@@ -1,0 +1,767 @@
+[
+  {
+    "slug": "universe-stars-and-deep-space-observation",
+    "part": "Part I: Astronomical Geography",
+    "chapterLabel": "Astro 01",
+    "title": "Chapter 1: Universe, Stars and Deep-Space Observation",
+    "stats": {
+      "words": 3095,
+      "readMinutes": 17,
+      "paragraphs": 62,
+      "tables": 17,
+      "images": 2
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "solar-system-earth-motions-and-coordinates",
+    "part": "Part I: Astronomical Geography",
+    "chapterLabel": "Astro 02",
+    "title": "Chapter 2: Solar System, Earth Motions and Coordinates",
+    "stats": {
+      "words": 2682,
+      "readMinutes": 15,
+      "paragraphs": 70,
+      "tables": 13,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "origin-structure-composition-of-atmosphere",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch01.1",
+    "title": "Chapter 1.1: Origin, Structure and Composition of the Atmosphere",
+    "stats": {
+      "words": 2142,
+      "readMinutes": 12,
+      "paragraphs": 41,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "insolation-radiation-heat-budget-temperature",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch02",
+    "title": "Chapter 2: Insolation, Radiation Thermodynamics, Heat Budget and Temperature",
+    "stats": {
+      "words": 2266,
+      "readMinutes": 13,
+      "paragraphs": 43,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "pressure-dynamics-global-circulation",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch03",
+    "title": "Chapter 3: Pressure Dynamics and Global Atmospheric Circulation",
+    "stats": {
+      "words": 2198,
+      "readMinutes": 12,
+      "paragraphs": 41,
+      "tables": 8,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "moisture-cloud-physics-rain-dynamics",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch04",
+    "title": "Chapter 4: Moisture, Cloud Physics and Rain Dynamics",
+    "stats": {
+      "words": 2408,
+      "readMinutes": 13,
+      "paragraphs": 28,
+      "tables": 10,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "air-masses-frontogenesis-cyclonic-systems",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch05",
+    "title": "Chapter 5: Air Masses, Frontogenesis and Cyclonic Systems",
+    "stats": {
+      "words": 2149,
+      "readMinutes": 12,
+      "paragraphs": 35,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 10,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "climate-classification-systems",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch06",
+    "title": "Chapter 6: Climate Classification Systems",
+    "stats": {
+      "words": 2340,
+      "readMinutes": 13,
+      "paragraphs": 37,
+      "tables": 6,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "climate-change-drivers-feedbacks-anthropocene",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch07",
+    "title": "Chapter 7: Climate Change: Drivers, Feedbacks and Anthropocene",
+    "stats": {
+      "words": 2313,
+      "readMinutes": 13,
+      "paragraphs": 36,
+      "tables": 10,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "applied-climatology-extreme-events",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch08",
+    "title": "Chapter 8: Applied Climatology, Extreme Events, Impacts and Response",
+    "stats": {
+      "words": 2416,
+      "readMinutes": 13,
+      "paragraphs": 38,
+      "tables": 6,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "atmosphere-ocean-dynamics",
+    "part": "Part II: Climatology",
+    "chapterLabel": "Ch09",
+    "title": "Chapter 9: Atmosphere–Ocean Dynamics",
+    "stats": {
+      "words": 2277,
+      "readMinutes": 13,
+      "paragraphs": 48,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "geochronology-earth-evolution",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch10",
+    "title": "Chapter 10: Geochronology, Earth Evolution and Historical Geology",
+    "stats": {
+      "words": 2107,
+      "readMinutes": 12,
+      "paragraphs": 28,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "earths-interior-seismology-geomagnetism",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch11",
+    "title": "Chapter 11: Earth's Interior, Seismology and Geomagnetism",
+    "stats": {
+      "words": 1933,
+      "readMinutes": 11,
+      "paragraphs": 26,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "plate-tectonics-lithospheric-dynamics",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch12",
+    "title": "Chapter 12: Plate Tectonics and Lithospheric Dynamics",
+    "stats": {
+      "words": 2136,
+      "readMinutes": 12,
+      "paragraphs": 38,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "earthquake-dynamics-tsunamis-seismic-hazard",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch13",
+    "title": "Chapter 13: Earthquake Dynamics, Tsunamis and Seismic Hazard",
+    "stats": {
+      "words": 2404,
+      "readMinutes": 13,
+      "paragraphs": 45,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "volcanicity-volcanic-landforms",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch14",
+    "title": "Chapter 14: Volcanicity, Volcanic Landforms and Hotspot Geomorphology",
+    "stats": {
+      "words": 2500,
+      "readMinutes": 14,
+      "paragraphs": 34,
+      "tables": 8,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "rocks-minerals-earth-materials",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch15",
+    "title": "Chapter 15: Rocks, Minerals and Earth Materials",
+    "stats": {
+      "words": 2271,
+      "readMinutes": 13,
+      "paragraphs": 33,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "landforms-i-mountains-plateaus-plains",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch16",
+    "title": "Chapter 16: Landforms I — Mountains, Plateaus and Plains",
+    "stats": {
+      "words": 2283,
+      "readMinutes": 13,
+      "paragraphs": 32,
+      "tables": 10,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "third-order-landforms-forces",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch17",
+    "title": "Chapter 17: Third-Order Landforms and Geomorphic Forces (Weathering & Mass Movement)",
+    "stats": {
+      "words": 2374,
+      "readMinutes": 13,
+      "paragraphs": 36,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "landforms-ii-work-of-water",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch18",
+    "title": "Chapter 18: Landforms II — The Work of Water (Fluvial & Karst Landforms)",
+    "stats": {
+      "words": 2435,
+      "readMinutes": 14,
+      "paragraphs": 32,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "landforms-iii-ice-wind",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch19",
+    "title": "Chapter 19: Landforms III — Work of Ice and Wind (Glacial & Aeolian Landforms)",
+    "stats": {
+      "words": 2181,
+      "readMinutes": 12,
+      "paragraphs": 28,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "landforms-iv-work-of-waves",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch20",
+    "title": "Chapter 20: Landforms IV — Work of Waves (Coastal Landforms)",
+    "stats": {
+      "words": 2278,
+      "readMinutes": 13,
+      "paragraphs": 23,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "applied-geomorphology-hazard-management",
+    "part": "Part III: Geomorphology",
+    "chapterLabel": "Ch21",
+    "title": "Chapter 21: Applied Geomorphology and Hazard Management",
+    "stats": {
+      "words": 2274,
+      "readMinutes": 13,
+      "paragraphs": 25,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "ocean-floor-relief-submarine-topography",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch22",
+    "title": "Chapter 22: Ocean Floor Relief and Submarine Topography",
+    "stats": {
+      "words": 2366,
+      "readMinutes": 13,
+      "paragraphs": 37,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 3
+  },
+  {
+    "slug": "ocean-temperature-salinity-density",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch23",
+    "title": "Chapter 23: Ocean Temperature, Salinity and Density",
+    "stats": {
+      "words": 2219,
+      "readMinutes": 12,
+      "paragraphs": 30,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 3
+  },
+  {
+    "slug": "currents-tides-waves",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch24",
+    "title": "Chapter 24: Ocean Currents, Tides and Waves",
+    "stats": {
+      "words": 2386,
+      "readMinutes": 13,
+      "paragraphs": 33,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "coral-reefs-blue-carbon",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch25",
+    "title": "Chapter 25: Coral Reefs and Blue Carbon",
+    "stats": {
+      "words": 2157,
+      "readMinutes": 12,
+      "paragraphs": 26,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "marine-pollution-ocean-governance",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch26",
+    "title": "Chapter 26: Marine Pollution and Ocean Governance",
+    "stats": {
+      "words": 2353,
+      "readMinutes": 13,
+      "paragraphs": 32,
+      "tables": 8,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "ocean-carbon-cycle",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch27",
+    "title": "Chapter 27: The Ocean Carbon Cycle",
+    "stats": {
+      "words": 2048,
+      "readMinutes": 11,
+      "paragraphs": 38,
+      "tables": 6,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "pedology-soil-genesis-classification",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch28",
+    "title": "Chapter 28: Pedology — Soil Genesis, Profiles and Classification",
+    "stats": {
+      "words": 2376,
+      "readMinutes": 13,
+      "paragraphs": 37,
+      "tables": 9,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "world-biomes-vegetation-biogeography",
+    "part": "Part IV: Oceanography & Biogeography",
+    "chapterLabel": "Ch29",
+    "title": "Chapter 29: World Biomes and Vegetation Biogeography",
+    "stats": {
+      "words": 2325,
+      "readMinutes": 13,
+      "paragraphs": 32,
+      "tables": 7,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "location-extent-and-frontiers",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch01",
+    "title": "Chapter 1: India — Location, Extent and Frontiers",
+    "stats": {
+      "words": 2145,
+      "readMinutes": 12,
+      "paragraphs": 58,
+      "tables": 9,
+      "images": 5
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 8
+  },
+  {
+    "slug": "geological-structure-and-physiographic-framework",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch02",
+    "title": "Chapter 2: Geological Structure and Physiographic Framework",
+    "stats": {
+      "words": 1565,
+      "readMinutes": 9,
+      "paragraphs": 56,
+      "tables": 3,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "the-himalaya",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch03",
+    "title": "Chapter 3: The Himalaya",
+    "stats": {
+      "words": 1853,
+      "readMinutes": 10,
+      "paragraphs": 44,
+      "tables": 6,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 2
+  },
+  {
+    "slug": "northern-plains-and-indian-desert",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch04",
+    "title": "Chapter 4: The Northern Plains and the Indian Desert",
+    "stats": {
+      "words": 1816,
+      "readMinutes": 10,
+      "paragraphs": 78,
+      "tables": 3,
+      "images": 4
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 5
+  },
+  {
+    "slug": "the-peninsular-plateau",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch05",
+    "title": "Chapter 5: The Peninsular Plateau",
+    "stats": {
+      "words": 2378,
+      "readMinutes": 13,
+      "paragraphs": 103,
+      "tables": 4,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 8
+  },
+  {
+    "slug": "coastal-plains-and-islands",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch06",
+    "title": "Chapter 6: The Coastal Plains and the Islands",
+    "stats": {
+      "words": 2075,
+      "readMinutes": 12,
+      "paragraphs": 62,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 3
+  },
+  {
+    "slug": "drainage-of-india-foundations",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch07",
+    "title": "Chapter 7: Drainage of India — Foundations",
+    "stats": {
+      "words": 1488,
+      "readMinutes": 8,
+      "paragraphs": 41,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "the-himalayan-rivers",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch08",
+    "title": "Chapter 8: The Himalayan River Systems",
+    "stats": {
+      "words": 1985,
+      "readMinutes": 11,
+      "paragraphs": 45,
+      "tables": 6,
+      "images": 4
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 12
+  },
+  {
+    "slug": "the-peninsular-rivers",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch09",
+    "title": "Chapter 9: The Peninsular Rivers and Lakes of India",
+    "stats": {
+      "words": 1675,
+      "readMinutes": 9,
+      "paragraphs": 47,
+      "tables": 4,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 9
+  },
+  {
+    "slug": "climate-of-india",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch10",
+    "title": "Chapter 10: Climate of India",
+    "stats": {
+      "words": 1589,
+      "readMinutes": 9,
+      "paragraphs": 55,
+      "tables": 4,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "natural-vegetation-forests-and-wildlife",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch11",
+    "title": "Chapter 11: Natural Vegetation, Forests and Wildlife",
+    "stats": {
+      "words": 1509,
+      "readMinutes": 8,
+      "paragraphs": 45,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 6
+  },
+  {
+    "slug": "soils-of-india",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch12",
+    "title": "Chapter 12: Soils of India",
+    "stats": {
+      "words": 1484,
+      "readMinutes": 8,
+      "paragraphs": 39,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "agriculture-i-systems-inputs-and-practices",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch13",
+    "title": "Chapter 13: Agriculture I — Systems, Inputs and Practices",
+    "stats": {
+      "words": 1355,
+      "readMinutes": 8,
+      "paragraphs": 38,
+      "tables": 7,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "agriculture-ii-major-crops",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch14",
+    "title": "Chapter 14: Agriculture II — Major Crops",
+    "stats": {
+      "words": 1335,
+      "readMinutes": 7,
+      "paragraphs": 33,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 0
+  },
+  {
+    "slug": "mineral-resources-of-india",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch15",
+    "title": "Chapter 15: Mineral Resources of India",
+    "stats": {
+      "words": 1320,
+      "readMinutes": 7,
+      "paragraphs": 31,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 4
+  },
+  {
+    "slug": "energy-resources-of-india",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch16",
+    "title": "Chapter 16: Energy Resources of India",
+    "stats": {
+      "words": 1353,
+      "readMinutes": 8,
+      "paragraphs": 43,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "industries-of-india",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch17",
+    "title": "Chapter 17: Industries of India",
+    "stats": {
+      "words": 1338,
+      "readMinutes": 7,
+      "paragraphs": 38,
+      "tables": 5,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 5
+  },
+  {
+    "slug": "transport",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch18",
+    "title": "Chapter 18: Transport",
+    "stats": {
+      "words": 1327,
+      "readMinutes": 7,
+      "paragraphs": 41,
+      "tables": 4,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 3
+  },
+  {
+    "slug": "population-and-settlement",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch19",
+    "title": "Chapter 19: Population and Settlement",
+    "stats": {
+      "words": 1325,
+      "readMinutes": 7,
+      "paragraphs": 37,
+      "tables": 4,
+      "images": 3
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 1
+  },
+  {
+    "slug": "political-geography-of-india",
+    "part": "Part V: Geography of India",
+    "chapterLabel": "India Ch20",
+    "title": "Chapter 20: Political Geography of India",
+    "stats": {
+      "words": 1508,
+      "readMinutes": 8,
+      "paragraphs": 20,
+      "tables": 3,
+      "images": 0
+    },
+    "linkedPyqCount": 12,
+    "linkedPlaceCount": 7
+  }
+]
