@@ -47,13 +47,12 @@ export async function generateMetadata({ params }) {
 
 const PYQ_BRACKET_RE = /(\[(?:CSE|CDS)[^\]]+\])/g;
 
-function renderRunText(text, pyqByYear, keyPrefix) {
+function renderRunText(text, pyqBySlug, blockPyqLinks, keyPrefix) {
   const parts = String(text || '').split(PYQ_BRACKET_RE);
   return parts.map((part, idx) => {
     if (part.startsWith('[') && part.endsWith(']') && /(CSE|CDS)\s+\d{4}/.test(part)) {
-      const m = part.match(/(CSE|CDS)\s+(\d{4})/);
-      const yr = m ? Number(m[2]) : null;
-      const targetPyq = yr && pyqByYear[yr] ? pyqByYear[yr] : null;
+      const targetSlug = blockPyqLinks?.[part] || null;
+      const targetPyq = targetSlug && pyqBySlug[targetSlug] ? pyqBySlug[targetSlug] : null;
       if (targetPyq) {
         return (
           <Link
@@ -68,19 +67,19 @@ function renderRunText(text, pyqByYear, keyPrefix) {
         );
       }
       return (
-        <a key={`${keyPrefix}-tag-${idx}`} href="#chapter-pyqs" className="gr-pyq-tag">
+        <span key={`${keyPrefix}-tag-${idx}`} className="gr-pyq-tag" style={{ cursor: 'default' }}>
           {part}
-        </a>
+        </span>
       );
     }
     return <span key={`${keyPrefix}-txt-${idx}`}>{part}</span>;
   });
 }
 
-function renderRuns(runs, pyqByYear, keyPrefix) {
+function renderRuns(runs, pyqBySlug, blockPyqLinks, keyPrefix) {
   if (!Array.isArray(runs)) return null;
   return runs.map((r, i) => {
-    const content = renderRunText(r.t, pyqByYear, `${keyPrefix}-r${i}`);
+    const content = renderRunText(r.t, pyqBySlug, blockPyqLinks, `${keyPrefix}-r${i}`);
     let node = content;
     if (r.v === 'superscript') node = <sup key={`${keyPrefix}-sup-${i}`}>{node}</sup>;
     else if (r.v === 'subscript') node = <sub key={`${keyPrefix}-sub-${i}`}>{node}</sub>;
@@ -90,9 +89,10 @@ function renderRuns(runs, pyqByYear, keyPrefix) {
   });
 }
 
-function renderTable(block, pyqByYear, keyPrefix) {
+function renderTable(block, pyqBySlug, keyPrefix) {
   const rows = block.rows || [];
   if (rows.length === 0) return null;
+  const blockLinks = block.pyqLinks || null;
 
   const renderRowCells = (row, rIdx, isHeader) =>
     row.map((cell, cIdx) => {
@@ -114,7 +114,7 @@ function renderTable(block, pyqByYear, keyPrefix) {
         >
           {(cell.paras || []).map((pRuns, pIdx) => (
             <div key={`${keyPrefix}-r${rIdx}-c${cIdx}-p${pIdx}`} style={{ marginBottom: pIdx < cell.paras.length - 1 ? 4 : 0 }}>
-              {renderRuns(pRuns, pyqByYear, `${keyPrefix}-r${rIdx}-c${cIdx}-p${pIdx}`)}
+              {renderRuns(pRuns, pyqBySlug, blockLinks, `${keyPrefix}-r${rIdx}-c${cIdx}-p${pIdx}`)}
             </div>
           ))}
         </CellTag>
@@ -144,7 +144,7 @@ function renderTable(block, pyqByYear, keyPrefix) {
   );
 }
 
-function renderFlowBlocks(blocks, pyqByYear) {
+function renderFlowBlocks(blocks, pyqBySlug) {
   const out = [];
   let i = 0;
 
@@ -166,12 +166,12 @@ function renderFlowBlocks(blocks, pyqByYear) {
         <ul key={`ul-${i}`}>
           {listItems.map((item, idx) => (
             <li key={`li-${i}-${idx}`}>
-              {renderRuns(item.main.runs, pyqByYear, `li-${i}-${idx}`)}
+              {renderRuns(item.main.runs, pyqBySlug, item.main.pyqLinks || null, `li-${i}-${idx}`)}
               {item.sub.length > 0 && (
                 <ul>
                   {item.sub.map((sb, sIdx) => (
                     <li key={`sub-${i}-${idx}-${sIdx}`}>
-                      {renderRuns(sb.runs, pyqByYear, `sub-${i}-${idx}-${sIdx}`)}
+                      {renderRuns(sb.runs, pyqBySlug, sb.pyqLinks || null, `sub-${i}-${idx}-${sIdx}`)}
                     </li>
                   ))}
                 </ul>
@@ -190,13 +190,13 @@ function renderFlowBlocks(blocks, pyqByYear) {
     } else if (b.type === 'callout') {
       out.push(
         <div key={`callout-${i}`} className="gr-callout">
-          {renderRuns(b.runs, pyqByYear, `callout-${i}`)}
+          {renderRuns(b.runs, pyqBySlug, b.pyqLinks || null, `callout-${i}`)}
         </div>
       );
     } else if (b.type === 'p') {
-      out.push(<p key={`p-${i}`}>{renderRuns(b.runs, pyqByYear, `p-${i}`)}</p>);
+      out.push(<p key={`p-${i}`}>{renderRuns(b.runs, pyqBySlug, b.pyqLinks || null, `p-${i}`)}</p>);
     } else if (b.type === 'table') {
-      out.push(renderTable(b, pyqByYear, `tbl-${i}`));
+      out.push(renderTable(b, pyqBySlug, `tbl-${i}`));
     } else if (b.type === 'image') {
       out.push(
         <figure key={`img-${i}`} className="gr-figure">
@@ -219,9 +219,9 @@ export default async function GeographyChapterPage({ params }) {
   const prevCh = curIdx > 0 ? chaptersIndex[curIdx - 1] : null;
   const nextCh = curIdx >= 0 && curIdx < chaptersIndex.length - 1 ? chaptersIndex[curIdx + 1] : null;
 
-  const pyqByYear = {};
+  const pyqBySlug = {};
   for (const p of ch.linkedPyqs || []) {
-    if (!pyqByYear[p.year]) pyqByYear[p.year] = p;
+    if (p?.slug) pyqBySlug[p.slug] = p;
   }
 
   const canonicalUrl = `https://www.upscgpt.in/prelims/geography/${ch.slug}`;
@@ -284,7 +284,7 @@ export default async function GeographyChapterPage({ params }) {
 
       <GeoPyqModalBridge pyqs={ch.linkedPyqs || []}>
         <article className="gr-card gr-article">
-          {renderFlowBlocks(ch.blocks, pyqByYear)}
+          {renderFlowBlocks(ch.blocks, pyqBySlug)}
 
           {Array.isArray(ch.linkedPyqs) && ch.linkedPyqs.length > 0 && (
             <section id="chapter-pyqs" style={{ marginTop: 32, paddingTop: 20, borderTop: '1px solid var(--border-color)' }}>

@@ -3,10 +3,12 @@
 Deterministic extractor for all 51 Geography Prelims Reading Material .docx files.
 Preserves 100% of paragraphs, headings, bullets/sub-bullets, run formatting,
 tables (including merged cells), and embedded images verbatim.
+
+Links each inline [CSE YYYY] / [CDS YYYY] citation to its exact matching PYQ
+using sentence-level keyword scoring (strict confidence threshold; never guesses).
 """
 
 import json
-import os
 import re
 import shutil
 import zipfile
@@ -27,10 +29,34 @@ REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 
 NS = {"w": W_NS, "a": A_NS, "r": R_NS}
 
+STOPWORDS = {
+    "about", "above", "after", "again", "against", "almost", "along", "also",
+    "always", "among", "another", "answer", "around", "because", "before",
+    "being", "below", "between", "both", "called", "cannot", "certain",
+    "code", "consider", "correct", "could", "country", "during", "each",
+    "earth", "either", "every", "first", "follow", "following", "found",
+    "from", "given", "great", "have", "having", "hence", "high", "higher",
+    "highest", "however", "incorrect", "india", "indian", "into", "known",
+    "large", "larger", "largest", "least", "less", "like", "long", "longer",
+    "longest", "major", "makes", "many", "more", "most", "much", "name",
+    "names", "near", "neither", "never", "none", "north", "northern",
+    "number", "often", "only", "other", "others", "over", "pair", "pairs",
+    "part", "parts", "place", "places", "present", "reason", "reasons",
+    "reference", "region", "regions", "respectively", "right", "same",
+    "second", "select", "several", "should", "since", "small", "some",
+    "south", "southern", "state", "states", "statement", "statements",
+    "such", "system", "systems", "than", "that", "their", "them", "then",
+    "there", "these", "they", "third", "this", "those", "three", "through",
+    "total", "true", "two", "under", "used", "using", "very", "water",
+    "well", "west", "western", "what", "when", "where", "which", "while",
+    "whose", "with", "within", "without", "world", "would", "year", "years",
+    "river", "rivers", "area", "areas", "east", "eastern", "form", "forms",
+    "type", "types", "high", "low", "lower", "upper", "main", "major",
+}
+
 
 def slugify(text: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return s
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 def generate_question_slug(q: dict) -> str:
@@ -45,23 +71,24 @@ def generate_question_slug(q: dict) -> str:
     return re.sub(r"--+", "--", f"{prefix}--{key}")
 
 
+def content_tokens(text: str) -> set:
+    toks = set(re.findall(r"[a-z]{4,}", (text or "").lower()))
+    return {t for t in toks if t not in STOPWORDS}
+
+
 def collect_ordered_docs():
     docs = []
-
-    # Part I: Astronomical Geography
     astro_dir = SRC_ROOT / "Astronomical Geography"
     for idx, p in enumerate(sorted(astro_dir.glob("*.docx")), 1):
         docs.append(("Part I: Astronomical Geography", f"Astro {idx:02d}", p))
 
-    # Parts II–IV: Ch01.1 through Ch29
     def ch_sort_key(path: Path):
         m = re.match(r"Ch(\d+)(?:\.(\d+))?", path.name)
         if not m:
             return (999, 0, path.name)
         return (int(m.group(1)), int(m.group(2) or 0), path.name)
 
-    root_docs = sorted(SRC_ROOT.glob("Ch*.docx"), key=ch_sort_key)
-    for p in root_docs:
+    for p in sorted(SRC_ROOT.glob("Ch*.docx"), key=ch_sort_key):
         m = re.match(r"Ch(\d+)", p.name)
         num = int(m.group(1)) if m else 0
         if num <= 9:
@@ -73,7 +100,6 @@ def collect_ordered_docs():
         ch_label = re.match(r"Ch[\d.]+", p.name).group(0)
         docs.append((part, ch_label, p))
 
-    # Part V: Indian Geography
     ind_dir = SRC_ROOT / "Indian Geography"
     for p in sorted(ind_dir.glob("Ind_Ch*.docx"), key=lambda x: int(re.search(r"Ind_Ch(\d+)", x.name).group(1))):
         m = re.search(r"Ind_Ch(\d+)", p.name)
@@ -83,7 +109,6 @@ def collect_ordered_docs():
 
 
 def extract_runs(p_el) -> list:
-    """Extract runs preserving bold, italic, superscript/subscript, and exact text."""
     runs = []
     for child in p_el:
         tag = child.tag.split("}")[-1]
@@ -102,7 +127,6 @@ def extract_runs(p_el) -> list:
                 va = rpr.find("w:vertAlign", NS)
                 if va is not None:
                     vert = va.attrib.get(f"{{{W_NS}}}val")
-            # Gather text and tabs/breaks inside run
             parts = []
             for sub in child:
                 stag = sub.tag.split("}")[-1]
@@ -114,13 +138,11 @@ def extract_runs(p_el) -> list:
                     parts.append("\n")
             txt = "".join(parts)
             if txt:
-                # Merge adjacent runs with identical formatting
                 if runs and runs[-1]["b"] == bold and runs[-1]["i"] == italic and runs[-1]["v"] == vert:
                     runs[-1]["t"] += txt
                 else:
                     runs.append({"t": txt, "b": bold, "i": italic, "v": vert})
         elif tag == "hyperlink":
-            # Also extract any text inside hyperlinks
             for r in child.findall(".//w:r", NS):
                 txt = "".join(t.text or "" for t in r.findall(".//w:t", NS))
                 if txt:
@@ -129,7 +151,6 @@ def extract_runs(p_el) -> list:
 
 
 def strip_bullet_prefix(runs: list) -> tuple:
-    """Detect bullet/sub-bullet prefix and strip leading marker cleanly from first run."""
     full = "".join(r["t"] for r in runs)
     stripped = full.lstrip()
     level = None
@@ -183,7 +204,7 @@ def has_callout_style(p_el) -> bool:
     return False
 
 
-def parse_table(tbl_el, rels: dict, z: zipfile.ZipFile, img_out_dir: Path, slug: str, img_counter: list) -> dict:
+def parse_table(tbl_el) -> dict:
     rows = []
     for tr in tbl_el.findall("w:tr", NS):
         row_cells = []
@@ -228,7 +249,6 @@ def extract_chapter(part: str, ch_label: str, docx_path: Path, slug: str) -> dic
     raw_table_count = 0
 
     with zipfile.ZipFile(docx_path) as z:
-        # Map relationships for embedded images
         rels = {}
         if "word/_rels/document.xml.rels" in z.namelist():
             rel_root = ET.fromstring(z.read("word/_rels/document.xml.rels"))
@@ -241,9 +261,7 @@ def extract_chapter(part: str, ch_label: str, docx_path: Path, slug: str) -> dic
         for el in body:
             tag = el.tag.split("}")[-1]
             if tag == "p":
-                # Extract any embedded images inside this paragraph
-                blips = el.findall(".//a:blip", NS)
-                for blip in blips:
+                for blip in el.findall(".//a:blip", NS):
                     rid = blip.attrib.get(f"{{{R_NS}}}embed")
                     target = rels.get(rid, "")
                     zip_path = f"word/{target.lstrip('/')}" if not target.startswith("word/") else target
@@ -267,7 +285,6 @@ def extract_chapter(part: str, ch_label: str, docx_path: Path, slug: str) -> dic
                 plain_text_parts.append(full_txt)
                 sz = max_font_size(el)
 
-                # First kicker + title
                 if not kicker and raw_para_count == 1 and sz <= 22 and len(full_txt) < 80:
                     kicker = full_txt
                     continue
@@ -293,8 +310,7 @@ def extract_chapter(part: str, ch_label: str, docx_path: Path, slug: str) -> dic
 
             elif tag == "tbl":
                 raw_table_count += 1
-                tbl = parse_table(el, rels, z, img_out_dir, slug, img_counter)
-                # Collect table text for cross-linking / word count
+                tbl = parse_table(el)
                 for row in tbl["rows"]:
                     for cell in row:
                         for p in cell["paras"]:
@@ -326,45 +342,87 @@ def extract_chapter(part: str, ch_label: str, docx_path: Path, slug: str) -> dic
     }
 
 
+def match_citation_to_pyq(local_text: str, heading_ctx: str, tag: str, year: int, pyqs_by_tag_year: dict):
+    """Match a single [CSE YYYY] / [CDS YYYY] citation against its exact local sentence/row."""
+    candidates = pyqs_by_tag_year.get((tag, year), [])
+    if not candidates:
+        return None
+
+    local_toks = content_tokens(local_text)
+    head_toks = content_tokens(heading_ctx)
+    if not local_toks:
+        return None
+
+    scored = []
+    for c in candidates:
+        q_toks = c["_tokens"]
+        local_hits = len(local_toks & q_toks)
+        if local_hits == 0:
+            continue
+        head_hits = len(head_toks & q_toks)
+        # Strong preference for local sentence overlap, small tie-break from heading + solved status
+        score = local_hits * 3 + min(head_hits, 2) + (0.5 if c["explanationText"] else 0.0)
+        scored.append((local_hits, score, c))
+
+    if not scored:
+        return None
+
+    scored.sort(key=lambda x: (-x[1], -x[0]))
+    best_hits, best_score, best_q = scored[0]
+
+    # Require >= 2 non-stopword overlaps in the exact sentence/row, OR a single unique match with heading support
+    if best_hits >= 2:
+        return best_q
+    if best_hits == 1 and best_score >= 4.0 and (len(scored) == 1 or best_score > scored[1][1] + 0.9):
+        return best_q
+    return None
+
+
 def main():
     OUT_CHAPTERS.mkdir(parents=True, exist_ok=True)
     OUT_PUBLIC.mkdir(parents=True, exist_ok=True)
 
-    links_data = {"pyqs": [], "places": []}
-    if LINKS_JSON.exists():
-        links_data = json.loads(LINKS_JSON.read_text())
-
+    links_data = json.loads(LINKS_JSON.read_text()) if LINKS_JSON.exists() else {"pyqs": [], "places": []}
     pyqs = links_data.get("pyqs") or []
     places = links_data.get("places") or []
 
-    # Index PYQs by (exam_tag, year) e.g. ("CSE", 2021)
     pyqs_by_tag_year = {}
+    seen_dedup = set()
     for q in pyqs:
-        q_slug = generate_question_slug(q)
         en = (q.get("examName") or "").upper()
         tag = "CDS" if "CDS" in en else "CSE"
         yr = q.get("examYear")
-        if yr:
-            exp_text = (q.get("explanation") or "").strip()
-            ej = q.get("explanationJson")
-            if not exp_text and isinstance(ej, dict):
-                exp_text = (ej.get("explanation") or "").strip()
-            if len(exp_text) > 1200:
-                exp_text = exp_text[:1200].rsplit(" ", 1)[0] + "…"
-            opts = q.get("options") if isinstance(q.get("options"), list) else []
-            pyqs_by_tag_year.setdefault((tag, int(yr)), []).append({
-                "slug": q_slug,
-                "exam": q.get("examName") or "UPSC CSE Pre",
-                "year": int(yr),
-                "topic": q.get("topic") or "Geography",
-                "stem": (q.get("stem") or "")[:180],
-                "fullStem": (q.get("stem") or ""),
-                "options": opts,
-                "correctLabel": q.get("correctLabel") or "",
-                "explanationText": exp_text,
-            })
+        if not yr:
+            continue
+        dedup_key = (tag, int(yr), re.sub(r"\W+", "", (q.get("stem") or "").lower())[:80])
+        if dedup_key in seen_dedup:
+            continue
+        seen_dedup.add(dedup_key)
 
-    # Precompute place matchers (only names >= 5 chars to avoid false positives)
+        q_slug = generate_question_slug(q)
+        exp_text = (q.get("explanation") or "").strip()
+        ej = q.get("explanationJson")
+        if not exp_text and isinstance(ej, dict):
+            exp_text = (ej.get("explanation") or "").strip()
+        if len(exp_text) > 1200:
+            exp_text = exp_text[:1200].rsplit(" ", 1)[0] + "…"
+        opts = q.get("options") if isinstance(q.get("options"), list) else []
+        opt_text = " ".join(str(o.get("text") if isinstance(o, dict) else o) for o in opts)
+
+        pyqs_by_tag_year.setdefault((tag, int(yr)), []).append({
+            "slug": q_slug,
+            "exam": q.get("examName") or "UPSC CSE Pre",
+            "year": int(yr),
+            "subject": q.get("subject") or "Geography",
+            "topic": q.get("topic") or "Geography",
+            "stem": (q.get("stem") or "")[:180],
+            "fullStem": (q.get("stem") or ""),
+            "options": opts,
+            "correctLabel": q.get("correctLabel") or "",
+            "explanationText": exp_text,
+            "_tokens": content_tokens(f"{q.get('stem') or ''} {opt_text} {q.get('topic') or ''}"),
+        })
+
     place_matchers = []
     for pl in places:
         name = (pl.get("place") or "").strip()
@@ -376,48 +434,63 @@ def main():
     index_list = []
 
     for part, ch_label, docx_path in docs:
-        # Derive clean URL slug from filename
-        stem = docx_path.stem
-        stem = re.sub(r"^(Astro_Ch\d+_|Ind_Ch\d+_|Ch[\d.]+_)", "", stem)
+        stem = re.sub(r"^(Astro_Ch\d+_|Ind_Ch\d+_|Ch[\d.]+_)", "", docx_path.stem)
         slug = slugify(stem)
 
         ch = extract_chapter(part, ch_label, docx_path, slug)
         full_text = ch.pop("_fullText")
 
-        # Match cited [CSE YYYY] / [CDS YYYY] years in text
-        citations = re.findall(r"\[(CSE|CDS)\s+(\d{4})(?:,\s*(?:CSE|CDS)?\s*(\d{4}))*\]", full_text)
-        # Also catch multi-year brackets like [CSE 2019, CSE 2020]
-        bracket_blocks = re.findall(r"\[((?:CSE|CDS)[^\]]+)\]", full_text)
-        cited_years = set()
-        for blk in bracket_blocks:
-            cur_tag = "CSE"
-            for tok in re.split(r"[,;/]+", blk):
-                m = re.search(r"(CSE|CDS)?\s*(\d{4})", tok.strip())
-                if m:
-                    if m.group(1):
-                        cur_tag = m.group(1)
-                    cited_years.add((cur_tag, int(m.group(2))))
+        # Sentence/row-level inline citation matching
+        cur_h2 = ch["title"]
+        cur_h3 = ""
+        matched_pyqs_map = {}
 
-        # Match PYQs by year + keyword overlap with chapter text
-        matched_pyqs = []
-        seen_pyq_slugs = set()
-        lower_text = full_text.lower()
-        for tag, yr in sorted(cited_years, reverse=True):
-            candidates = pyqs_by_tag_year.get((tag, yr), [])
-            # Score by shared content words (>4 chars)
-            scored = []
-            for c in candidates:
-                words = set(re.findall(r"[a-z]{5,}", c["stem"].lower()))
-                score = sum(1 for w in words if w in lower_text)
-                if score >= 1:
-                    scored.append((score, c))
-            scored.sort(key=lambda x: -x[0])
-            for _, c in scored[:2]:
-                if c["slug"] not in seen_pyq_slugs:
-                    seen_pyq_slugs.add(c["slug"])
-                    matched_pyqs.append(c)
+        def resolve_brackets_in_text(text: str, heading_ctx: str) -> dict:
+            res = {}
+            for m in re.finditer(r"\[((?:CSE|CDS)[^\]]+)\]", text):
+                bracket = m.group(0)
+                # Use surrounding sentence (~220 chars before bracket) for tight context
+                start = max(0, m.start() - 240)
+                end = min(len(text), m.end() + 120)
+                local_ctx = text[start:end]
+                cur_tag = "CSE"
+                for tok in re.split(r"[,;/]+", m.group(1)):
+                    ym = re.search(r"(CSE|CDS)?\s*(\d{4})", tok.strip())
+                    if ym:
+                        if ym.group(1):
+                            cur_tag = ym.group(1)
+                        q_obj = match_citation_to_pyq(local_ctx, heading_ctx, cur_tag, int(ym.group(2)), pyqs_by_tag_year)
+                        if q_obj:
+                            res[bracket] = q_obj["slug"]
+                            matched_pyqs_map[q_obj["slug"]] = {k: v for k, v in q_obj.items() if k != "_tokens"}
+                            break
+            return res
 
-        # Match Atlas places mentioned in chapter text (cap at 12 most relevant)
+        for b in ch["blocks"]:
+            if b["type"] == "h2":
+                cur_h2 = b["text"]
+                cur_h3 = ""
+            elif b["type"] == "h3":
+                cur_h3 = b["text"]
+            elif b["type"] in ("p", "callout", "bullet"):
+                txt = "".join(r["t"] for r in b.get("runs", []))
+                if "[" in txt:
+                    links = resolve_brackets_in_text(txt, f"{ch['title']} {cur_h2} {cur_h3}")
+                    if links:
+                        b["pyqLinks"] = links
+            elif b["type"] == "table":
+                for row in b.get("rows", []):
+                    row_txt = " ".join(
+                        "".join(r["t"] for r in p)
+                        for cell in row
+                        for p in cell.get("paras", [])
+                    )
+                    if "[" in row_txt:
+                        links = resolve_brackets_in_text(row_txt, f"{ch['title']} {cur_h2} {cur_h3}")
+                        if links:
+                            b.setdefault("pyqLinks", {}).update(links)
+
+        # Match Atlas places
         matched_places = []
         seen_places = set()
         for pat, p_slug, p_name in place_matchers:
@@ -427,9 +500,9 @@ def main():
                 if len(matched_places) >= 12:
                     break
 
-        ch["linkedPyqs"] = matched_pyqs[:12]
+        linked_list = sorted(matched_pyqs_map.values(), key=lambda x: (-x["year"], x["exam"]))
+        ch["linkedPyqs"] = linked_list
         ch["linkedPlaces"] = matched_places
-        ch["citedYears"] = [{"exam": t, "year": y} for t, y in sorted(cited_years, reverse=True)]
 
         (OUT_CHAPTERS / f"{slug}.json").write_text(json.dumps(ch, ensure_ascii=False))
         index_list.append({
@@ -438,17 +511,13 @@ def main():
             "chapterLabel": ch_label,
             "title": ch["title"],
             "stats": ch["stats"],
-            "linkedPyqCount": len(ch["linkedPyqs"]),
-            "linkedPlaceCount": len(ch["linkedPlaces"]),
+            "linkedPyqCount": len(linked_list),
+            "linkedPlaceCount": len(matched_places),
         })
 
     (OUT_DATA / "index.json").write_text(json.dumps(index_list, ensure_ascii=False, indent=2))
-    print(f"Extracted {len(index_list)} chapters -> {OUT_DATA}")
-    tot_p = sum(c["stats"]["paragraphs"] for c in index_list)
-    tot_t = sum(c["stats"]["tables"] for c in index_list)
-    tot_i = sum(c["stats"]["images"] for c in index_list)
-    tot_w = sum(c["stats"]["words"] for c in index_list)
-    print(f"Totals: words={tot_w:,} | paragraphs={tot_p:,} | tables={tot_t} | images={tot_i}")
+    tot_links = sum(c["linkedPyqCount"] for c in index_list)
+    print(f"Extracted {len(index_list)} chapters | Verified inline-matched PYQs across chapters: {tot_links}")
 
 
 if __name__ == "__main__":
